@@ -1,5 +1,5 @@
 // Offline cache: app files up front, Google Fonts as they are first used.
-const CACHE = "phrasebook-v2";
+const CACHE = "phrasebook-v3";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -14,8 +14,11 @@ self.addEventListener("fetch", e => {
   const isFont = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
   if (req.mode === "navigate") {
     // Network first so updates arrive, cached copy when offline
-    e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put("index.html", copy)); return r; })
-      .catch(() => caches.match("index.html")));
+    // Only a good response replaces the saved copy; errors (404, offline) fall back to it
+    e.respondWith(fetch(req).then(r => {
+      if (!r.ok) return caches.match("index.html").then(hit => hit || r);
+      const copy = r.clone(); caches.open(CACHE).then(c => c.put("index.html", copy)); return r;
+    }).catch(() => caches.match("index.html")));
     return;
   }
   if (url.origin === location.origin || isFont) {
