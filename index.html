@@ -1,11 +1,138 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mandarin"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#b8322a"></head><body style="margin:0"><header class="top wrap">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mandarin"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#b8322a"><title>Guangzhou Mandarin Phrasebook</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap"><style>
+/* Layout: sticky search + category bar, then one card grid per category; tap a card to hear it. */
+:root {
+  --bg: #f3f5f6;
+  --surface: #ffffff;
+  --ink: #15212b;
+  --muted: #5b6873;
+  --line: #dde3e7;
+  --seal: #b8322a;
+  --seal-soft: #f7e4e2;
+  --jade: #1d6b60;
+  --jade-soft: #e1efec;
+  --playing: #fff4d6;
+  --font-hz: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11171c; --surface: #19222a; --ink: #e8edf0; --muted: #9aa8b2; --line: #2a3540;
+    --seal: #e2665c; --seal-soft: #3a2222; --jade: #5cc0b0; --jade-soft: #18302c; --playing: #3a3318;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11171c; --surface: #19222a; --ink: #e8edf0; --muted: #9aa8b2; --line: #2a3540;
+  --seal: #e2665c; --seal-soft: #3a2222; --jade: #5cc0b0; --jade-soft: #18302c; --playing: #3a3318;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { padding-block: 28px 8px; }
+.eyebrow { font-family: var(--font-head); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--seal); font-weight: 600; }
+h1 { font-family: var(--font-head); font-size: clamp(26px, 4vw, 38px); margin: 4px 0 6px; line-height: 1.15; text-wrap: balance; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+h1 .hz { font-family: var(--font-hz); font-weight: 700; color: var(--seal); }
+.lede { color: var(--muted); max-width: 68ch; margin: 0; }
+
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar .wrap { padding-block: 12px; display: flex; flex-direction: column; gap: 10px; }
+.row1 { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+#q { flex: 1 1 170px; min-width: 0; font: inherit; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+#q:focus { outline: 2px solid var(--jade); outline-offset: 1px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.seg button { font: inherit; font-size: 13px; padding: 9px 12px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--jade); color: var(--surface); font-weight: 600; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+@media (max-width: 720px) { .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding-inline: 4px; } .chips::-webkit-scrollbar { display: none; } }
+.chip { flex: none; font: inherit; font-size: 13px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.chip .hz { font-family: var(--font-hz); color: var(--muted); font-size: 12px; }
+.chip:hover { border-color: var(--jade); }
+.chip.current { border-color: var(--jade); background: var(--jade-soft); color: var(--jade); font-weight: 600; }
+.chip.current .hz { color: var(--jade); }
+.chip.star-chip[aria-pressed="true"] { border-color: var(--seal); background: var(--seal-soft); color: var(--seal); font-weight: 600; }
+.chip:disabled { opacity: .4; cursor: default; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 18px; }
+.tile { font: inherit; color: var(--ink); text-align: left; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; min-width: 0; }
+.tile:hover { border-color: var(--jade); }
+.tile .hz { grid-row: span 2; font-family: var(--font-hz); font-size: 22px; font-weight: 700; color: var(--seal); line-height: 1; }
+.tile .nm { font-weight: 600; font-size: 14px; line-height: 1.25; min-width: 0; }
+.tile .ct { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tile.star-tile .hz { color: var(--jade); }
+button:focus-visible, .card:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+
+.voice { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--seal-soft); color: var(--ink); font-size: 14px; max-width: 80ch; }
+.voice strong { color: var(--seal); }
+.voice.ok { background: var(--jade-soft); }
+.voice.ok strong { color: var(--jade); }
+
+main { padding-block: 8px 48px; }
+section.cat { padding-top: 26px; scroll-margin-top: calc(var(--barh, 110px) + env(safe-area-inset-top, 0px) - 14px); }
+.cat-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.cat-head h2 { font-family: var(--font-head); font-size: 20px; margin: 0; }
+.cat-head .hz { font-family: var(--font-hz); color: var(--muted); font-size: 16px; }
+.cat-head .count { margin-left: auto; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.cat-note { color: var(--muted); font-size: 14px; margin: -4px 0 12px; max-width: 75ch; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.grid.compact { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+.card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 44px 14px 14px; cursor: pointer; text-align: left; font: inherit; color: inherit; display: flex; flex-direction: column; gap: 2px; min-width: 0; transition: border-color .15s, background .15s; }
+.card:hover { border-color: var(--jade); }
+.card.playing { background: var(--playing); border-color: var(--seal); }
+.card .hz { font-family: var(--font-hz); font-size: 24px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
+.card .py { color: var(--jade); font-weight: 500; overflow-wrap: anywhere; }
+.card .en { color: var(--ink); }
+.card .note { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.card.addr .hz { font-size: 21px; }
+.card.addr .line2 { font-family: var(--font-hz); font-size: 16px; color: var(--ink); margin-top: 2px; }
+.grid.compact .card { padding: 10px 34px 10px 12px; }
+.grid.compact .card .hz { font-size: 26px; }
+.card .tools { position: absolute; top: 8px; right: 8px; display: flex; flex-direction: column; gap: 4px; }
+.icon { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; border: 0; background: transparent; color: var(--muted); cursor: pointer; padding: 0; }
+.icon:hover { background: var(--bg); color: var(--ink); }
+.icon svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon.star[aria-pressed="true"] { color: var(--seal); }
+.icon.star[aria-pressed="true"] svg { fill: currentColor; }
+.grid.compact .icon.big { display: none; }
+.empty { color: var(--muted); padding: 30px 0; }
+
+.info { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 12px; }
+.info > div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; }
+.info h3 { font-family: var(--font-head); font-size: 15px; margin: 0 0 6px; }
+.info p, .info li { font-size: 14px; color: var(--muted); margin: 0; }
+.info ul { margin: 0; padding-left: 18px; }
+.info b { color: var(--ink); font-weight: 600; }
+.tone { font-variant-numeric: tabular-nums; }
+
+/* Show-to-someone overlay */
+.overlay { position: fixed; inset: 0; z-index: 20; background: var(--surface); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; text-align: center; padding: calc(env(safe-area-inset-top, 0px) + 24px) max(20px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 24px) max(20px, env(safe-area-inset-left, 0px)); }
+.overlay { justify-content: space-between; gap: 12px; }
+.overlay .fit { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden; }
+.overlay .fit-inner { display: flex; flex-direction: column; align-items: center; gap: .15em; max-width: 100%; }
+.overlay .hz { font-family: var(--font-hz); font-weight: 700; font-size: 1em; line-height: 1.15; overflow-wrap: anywhere; }
+.overlay .line2 { font-family: var(--font-hz); font-weight: 500; font-size: .55em; line-height: 1.2; overflow-wrap: anywhere; }
+.overlay .sub { display: flex; flex-direction: column; gap: 4px; flex: none; }
+.overlay .py { color: var(--jade); font-size: clamp(20px, 3vw, 28px); font-weight: 500; }
+.overlay .en { color: var(--muted); font-size: 17px; }
+.overlay .actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.btn { font: inherit; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+.btn.primary { background: var(--seal); border-color: var(--seal); color: var(--surface); font-weight: 600; }
+[hidden] { display: none !important; }
+.offline { margin-top: 14px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.offline span { color: var(--muted); font-size: 13px; min-width: 0; flex: 1 1 220px; }
+footer { color: var(--muted); font-size: 13px; padding-block: 0 40px; }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style></head><body style="margin:0"><header class="top wrap">
   <div class="eyebrow">WDRC 2026 · Guangzhou · 6–13 Dec</div>
   <h1><span>Mandarin phrasebook</span> <span class="hz">普通话</span></h1>
   <p class="lede">Tap any card to hear it. The square icon shows the phrase full screen, so you can hand your phone to a taxi driver or waiter. Star the ones you use most.</p>
   
-  <div id="voiceMsg" class="voice"><strong>No Chinese voice found on this device yet.</strong> Tapping a card will try anyway. On Windows, add Chinese (Simplified) under Settings, Time and language, Speech, or open the page in Edge, which has online Chinese voices. iPhone and Android phones usually have one built in.</div>
+  <div id="voiceMsg" class="voice" hidden=""><strong>No Chinese voice found on this device yet.</strong> Tapping a card will try anyway. On Windows, add Chinese (Simplified) under Settings, Time and language, Speech, or open the page in Edge, which has online Chinese voices. iPhone and Android phones usually have one built in.</div>
   <nav class="tiles" id="tiles" aria-label="Browse categories"><button type="button" class="tile" data-cat="basics"><span class="hz">问候</span><span class="nm">Greetings and politeness</span><span class="ct">22 phrases</span></button><button type="button" class="tile" data-cat="numbers"><span class="hz">数字</span><span class="nm">Numbers</span><span class="ct">18 phrases</span></button><button type="button" class="tile" data-cat="money"><span class="hz">付钱</span><span class="nm">Money and paying</span><span class="ct">14 phrases</span></button><button type="button" class="tile" data-cat="taxi"><span class="hz">交通</span><span class="nm">Taxi and directions</span><span class="ct">20 phrases</span></button><button type="button" class="tile" data-cat="hotel"><span class="hz">酒店</span><span class="nm">Hotel</span><span class="ct">14 phrases</span></button><button type="button" class="tile" data-cat="food"><span class="hz">吃饭</span><span class="nm">Food and ordering</span><span class="ct">23 phrases</span></button><button type="button" class="tile" data-cat="shop"><span class="hz">购物</span><span class="nm">Shopping</span><span class="ct">13 phrases</span></button><button type="button" class="tile" data-cat="health"><span class="hz">紧急</span><span class="nm">Emergencies and health</span><span class="ct">17 phrases</span></button><button type="button" class="tile" data-cat="drone"><span class="hz">比赛</span><span class="nm">Drone, event and customs</span><span class="ct">29 phrases</span></button><button type="button" class="tile" data-cat="canto"><span class="hz">粤语</span><span class="nm">A little Cantonese</span><span class="ct">7 phrases</span></button><button type="button" class="tile star-tile" data-cat="starred"><span class="hz">★</span><span class="nm">Starred</span><span class="ct" id="starCount">0 saved</span></button></nav>
 </header>
 
@@ -2303,9 +2430,14 @@ function buildOffline() {
   body.querySelectorAll("[data-claude], iframe").forEach(el => el.remove());
   const box = body.querySelector("#offlineBox"); if (box) box.remove();
   const ov = body.querySelector("#overlay"); if (ov) ov.hidden = true;
+  const vm = body.querySelector("#voiceMsg"); if (vm) vm.hidden = true;
   body.querySelectorAll(".playing, .current").forEach(el => el.classList.remove("playing", "current"));
   activeCat = prevCat; q.value = prevQ; render(); renderChips();
-  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body style="margin:0">' + body.innerHTML + '</body></html>';
+  // The page's title, fonts and styles end up in <head>; carry them over
+  const headBits = [...document.querySelectorAll("head > title, head > style, head > link[rel='stylesheet'], head > link[rel='preconnect']")]
+    .filter(el => !el.closest("[data-claude]")).map(el => el.outerHTML).join("");
+  
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' + headBits + '</head><body style="margin:0">' + body.innerHTML + '</body></html>';
 }
 (async () => {
   const downloads = window.claude && window.claude.use ? await window.claude.use("downloads") : null;
