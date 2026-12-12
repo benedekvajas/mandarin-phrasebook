@@ -103,6 +103,7 @@ main{padding:16px 0 30px}
 .dish .dz,.req .dz{font-size:22px;font-weight:700;padding:4px 10px 0}.dish .de,.req .de{font-size:14px;font-weight:600;padding:0 10px}.dish .dn{font-size:12px;color:var(--muted);padding:0 10px}
 .reqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.req{padding:8px 0}
 .dish:focus-visible,.req:focus-visible{outline:2px solid var(--gold)}
+.q{width:100%;box-sizing:border-box;margin:8px 0 2px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:16px Inter,system-ui,sans-serif}
 .topb{position:fixed;right:14px;bottom:18px;z-index:30;display:none;background:var(--red);color:#fff;border:0;border-radius:99px;padding:12px 16px;font:600 15px Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 .topb.on{display:block}
 dl{margin:0;display:grid;gap:8px;font-size:15px}
@@ -161,7 +162,7 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 40px;border-top:1px soli
 
 <div class="bar"><div class="wrap">
   <div class="tabs" id="tabs" role="tablist" aria-label="Groups"></div>
-  <div class="frow"><button class="fbtn" id="fbtn" type="button" aria-expanded="false">Filter</button><span class="small" id="fsum"></span></div>
+  <input id="q" class="q" type="search" placeholder="Search: name, food, 中文…" aria-label="Search" autocomplete="off"><div class="frow"><button class="fbtn" id="fbtn" type="button" aria-expanded="false">Filter</button><span class="small" id="fsum"></span></div>
   <div class="filters" id="filters" aria-label="Filters" hidden></div>
 </div></div>
 
@@ -389,9 +390,9 @@ const cats=[
   d:[['Metro','Laojie (Lines 1, 3).']],map:A('东门步行街','深圳')}
 ]},
 {id:'trips',t:'Day trips',p:'Full days out of the city.',items:[
- {n:'Gulong Gorge',lo:113.15,la:24.25,ph:'ticket',zh:'古龙峡',trip:'2–2.5 h',tripn:'by car, each way',pp:'500–1,000',time:'Full day',
+ {n:'Gulong Gorge',lo:113.15,la:24.25,ph:'ticket',zh:'古龙峡',trip:'2–2.5 h',tripn:'by car, each way',pp:'265 tickets + car',time:'Full day',
   what:'A canyon park in Qingyuan, north of Guangzhou, with long glass skywalks and bridges over the gorge, a summit lift, the canyon go-kart (a track down the gorge) and coaster-style cliff rides.',
-  d:[['In December','Rafting is closed until May and some ride hours are cut, but the glass walk runs. Cold and quiet.'],['Cost','Gate 98–128, glass skywalk combo 198–288, canyon go-kart or cliff ride 58–98 each, sold at the park.'],['Taxi (DiDi)','Yes, DiDi takes you straight there: about 120 km, 2–2.5 h, roughly 350–500 RMB per car one way (estimate, plus tolls). The catch is the way back: few cars wait at the gorge in winter, so either ask the same driver to wait or come back for an agreed price, or book a day charter (包车, about 800–1,200 per car for the day). Leave by 08:00.'],['Tour','Private tour with driver and tickets from about HK$995 per booking on Klook, 07:30 or 08:30 hotel pickup, back about 18:00.'],['Train','No direct train; high-speed to Qingyuan plus a 1.5 h taxi is slower than driving.']],map:A('古龙峡','清远')}
+  d:[['In December','Rafting is closed until May and some ride hours are cut, but the glass walk runs. Cold and quiet.'],['Tickets (Qunar, Dec 2026)','Glass bridge entry 云天玻霸 113: suspension bridge, glass walkways and platform, waterfall group, summit lift. Rides are NOT included and are sold separately: canyon go-kart QQ飞车·峡道飞车 86, cliff coaster 悬崖飞车 86. Waterfalls only 47.'],['Combos','Glass bridge + go-kart 185; glass bridge + cliff coaster 185; go-kart + cliff coaster 165; all three (经典套票 Pro) 265 per person, or 490 for two people sharing one kart.'],['So','Yes, you can do only the go-kart (86), or go-kart + coaster (165) without the glass bridge. Buy on Trip.com or Qunar the day before or at the gate; prices can differ at weekends.'],['Taxi (DiDi)','Yes, DiDi takes you straight there: about 120 km, 2–2.5 h, roughly 350–500 RMB per car one way (estimate, plus tolls). The catch is the way back: few cars wait at the gorge in winter, so either ask the same driver to wait or come back for an agreed price, or book a day charter (包车, about 800–1,200 per car for the day). Leave by 08:00.'],['Tour','Private tour with driver and tickets from about HK$995 per booking on Klook, 07:30 or 08:30 hotel pickup, back about 18:00.'],['Train','No direct train; high-speed to Qingyuan plus a 1.5 h taxi is slower than driving.']],map:A('古龙峡','清远')}
 ]}
 ];
 const P={
@@ -420,7 +421,7 @@ const items=[];cats.forEach(c=>c.items.forEach(i=>{const ph=PHOTOS[i.n];if(ph){i
 const byK=Object.fromEntries(items.map(i=>[i.k,i]));
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 let tab=ls.get('gzp-tab')||'ov';if(!TABS.some(t=>t.id===tab))tab='ov';{const n=new Date(Date.now()+8*3600e3).toISOString().slice(0,10),dm={'2026-12-13':'d13','2026-12-14':'d14','2026-12-15':'d15','2026-12-16':'d16','2026-12-17':'d17','2026-12-18':'d18'};let seen=null;try{seen=sessionStorage.getItem('gzp-auto')}catch(e){}if(dm[n]&&seen!==n){tab=dm[n];try{sessionStorage.setItem('gzp-auto',n)}catch(e){}}}
-let fl=new Set();let here=ls.get('gz-here2');if(!byK[here])here=null;
+let Q='';let fl=new Set();let here=ls.get('gz-here2');if(!byK[here])here=null;
 let mine=new Set(JSON.parse(ls.get('gz-stars')||'[]').filter(k=>byK[k]));let counts={};let db=null,uid=null,uname='';
 const $=id=>document.getElementById(id);
 let voice=null;const pickV=()=>{try{const v=speechSynthesis.getVoices()||[];voice=v.find(x=>/^zh[-_]CN/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang)&&!/HK|TW|yue/i.test(x.lang))||null}catch(e){}};
@@ -447,6 +448,7 @@ const visible=list=>list.filter(i=>[...fl].every(f=>FIL.find(x=>x.id===f).f(i)))
 const renderTabs=()=>{$('tabs').innerHTML=TABS.map(t=>{const n=t.id==='list'?new Set([...mine,...Object.keys(counts).filter(k=>counts[k])]).size:t.cats?visible(items.filter(i=>t.cats.includes(i.cat))).length:'';return `<button class="tab" role="tab" type="button" data-tab="${t.id}" aria-selected="${t.id===tab}">${t.t}${n!==''?`<span class="n">${n}</span>`:''}</button>`}).join('');
  $('filters').innerHTML=FIL.map(f=>`<button class="chip" type="button" data-f="${f.id}" aria-pressed="${fl.has(f.id)}">${f.t}</button>`).join('')+(fl.size?'<button class="chip" type="button" data-f="none">Clear</button>':'');
  $('fbtn').innerHTML=fl.size?`Filter <b>(${fl.size})</b>`:'Filter';$('fsum').textContent=fl.size?FIL.filter(f=>fl.has(f.id)).map(f=>f.t).join(' · '):'';};
+let qT=0;$('q').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>{Q=e.target.value.trim();render()},200)});
 $('fbtn').addEventListener('click',()=>{const h=!$('filters').hidden;$('filters').hidden=h;$('fbtn').setAttribute('aria-expanded',!h)});
 const ESS=`<details class="ess"><summary>Good to know before you go</summary><ul>
 <li><b>Passport on you.</b> Trains, Canton Tower, museums, spas and the light festival are real-name; the original is checked at the gate.</li>
@@ -454,7 +456,7 @@ const ESS=`<details class="ess"><summary>Good to know before you go</summary><ul
 <li><b>Taxi:</b> about 3 RMB per km, 40–70 per car to most central spots; split it. Add 30–50% time at rush hour (08:00–09:30, 17:30–19:30). The hotel is 20 min walk from metro Line 21.</li>
 <li><b>Mondays:</b> most museums and Chen Clan Hall are closed.</li>
 <li><b>Weather:</b> about 10–18 °C, mostly dry. Bring a warm layer and good shoes.</li></ul></details>`;
-const render=()=>{renderTabs();const m=$('main');const t=TABS.find(x=>x.id===tab);if(t.day){renderDay(m,t);return}if(t.id==='ov'){renderOverview(m);return}setBase('swiss');
+const render=()=>{renderTabs();const m=$('main');const t=TABS.find(x=>x.id===tab);if(!Q&&t.day){renderDay(m,t);return}if(!Q&&t.id==='ov'){renderOverview(m);return}setBase('swiss');if(Q){const ws=Q.toLowerCase().split(/\s+/).filter(Boolean);const hit=items.filter(i=>{const h=[i.n,i.zh,i.addr,i.what,i.hook,(i.d||[]).map(x=>x.join(' ')).join(' ')].join(' ').toLowerCase();return ws.every(w=>h.includes(w))});const dh=(typeof DISHES!=='undefined'?DISHES:[]).map((d,n)=>[d,n]).filter(([d])=>ws.every(w=>d.join(' ').toLowerCase().includes(w)));m.innerHTML=`<section class="grp"><h2>Search: ${esc(Q)}</h2><p class="intro">${hit.length} place${hit.length===1?'':'s'}${dh.length?` and ${dh.length} dish${dh.length===1?'':'es'}`:''}. Clear the box to go back.</p>${hit.length?`<div class="grid">${hit.map(card).join('')}</div>`:''}${dh.length?`<h3 class="mh">Dishes</h3><div class="dishes">${dh.map(([d,n])=>`<button class="dish" type="button" data-dish="${n}"><span class="dz" lang="zh-CN">${d[0]}</span><span class="de">${d[2]}</span><span class="dn">${d[3]}</span></button>`).join('')}</div>`:''}${!hit.length&&!dh.length?'<div class="empty">Nothing found.</div>':''}</section>`;return}
  if(t.cats){m.innerHTML=(tab==='sights'?ESS:'')+t.cats.map(cid=>{const c=cats.find(x=>x.id===cid);const v=visible(c.items);if(!v.length&&!c.html&&!c.menu)return '';return `<section class="grp"><h2>${c.t}</h2><p class="intro">${c.p}</p>${c.menu?menuHtml():(c.html||'')}${v.length?`<div class="grid">${v.map(card).join('')}</div>`:''}</section>`}).join('')||'<div class="empty">Nothing matches these filters.</div>';}
  else if(tab==='list'){const ks=[...new Set([...mine,...Object.keys(counts).filter(k=>counts[k])])].filter(k=>byK[k]).sort((a,b)=>(counts[b]||0)-(counts[a]||0));
   m.innerHTML=`<section class="grp"><h2>Shortlist</h2><p class="intro">${db?'Spots anyone on the team starred, most stars first.':'Your starred spots. They are saved on this device; team members who can edit the page share their stars here.'}</p>${ks.length?`<div class="grid">${visible(ks.map(k=>byK[k])).map(card).join('')}</div>`:'<div class="empty">No stars yet. Tap ☆ on any card to add it.</div>'}</section>`}
@@ -589,7 +591,7 @@ const RIVER=[[113.225,23.103],[113.240,23.107],[113.255,23.112],[113.270,23.113]
 const renderMap=m=>{const pins=visible(items.filter(i=>INPLAN.has(i)&&i.lo&&inReg(TILES.gz13,i)));
  const map=tmap([{...HOT,t:'hotel'},...pins.map(i=>({lo:i.lo,la:i.la,t:'pin',k:i.k,col:mine.has(i.k)?'#e0a400':(i.cat==='local'?'#2e8b57':'#d8343a'),lab:esc(i.n.replace(/ \(.*\)/,'').replace(/ and .*$/,'').slice(0,22))}))],'Tap a pin to open its card. Red: sights and shops. Green: local food. Gold: starred. Square: hotel.',1100);
  m.innerHTML=`<section class="grp"><h2>Map</h2><p class="intro">Positions approximate. Only the stops and food spots in the plan; tap a pin to jump to its day. Shenzhen is off this map. Filters apply here too. Scroll the map sideways; it is wider than the screen.</p><div class="bigw">${map.replace('class="mini"','class="mini big"')}</div></section>`;};
-const goTo=k=>{const i=byK[k];if(!i)return;const d=DAYS.find(x=>x.steps.some(s=>s.i===i))||DAYS.find(x=>(FOOD[x.id]||[]).includes(i.n));if(!d)return;const t=TABS.find(x=>x.id===d.id);tab=t.id;ls.set('gzp-tab',tab);fl.clear();render();const el=document.querySelector(`#main [data-k="${k}"]`);if(el){el.classList.add('open');el.querySelector('[data-more]').setAttribute('aria-expanded','true');el.querySelector('[data-more]').textContent='Less';try{el.scrollIntoView({block:'start'})}catch(e){}}};
+const goTo=k=>{const i=byK[k];if(!i)return;const d=DAYS.find(x=>x.steps.some(s=>s.i===i))||DAYS.find(x=>(FOOD[x.id]||[]).includes(i.n));if(!d)return;const t=TABS.find(x=>x.id===d.id);tab=t.id;ls.set('gzp-tab',tab);fl.clear();Q='';$('q').value='';render();const el=document.querySelector(`#main [data-k="${k}"]`);if(el){el.classList.add('open');el.querySelector('[data-more]').setAttribute('aria-expanded','true');el.querySelector('[data-more]').textContent='Less';try{el.scrollIntoView({block:'start'})}catch(e){}}};
 // here
 const dist=(a,b,c,d)=>{const r=Math.PI/180,x=(c-a)*r*Math.cos((b+d)/2*r),y=(d-b)*r;return 6371*Math.hypot(x,y)};
 const showHere=(k,km,open)=>{const i=byK[k];if(!i)return;here=k;ls.set('gz-here2',k);const list=[...(P[i.ph]||[]),...P.base,...P.hotel];
@@ -614,7 +616,7 @@ document.body.addEventListener('click',e=>{if(e.target.closest('#mz')&&(e.target
  const shb=e.target.closest('[data-share]');if(shb){share(shb.dataset.share);return}
  const dsh=e.target.closest('[data-dish],[data-req]');if(dsh){if(dsh.dataset.dish!=null){const d=DISHES[+dsh.dataset.dish];openShow('我想要这个：',d[0],d[1],d[2],'我想要'+d[0])}else{const r=REQS[+dsh.dataset.req];openShow('',r[0],r[1],r[2],r[0])}return}
  const lbt=e.target.closest('[data-lb]');if(lbt){const [k,n]=lbt.dataset.lb.split('|');openLb(k,+n);return}const j=e.target.closest('[data-jump]');if(j){const el=document.querySelector(`#main [data-k="${j.dataset.jump}"]`);if(el)try{el.closest('.step').scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}return}const t=e.target.closest('[data-tab],[data-f],[data-star],[data-more],[data-here],[data-taxi],[data-say],[data-go],[data-pin]');if(!t)return;
- if(t.dataset.tab){tab=t.dataset.tab;ls.set('gzp-tab',tab);render();try{window.scrollTo({top:0})}catch(e){}}
+ if(t.dataset.tab){Q='';$('q').value='';tab=t.dataset.tab;ls.set('gzp-tab',tab);render();try{window.scrollTo({top:0})}catch(e){}}
  else if(t.dataset.f){const f=t.dataset.f;if(f==='none')fl.clear();else fl.has(f)?fl.delete(f):fl.add(f);render()}
  else if(t.dataset.star){e.preventDefault();toggleStar(t.dataset.star)}
  else if('more' in t.dataset){const c=t.closest('.card');const o=c.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?'Less':'Details'}
