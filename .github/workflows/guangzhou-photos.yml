@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [guangzhou/photos.json, guangzhou/tools/fetch_photos.py]
+    paths: [guangzhou/photos.json, guangzhou/tools/fetch_photos.py, guangzhou/tools/fetch_extras.py]
 permissions:
   contents: write
 jobs:
@@ -12,9 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 guangzhou/tools/fetch_photos.py
+      - run: python3 guangzhou/tools/fetch_extras.py
+        timeout-minutes: 30
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add guangzhou/img guangzhou/credits.json
+          git add guangzhou/img guangzhou/credits.json guangzhou/extras.json
           git diff --cached --quiet || git commit -m "Fetch Guangzhou guide photos"
           git push
