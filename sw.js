@@ -1,5 +1,5 @@
 // Offline cache: app files up front, Google Fonts as they are first used.
-const CACHE = "phrasebook-v3";
+const CACHE = "phrasebook-v4";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -12,6 +12,8 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   const isFont = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
+  // The Guangzhou guide lives in its own folder; leave it alone
+  if (url.origin === location.origin && url.pathname.includes("/guangzhou/")) return;
   if (req.mode === "navigate") {
     // Network first so updates arrive, cached copy when offline
     // Only a good response replaces the saved copy; errors (404, offline) fall back to it
