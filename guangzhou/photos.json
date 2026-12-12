@@ -72,17 +72,17 @@
   "Teemall Guangzhou"
  ],
  "Dongshankou": [
-  "Dongshan villas Guangzhou",
-  "Dongshan Yuexiu red brick",
-  "Xinhepu Road"
+  "Dongshan Guangzhou villa",
+  "Dongshan Xinhe Pu",
+  "Guangzhou Dongshan"
  ],
  "Yide Road and Onelink Plaza (toys, gifts)": [
   "Yide Road Guangzhou",
   "Yide Lu"
  ],
  "Baima Clothing Market": [
-  "Baima Clothing Market",
-  "Guangzhou railway station Baima"
+  "Baima clothing",
+  "Guangzhou wholesale clothing market"
  ],
  "Shisanhang clothing market": [
   "Shisanhang Guangzhou",
@@ -93,8 +93,8 @@
   "Guangzhou leather market"
  ],
  "Guangzhou Beauty Exchange Center (Meibo City)": [
-  "Guangzhou cosmetics market",
-  "Sanyuanli Avenue"
+  "cosmetics shop China",
+  "cosmetics market"
  ],
  "Shahe clothing markets": [
   "Shahe Guangzhou",
@@ -114,8 +114,8 @@
   "Wonton noodles Guangzhou"
  ],
  "24-hour spa": [
-  "Hot spring bath China",
-  "Sauna spa China"
+  "spa pool China",
+  "hot spring resort pool"
  ],
  "Pei Pa Koa herbal cough syrup": [
   "Nin Jiom Pei Pa Koa",
@@ -168,12 +168,133 @@
   "Gulongxia glass bridge",
   "Qingyuan glass bridge"
  ],
- "_redo": [
-  "Light festival",
-  "Tiyu Xilu malls and Grandview Mall",
-  "Dongshankou",
-  "Dim sum (yum cha)",
-  "Shenzhen Bay Park",
-  "OCT Loft"
+ "_redo": [],
+ "Race venue: Guangdong Olympic Sports Center": [
+  "Guangdong Olympic Stadium",
+  "Guangdong Olympic Sports Center"
+ ],
+ "MANWAH model shop (文华模型)": [
+  "Gunpla model kit",
+  "plastic model kit",
+  "scale model kits shop"
+ ],
+ "Bingsheng Pinwei (black char siu)": [
+  "char siu",
+  "Cantonese barbecued pork"
+ ],
+ "Datong Restaurant (dim sum)": [
+  "dim sum Guangzhou restaurant",
+  "yum cha"
+ ],
+ "Wisca (sizzling claypot)": [
+  "claypot Cantonese",
+  "clay pot dish"
+ ],
+ "Dayang slow-cooked soups": [
+  "Cantonese soup",
+  "double boiled soup"
+ ],
+ "Yinji rice rolls": [
+  "cheung fun",
+  "rice noodle roll"
+ ],
+ "Rong Yi Fa beef offal": [
+  "beef offal Hong Kong",
+  "ngau zap"
+ ],
+ "North Garden (Beiyuan) dim sum": [
+  "North Garden Restaurant Guangzhou",
+  "Beiyuan restaurant"
+ ],
+ "Xintaile (claypot eel)": [
+  "eel claypot",
+  "eel rice"
+ ],
+ "Chen Tian Ji (fish skin)": [
+  "fish skin salad",
+  "Cantonese congee"
+ ],
+ "Nanxin desserts (double-skin milk)": [
+  "double skin milk",
+  "Shuang pi nai"
+ ],
+ "Xiang Qun (home-style Cantonese)": [
+  "ginger scallion chicken",
+  "Cantonese cuisine dish"
+ ],
+ "Qiaomei Shijia (roast pigeon)": [
+  "roast pigeon",
+  "Cantonese roast squab"
+ ],
+ "Dish: Har gow": [
+  "har gow",
+  "shrimp dumpling"
+ ],
+ "Dish: Siu mai": [
+  "siu mai"
+ ],
+ "Dish: Char siu bao": [
+  "char siu bao"
+ ],
+ "Dish: Cheung fun": [
+  "cheung fun"
+ ],
+ "Dish: Chicken feet": [
+  "dim sum chicken feet",
+  "phoenix claws"
+ ],
+ "Dish: Egg tart": [
+  "egg tart Hong Kong",
+  "Cantonese egg tart"
+ ],
+ "Dish: Turnip cake": [
+  "turnip cake"
+ ],
+ "Dish: Roast goose": [
+  "roast goose"
+ ],
+ "Dish: Char siu": [
+  "char siu"
+ ],
+ "Dish: White cut chicken": [
+  "white cut chicken",
+  "Hainanese chicken"
+ ],
+ "Dish: Wonton noodles": [
+  "wonton noodles"
+ ],
+ "Dish: Sampan congee": [
+  "congee",
+  "sampan congee"
+ ],
+ "Dish: Claypot rice": [
+  "claypot rice",
+  "bo zai fan"
+ ],
+ "Dish: Beef ho fun": [
+  "beef chow fun",
+  "ho fun"
+ ],
+ "Dish: Choy sum": [
+  "choy sum",
+  "Chinese greens oyster sauce"
+ ],
+ "Dish: Double-skin milk": [
+  "double skin milk",
+  "milk pudding"
+ ],
+ "Dish: Steamed fish": [
+  "steamed fish Cantonese",
+  "steamed grouper"
+ ],
+ "Dish: Beef offal": [
+  "beef offal"
+ ],
+ "Dish: Coconut chicken hotpot": [
+  "coconut chicken hot pot",
+  "hot pot"
+ ],
+ "Dish: Roast pigeon": [
+  "roast pigeon"
  ]
 }
