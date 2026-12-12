@@ -1,0 +1,22 @@
+name: Fetch Guangzhou guide map tiles
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [guangzhou/tiles_regions.json, guangzhou/tools/fetch_tiles.py]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: python3 guangzhou/tools/fetch_tiles.py
+        timeout-minutes: 20
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add guangzhou/tiles guangzhou/tiles.json
+          git diff --cached --quiet || git commit -m "Fetch Guangzhou map tiles"
+          git pull --rebase && git push
