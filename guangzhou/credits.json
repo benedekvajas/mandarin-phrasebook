@@ -11,35 +11,11 @@
   "source": "https://commons.wikimedia.org/wiki/File:Huacheng_Square_Guangzhou.jpg",
   "title": "File:Huacheng Square Guangzhou.jpg"
  },
- "Ersha Island Art Park": {
-  "file": "img/ersha-island-art-park.jpg",
-  "credit": "Tim Wu, CC BY-SA 4.0, Wikimedia Commons",
-  "source": "https://commons.wikimedia.org/wiki/File:Construction_Site,_Ersha_Island_Station,_Guangzhou_Metro_20220206.jpg",
-  "title": "File:Construction Site, Ersha Island Station, Guangzhou Metro 20220206.jpg"
- },
- "Party Pier": {
-  "file": "img/party-pier.jpg",
-  "credit": "Tim Wu, CC BY-SA 4.0, Wikimedia Commons",
-  "source": "https://commons.wikimedia.org/wiki/File:THZ1_006_leaving_Party_Pier_Station,_Guangzhou_Tram_20230701.jpg",
-  "title": "File:THZ1 006 leaving Party Pier Station, Guangzhou Tram 20230701.jpg"
- },
- "Haizhu Tram along the river": {
-  "file": "img/haizhu-tram-along-the-river.jpg",
-  "credit": "KOP-SEE, CC0, Wikimedia Commons",
-  "source": "https://commons.wikimedia.org/wiki/File:Haizhu_Tram_Inside_Jan_09_2015.jpg",
-  "title": "File:Haizhu Tram Inside Jan 09 2015.jpg"
- },
  "Light festival": {
   "file": "img/light-festival.jpg",
   "credit": "PQ77wd, CC BY-SA 4.0, Wikimedia Commons",
   "source": "https://commons.wikimedia.org/wiki/File:LED_Screen_for_Guangzhou_International_Light_Festival.jpg",
   "title": "File:LED Screen for Guangzhou International Light Festival.jpg"
- },
- "Guangdong Museum": {
-  "file": "img/guangdong-museum.jpg",
-  "credit": "Yuriy kosygin, CC BY-SA 3.0, Wikimedia Commons",
-  "source": "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E5%9F%94%E9%87%91%E5%BB%A3%E7%A6%8F%E5%85%AC%E9%A4%A8.jpg",
-  "title": "File:北埔金廣福公館.jpg"
  },
  "Chen Clan Ancestral Hall": {
   "file": "img/chen-clan-ancestral-hall.jpg",
@@ -58,5 +34,179 @@
   "credit": "Rutger van der Maar, CC BY 2.0, Wikimedia Commons",
   "source": "https://commons.wikimedia.org/wiki/File:Shamian_001.jpg",
   "title": "File:Shamian 001.jpg"
+ },
+ "Ersha Island Art Park": {
+  "file": "img/ersha-island-art-park.jpg",
+  "credit": "钉钉, CC BY-SA 4.0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:Canton_Tower_seen_from_Er_Sha_Island.jpg",
+  "title": "File:Canton Tower seen from Er Sha Island.jpg"
+ },
+ "Party Pier": {
+  "file": "img/party-pier.jpg",
+  "credit": "Shujianyang, CC0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:Zhujiang_New_Town_of_Guangzhou_at_night_02.jpg",
+  "title": "File:Zhujiang New Town of Guangzhou at night 02.jpg"
+ },
+ "Haizhu Tram along the river": {
+  "file": "img/haizhu-tram-along-the-river.jpg",
+  "credit": "N509FZ, CC BY-SA 4.0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:Haizhu_Tram_007_at_Canton_Tower_(20180923175434).jpg",
+  "title": "File:Haizhu Tram 007 at Canton Tower (20180923175434).jpg"
+ },
+ "Guangdong Museum": {
+  "file": "img/guangdong-museum.jpg",
+  "credit": "Shujianyang, CC0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:Guangdong_Museum.jpg",
+  "title": "File:Guangdong Museum.jpg"
+ },
+ "Shangxiajiu pedestrian street": {
+  "file": "img/shangxiajiu-pedestrian-street.jpg",
+  "credit": "The original uploader was Mungs at Chinese Wikipedia., CC BY-SA 3.0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:Shangxiajiu.JPG",
+  "title": "File:Shangxiajiu.JPG"
+ },
+ "Liwan Lake Park": {
+  "file": "img/liwan-lake-park.jpg",
+  "credit": "MeiOLA 2290 WMENSZ, CC0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:GD_%E5%BB%A3%E6%9D%B1_Guangdong_%E5%BB%A3%E5%B7%9E_Guangzhou_%E8%8D%94%E7%81%A3%E5%8D%80_Liwan_%E9%BE%8D%E6%B4%A5%E8%A5%BF%E8%B7%AF_Longjin_West_Road_%E8%8D%94%E7%81%A3%E6%B9%96%E5%85%AC%E5%9C%92_LiwanHu_Park_lake_n_trees_June_2025_R12S_01.jpg",
+  "title": "File:GD 廣東 Guangdong 廣州 Guangzhou 荔灣區 Liwan 龍津西路 Longjin West Road 荔灣湖公園 LiwanHu Park lake n trees June 2025 R12S 01.jpg"
+ },
+ "Sacred Heart Cathedral": {
+  "file": "img/sacred-heart-cathedral.jpg",
+  "credit": "Shujianyang, CC BY-SA 4.0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:Sacred_Heart_Cathedral_of_Guangzhou_2025.06_05.jpg",
+  "title": "File:Sacred Heart Cathedral of Guangzhou 2025.06 05.jpg"
+ },
+ "Beijing Road pedestrian street": {
+  "file": "img/beijing-road-pedestrian-street.jpg",
+  "credit": "Windmemories, CC BY-SA 4.0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:20250222_Street_scene_of_Beijing_Road_03.jpg",
+  "title": "File:20250222 Street scene of Beijing Road 03.jpg"
+ },
+ "Yuexiu Park": {
+  "file": "img/yuexiu-park.jpg",
+  "credit": "Yumeto, CC BY-SA 4.0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:20260120_Five-ram_statue.jpg",
+  "title": "File:20260120 Five-ram statue.jpg"
+ },
+ "Baiyun Mountain": {
+  "file": "img/baiyun-mountain.jpg",
+  "credit": "古海岸遗址, CC BY-SA 4.0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:Guangzhou_Baiyun_Mountain_20230515.150422.jpg",
+  "title": "File:Guangzhou Baiyun Mountain 20230515.150422.jpg"
+ },
+ "Tiyu Xilu malls and Grandview Mall": {
+  "file": "img/tiyu-xilu-malls-and-grandview-mall.jpg",
+  "credit": "Tim Wu, CC BY-SA 4.0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:AITO_M9_in_Grandview_Mall,_Guangzhou_20240214-A.jpg",
+  "title": "File:AITO M9 in Grandview Mall, Guangzhou 20240214-A.jpg"
+ },
+ "Dongshankou": {
+  "file": "img/dongshankou.jpg",
+  "credit": "Tweatkn, CC BY-SA 3.0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:DongshankouLine1Platform.jpg",
+  "title": "File:DongshankouLine1Platform.jpg"
+ },
+ "Yide Road and Onelink Plaza (toys, gifts)": {
+  "file": "img/yide-road-and-onelink-plaza-toys-gifts.jpg",
+  "credit": "MeiOLA 2290 WMENSZ, CC0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:GD_%E5%BB%A3%E6%9D%B1_Guangdong_%E5%BB%A3%E5%B7%9E_Guangzhou_%E8%B6%8A%E7%A7%80_Yuexiu_%E4%B8%80%E5%BE%B7%E8%B7%AF_Yide_Road_building_June_2025_R12S_06.jpg",
+  "title": "File:GD 廣東 Guangdong 廣州 Guangzhou 越秀 Yuexiu 一德路 Yide Road building June 2025 R12S 06.jpg"
+ },
+ "Shisanhang clothing market": {
+  "file": "img/shisanhang-clothing-market.jpg",
+  "credit": "Unknown Chinese artist, Public domain, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:Canton_factories.jpg",
+  "title": "File:Canton factories.jpg"
+ },
+ "Sanyuanli leather and bag markets": {
+  "file": "img/sanyuanli-leather-and-bag-markets.jpg",
+  "credit": "Chinatravelsavvy, CC BY-SA 3.0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:Guangzhou_Wholesale_Leather_Markets.jpg",
+  "title": "File:Guangzhou Wholesale Leather Markets.jpg"
+ },
+ "Shahe clothing markets": {
+  "file": "img/shahe-clothing-markets.jpg",
+  "credit": "Chinatravelsavvy, CC BY-SA 3.0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:Guangzhou_Wholesale_Market_3.jpg",
+  "title": "File:Guangzhou Wholesale Market 3.jpg"
+ },
+ "Jiangnanxi underground mall": {
+  "file": "img/jiangnanxi-underground-mall.jpg",
+  "credit": "GZMTR, CC BY-SA 4.0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:Jiangnanxi_South_CON.jpg",
+  "title": "File:Jiangnanxi South CON.jpg"
+ },
+ "Dim sum (yum cha)": {
+  "file": "img/dim-sum-yum-cha.jpg",
+  "credit": "MeiOLA 2290 WMENSZ, CC0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:GD_%E5%BB%A3%E6%9D%B1_Guangdong_%E5%BB%A3%E5%B7%9E_Guangzhou_%E8%8D%94%E7%81%A3%E5%8D%80_Liwan_%E9%BE%8D%E6%B4%A5%E8%A5%BF%E8%B7%AF_Longjin_West_Road_shop_%E6%B3%AE%E6%BA%AA%E9%85%92%E5%AE%B6_Pan_Xi_Restaurant_%E9%BB%9E%E5%BF%83_dim_sum_list_June_2025_R12S.jpg",
+  "title": "File:GD 廣東 Guangdong 廣州 Guangzhou 荔灣區 Liwan 龍津西路 Longjin West Road shop 泮溪酒家 Pan Xi Restaurant 點心 dim sum list June 2025 R12S.jpg"
+ },
+ "Xihua Road street food": {
+  "file": "img/xihua-road-street-food.jpg",
+  "credit": "ZhengZhou, CC BY-SA 4.0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:Dried_shrimp_rice_noodle_roll.jpg",
+  "title": "File:Dried shrimp rice noodle roll.jpg"
+ },
+ "Pei Pa Koa herbal cough syrup": {
+  "file": "img/pei-pa-koa-herbal-cough-syrup.jpg",
+  "credit": "Mk2010, CC BY-SA 3.0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:Nin_Jiom_Pei_Pa_Koa_at_HKTDC_Food_Expo_2011.jpg",
+  "title": "File:Nin Jiom Pei Pa Koa at HKTDC Food Expo 2011.jpg"
+ },
+ "Huaqiangbei electronics market": {
+  "file": "img/huaqiangbei-electronics-market.jpg",
+  "credit": "Lyg 2001, CC BY-SA 4.0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:Huaqiangbei_July_2024_(1).jpg",
+  "title": "File:Huaqiangbei July 2024 (1).jpg"
+ },
+ "Ping An Finance Centre, Free Sky": {
+  "file": "img/ping-an-finance-centre-free-sky.jpg",
+  "credit": "Shihu7, CC BY-SA 4.0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:Shenzhen_Skyline_Fuhua_Road_Ping_An_International_Finance_Center.jpg",
+  "title": "File:Shenzhen Skyline Fuhua Road Ping An International Finance Center.jpg"
+ },
+ "Shenzhen Bay Park": {
+  "file": "img/shenzhen-bay-park.jpg",
+  "credit": "Sparktour, CC BY-SA 4.0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:Shenzhen_Bay_Bridge_To_HK_on_Shenzhen_Side.jpg",
+  "title": "File:Shenzhen Bay Bridge To HK on Shenzhen Side.jpg"
+ },
+ "OCT Loft": {
+  "file": "img/oct-loft.jpg",
+  "credit": "Dinkun Chen, CC BY-SA 4.0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:OCT_LOFT,_SHENZHEN_(52).jpg",
+  "title": "File:OCT LOFT, SHENZHEN (52).jpg"
+ },
+ "Window of the World": {
+  "file": "img/window-of-the-world.jpg",
+  "credit": "Dinkun Chen, CC BY-SA 4.0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:WINDOWS_OF_THE_WORLD_SHENZHEN_(37).jpg",
+  "title": "File:WINDOWS OF THE WORLD SHENZHEN (37).jpg"
+ },
+ "Dafen Oil Painting Village": {
+  "file": "img/dafen-oil-painting-village.jpg",
+  "credit": "Mx. Granger, CC0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:Artists_at_work_in_Dafen_Oil_Painting_Village.jpg",
+  "title": "File:Artists at work in Dafen Oil Painting Village.jpg"
+ },
+ "Sea World, Shekou": {
+  "file": "img/sea-world-shekou.jpg",
+  "credit": "Charlie fong, CC BY-SA 4.0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:Sea_World_in_Shekou_Shenzhen2021.jpg",
+  "title": "File:Sea World in Shekou Shenzhen2021.jpg"
+ },
+ "Dongmen pedestrian street": {
+  "file": "img/dongmen-pedestrian-street.jpg",
+  "credit": "MNXANL, CC BY-SA 4.0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:201609_Dongmen,_Shenzhen_1.jpg",
+  "title": "File:201609 Dongmen, Shenzhen 1.jpg"
+ },
+ "Gulong Gorge": {
+  "file": "img/gulong-gorge.jpg",
+  "credit": "Silar, CC BY-SA 4.0, Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:020241120_2107_Gulongxia_Glass_Bridge.jpg",
+  "title": "File:020241120 2107 Gulongxia Glass Bridge.jpg"
  }
 }
