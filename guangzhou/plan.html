@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guangzhou day plan</title>
+<meta name="claude:search" content="Day-by-day sightseeing plan for Guangzhou and a Shenzhen day trip, 13 to 18 December: each day grouped by area to cut travel time, a route map per day, and expandable stop cards with photos, a location map, a taxi-driver card and Mandarin phrases.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+[hidden]{display:none!important}
+:root{color-scheme:dark;--bg:#131011;--panel:#1d1819;--panel2:#262021;--ink:#f3eded;--muted:#b9adae;--line:#3a3132;--red:#d8343a;--redd:#8f1519;--pink:#ff9a9a;--gold:#f2c14e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--pink)}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0}
+button{font:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.top{background:linear-gradient(180deg,var(--redd),#5a0d10);padding:10px 0}
+.top .wrap{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.top h1{font-size:22px}
+.top span{color:#f3d9d9;font-size:13px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(19,16,17,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px 0 6px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:6px 4px;min-height:46px;cursor:pointer;font-weight:600;font-size:14px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.tab[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.tab .n{font-weight:500;opacity:.75;font-size:11px}
+.frow{display:flex;align-items:center;gap:8px;padding:0 0 8px;flex-wrap:wrap}
+.fbtn{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:6px 12px;min-height:38px;cursor:pointer;font-size:14px;font-weight:600}
+.fbtn b{color:var(--gold)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 10px}
+.filters::-webkit-scrollbar{display:none}
+.chip{border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:6px;padding:7px 12px;min-height:40px;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{border-style:solid;border-color:var(--gold);color:var(--gold);background:rgba(242,193,78,.08)}
+.here{background:var(--panel);border-bottom:1px solid var(--line)}
+.hererow{display:flex;align-items:center;gap:10px;padding:8px 0;flex-wrap:wrap}
+.hererow .lbl{font-size:14px;color:var(--muted);flex:1 1 150px}
+.hererow .lbl b{color:var(--ink)}
+.btn{border:1px solid var(--red);color:#fff;background:var(--red);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;font-weight:600;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.btn.o{background:transparent;color:var(--pink);border-color:var(--line)}
+.btn.s{min-height:38px;padding:7px 12px;font-size:14px}
+.btn:focus-visible,.tab:focus-visible,.chip:focus-visible,.star:focus-visible,.phr:focus-visible,.more:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.herebox{padding:4px 0 16px;display:grid;gap:12px}
+.herebox h3{font-size:20px}
+.phrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.phr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:10px;padding:10px 12px;cursor:pointer}
+.phr .hz{font-size:22px;line-height:1.3}
+.phr .py{font-size:14px;color:var(--pink)}
+.phr .en{font-size:14px;color:var(--muted)}
+.phr .pl{grid-row:1/4;grid-column:2;font-size:13px;font-weight:700;color:#fff;background:var(--red);border-radius:999px;padding:7px 11px}
+.phr.on{border-color:var(--gold)}
+main{padding:16px 0 30px}
+.intro{color:var(--muted);font-size:15px;margin:0 0 14px}
+.grp{margin:4px 0 22px}
+.grp h2{font-size:22px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card.pin{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.ph{aspect-ratio:16/9;background:linear-gradient(135deg,#7a1418,#2a0b0c);display:flex;align-items:flex-end;padding:12px 14px;position:relative}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .zh{position:relative;font-family:Sora,sans-serif;font-size:26px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.ph .when{position:absolute;left:10px;top:10px;background:var(--gold);color:#1b1414;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700}
+.star{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:999px;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;cursor:pointer;line-height:1}
+.star[aria-pressed=true]{color:var(--gold)}
+.star .c{position:absolute;right:-2px;bottom:-2px;background:var(--gold);color:#1b1414;font-size:11px;font-weight:700;border-radius:999px;padding:1px 5px}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cb h3{font-size:19px}
+.hook{margin:0;color:var(--muted);font-size:15px}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.meta span{background:var(--panel2);border-radius:6px;padding:4px 9px;font-size:14px}
+.meta .pp{color:var(--gold);font-weight:600}
+.meta .tt b{color:var(--pink)}
+.more{border:0;background:none;color:var(--pink);font-weight:600;padding:6px 0;cursor:pointer;text-align:left;min-height:40px;font-size:15px}
+.det{display:none;flex-direction:column;gap:10px}
+.card.open .det{display:flex}
+.mini{margin:0;background:#171314;border:1px solid var(--line);border-radius:12px;overflow:hidden}.mini svg{display:block;width:100%;height:auto;max-height:260px}.mini figcaption{font-size:13px;color:var(--muted);padding:6px 10px}
+.det p{margin:0;font-size:15px}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -14px;padding:0 14px 4px}
+.gal figure{flex:0 0 82%;margin:0;scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:var(--panel2)}
+.gal figcaption{font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+dl{margin:0;display:grid;gap:8px;font-size:15px}
+dt{color:var(--muted);font-size:13px;font-weight:600;text-transform:none}
+dd{margin:0 0 4px}
+.btn.taxi{margin-top:auto;min-height:52px;font-size:16px;width:100%}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.acts .btn{font-size:13px;padding:8px 6px;min-height:44px}
+.cmp{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px;background:var(--panel)}
+.cmp h3{font-size:19px;margin-bottom:8px}
+.opt{border-top:1px solid var(--line);padding:10px 0;display:grid;gap:2px}
+.opt b{font-size:16px}
+.opt .v{color:var(--gold);font-weight:600}
+.small{font-size:13px;color:var(--muted)}
+.cmp ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.cmp li{margin:4px 0}
+.ess{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 14px;margin-bottom:16px}
+.ess summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.ess ul{margin:0 0 10px;padding-left:18px;font-size:15px}
+.ess li{margin:5px 0}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted)}
+.mapw{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;position:relative}
+.mapw svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.pinlab{font:600 11px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#131011;stroke-width:3px}
+.pinc{cursor:pointer}
+.legend{font-size:13px;color:var(--muted);margin:8px 4px 0}
+.ov{position:fixed;inset:0;z-index:50;background:#fff;color:#111;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:18px}
+.ov.on{display:flex}
+.ov .big{font-size:clamp(34px,10vw,72px);font-weight:700;line-height:1.2}
+.ov .mid{font-size:clamp(20px,5vw,32px)}
+.ov .en{font-size:16px;color:#555}
+.ov .btn{background:#111;border-color:#111}
+footer{color:var(--muted);font-size:13px;padding:10px 0 40px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.frow,.filters,.star{display:none!important}
+.who{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}.who span{background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:13px;color:var(--muted)}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.step{border-left:3px solid var(--line);padding-left:12px}.step.note{border-left-color:var(--panel2)}
+.sh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.tm{font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.num{background:var(--red);color:#fff;border-radius:99px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.go{font-size:14px;color:var(--muted)}.sn{margin:0 0 8px;font-size:15px}
+.ovw{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));margin:12px 0}
+.dayb{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.dayb:focus-visible{outline:2px solid var(--gold)}.dayb .dt{color:var(--gold);font-weight:700;font-size:14px}.dayb b{font-size:17px}.dayb .dw{font-size:13px;color:var(--muted)}.dayb .ds{font-size:14px;color:var(--ink);opacity:.85}
+.day .mini{margin:10px 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>Guangzhou day plan</h1><span>13–18 Dec · <a href="index.html" target="_blank" rel="noopener" style="color:var(--pink)">all options</a></span></div></header>
+
+<div class="bar"><div class="wrap">
+  <div class="tabs" id="tabs" role="tablist" aria-label="Groups"></div>
+  <div class="frow"><button class="fbtn" id="fbtn" type="button" aria-expanded="false">Filter</button><span class="small" id="fsum"></span></div>
+  <div class="filters" id="filters" aria-label="Filters" hidden></div>
+</div></div>
+
+<section class="here" aria-label="Where are you now"><div class="wrap">
+  <div class="hererow"><span class="lbl" id="hereLbl">Phrases and taxi back for where you are</span>
+  <button class="btn s" id="locBtn" type="button">I'm at…</button><button class="btn s o" id="togBtn" type="button" hidden aria-expanded="false">Phrases</button><button class="btn s o" id="clrBtn" type="button" hidden>✕</button></div>
+  <div class="herebox" id="hereBox" hidden></div>
+</div></section>
+
+<main><div class="wrap" id="main"></div></main>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Show to the taxi driver">
+  <div class="mid" lang="zh-CN">师傅，请带我去：</div>
+  <div class="big" lang="zh-CN" id="ovZh"></div>
+  <div class="mid" lang="zh-CN" id="ovAddr"></div>
+  <div class="en" id="ovEn"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" id="ovSay" type="button">Play it</button><button class="btn" id="ovX" type="button">Close</button></div>
+</div>
+
+<footer><div class="wrap">
+  <p>Prices and hours from Trip.com, Klook, China Highlights, Travel China Guide and venue guides, checked 12 Dec 2026. Travel times and taxi fares are estimates outside rush hour. Stars are shared with everyone who can edit this page; without that access they are kept on your device only. The Alipay button opens the Alipay app; ride-hailing is under 出行 (Travel) then 打车 (Taxi).</p>
+  <p id="credits"></p>
+</div></footer>
+
+<script>
+{
+const A=(q,c)=>'https://uri.amap.com/search?keyword='+encodeURIComponent(q)+'&city='+encodeURIComponent(c||'广州');
+const cats=[
+{id:'views',t:'Landmarks and views',p:'The modern skyline around Zhujiang New Town and the river, closest to the hotel.',items:[
+ {n:'Canton Tower',lo:113.3245,la:23.1065,ph:'ticket',zh:'广州塔',trip:'30 min',tripn:'taxi 40–50 per car',pp:'120–360',time:'2 h',
+  what:'The 600 m twisted TV tower, the symbol of the city. Decks at 433 m (indoor) and 450 m (outdoor), the slow "bubble tram" around the rim at 460 m, and a sky drop ride at the top.',
+  d:[['Do','Go up just before sunset (about 17:45 in December) to see the city by day and then lit up.'],['Hours','Daily 09:30–22:30, last entry about 22:00. Dusk at weekends is busy.'],['Cost','433 m deck about 120–150; 450 m outdoor deck about 195–225 (best value); bubble tram combo about 290; 488 m top about 360.'],['Book','Trip.com or Klook with your passport details; show the QR code and passport.'],['Tip','The plaza under the tower is packed. For the classic photo of the tower, go to Ersha Island Art Park or Huacheng Square instead.']],map:A('广州塔')},
+ {n:'Huacheng Square and the Opera House',lo:113.3245,la:23.119,ph:'walk',zh:'花城广场',trip:'25–30 min',tripn:'taxi 35–45 per car',pp:'Free',time:'45 min',
+  what:'The big plaza between the skyscrapers of Zhujiang New Town, with the Zaha Hadid Opera House and the library at the south end and Canton Tower straight across the river.',
+  d:[['Do','Walk, take skyline photos, combine with the Guangdong Museum or Canton Tower (25 min walk over the river).'],['Hours','Always open.']],map:A('花城广场')},
+ {n:'Ersha Island Art Park',lo:113.2985,la:23.115,ph:'walk',zh:'二沙岛艺术公园',trip:'30 min',tripn:'taxi 40–50 per car',pp:'Free',time:'1 h',
+  what:'A quiet riverside lawn on Ersha Island, a leafy island in the Pearl River, with one of the best uncrowded views of Canton Tower across the water. Good for a walk, a picnic or sunset photos.',
+  d:[['Do','Walk the riverside path, watch the tower light up after dark.'],['Hours','Open all day.'],['Getting there','No metro on the island; taxi, or walk 15 min from Dongshankou or Yuexiu Bridge.']],map:A('二沙岛艺术公园')},
+ {n:'Party Pier',lo:113.339,la:23.104,ph:'bar',zh:'珠江琶醍',trip:'30 min',tripn:'taxi 40–50 per car',pp:'Free, drinks extra',time:'Evening',
+  what:'A riverside strip of bars, craft beer spots, restaurants and clubs in the old Zhujiang Brewery, on the south bank just east of Canton Tower. One of the best free places to see the skyline at night, with rooftop terraces over the river. Busiest at the end of the week.',
+  d:[['Do','Riverside walk and night photos of Zhujiang New Town, then a beer; Cages is a big sports bar with bowling and batting cages.'],['Address','118 Yuejiang West Road, Haizhu.'],['Getting there','Haizhu Tram, Party Pier stop, or taxi.']],map:A('珠江琶醍')},
+ {n:'Haizhu Tram along the river',lo:113.327,la:23.106,ph:'transit',zh:'海珠有轨电车',trip:'30 min',tripn:'taxi to Canton Tower 40–50 per car',pp:'About 2',time:'30–45 min',
+  what:'A modern tram line along the south bank of the Pearl River, from Canton Tower east to Wanshengwei, with river and skyline views most of the way. A cheap alternative to a paid river cruise, especially at dusk.',
+  d:[['Route','Canton Tower, Liede Bridge South, Party Pier and on to Wanshengwei; ride out and back, or hop off at Party Pier.'],['Pay','Alipay transport code or metro card.']],map:A('广州塔有轨电车站')},
+ {n:'Light festival',lo:113.3225,la:23.1135,ph:'ticket',zh:'广州国际灯光节',when:'Until 14 Dec',trip:'25–30 min',tripn:'taxi 35–45 per car',pp:'Free',time:'1–2 h',
+  what:'The Guangzhou International Light Festival: Canton Tower and the East and West Towers light up together each evening, and Haixinsha island in the river has 36 light-art works.',
+  d:[['Book','Riverbank and Huacheng Square: no booking. Haixinsha island: real-name booking on WeChat (广州国际灯光节), sessions 18:30, 19:45 and 21:00, released at 12:00 the day before.'],['Tip','Taxis surge right after the show; walk a few blocks first.']],map:A('海心沙亚运公园')}
+]},
+{id:'culture',t:'Old town and culture',p:'Old Canton is west of the modern centre: carved halls, arcade streets and the colonial island.',items:[
+ {n:'Guangdong Museum',lo:113.3265,la:23.115,ph:'ticket',zh:'广东省博物馆',trip:'25–30 min',tripn:'taxi 35–45 per car',pp:'Free',time:'2–3 h',
+  what:'The province\'s main museum, in a black "lacquer box" building on Huacheng Square: Cantonese history, carved ivory and wood, porcelain and natural history.',
+  d:[['Hours','Tue–Sun 09:00–17:00, last entry 16:00. Closed Mondays.'],['Cost','Permanent halls free. Special exhibitions 50–68. English audio guide 40.'],['Book','Free real-name time slot on the museum\'s WeChat account (广东省博物馆), up to 7 days ahead, released at 22:00. Original passport at the West Gate.']],map:A('广东省博物馆')},
+ {n:'Chen Clan Ancestral Hall',lo:113.2465,la:23.1262,ph:'ticket',zh:'陈家祠',trip:'40–45 min',tripn:'taxi 60–70 per car',pp:'10',time:'1.5 h',
+  what:'An 1890s clan academy and the finest example of Cantonese decorative building: courtyards with extremely detailed wood, stone, brick and ceramic carvings on every roof and wall, plus a folk-art museum inside.',
+  d:[['Hours','09:00–17:30, last entry 17:00. Go before 10:30, when tour groups arrive.'],['Cost','10, at the window or in the 陈家祠 WeChat mini-program.'],['Combine','Yongqingfang and Shamian are 10–20 min away; together they make a full old-town day.']],map:A('陈家祠')},
+ {n:'Yongqingfang and Enning Road',lo:113.24,la:23.121,ph:'shop',zh:'永庆坊',trip:'45 min',tripn:'taxi 60–70 per car',pp:'Free',time:'2 h',
+  what:'A restored old Xiguan neighbourhood: arcade streets with shops below and homes above, lanes of cafés and craft shops. Bruce Lee\'s family home is here, and the Cantonese Opera Art Museum has galleries on the history of Cantonese opera, a garden and live performances.',
+  d:[['Hours','Streets always open. Bruce Lee house Tue–Sun 09:00–17:00. Opera museum Tue–Sun 09:00–21:00.'],['Food','Rice rolls about 18, the Enning Road ice-cream parlour about 26. Shangxiajiu pedestrian street is next door for shopping and snacks.']],map:A('永庆坊')},
+ {n:'Shamian Island',lo:113.242,la:23.1085,ph:'walk',zh:'沙面',trip:'45 min',tripn:'taxi 60–70 per car',pp:'Free',time:'1.5–2 h',
+  what:'A tiny former British and French concession island with 150 colonial buildings, banyan-lined avenues, bronze street statues and river views. Calm and photogenic, best in late-afternoon light.',
+  d:[['Do','Walk the main avenue, see Our Lady of Lourdes church, have a coffee, watch the river at sunset.'],['Metro','Huangsha (Lines 1, 6), Exit E or F, then 5 min over the footbridge.']],map:A('沙面岛')},
+ {n:'Shangxiajiu pedestrian street',lo:113.247,la:23.118,ph:'shop',zh:'上下九步行街',trip:'45 min',tripn:'taxi 60–70 per car',pp:'Free',time:'1–2 h',
+  what:'One of Guangzhou\'s oldest shopping streets, lined with arcade buildings from the early 1900s: clothes, shoes, snacks and traditional desserts. Right next to Yongqingfang, so the two go together.',
+  d:[['Do','Shop and try a dessert: double-skin milk pudding or ginger milk curd.'],['Tip','Food on the street itself is pricier and touristy; for a proper meal walk 15 min to Xihua Road.'],['Hours','Shops about 10:00–22:00.'],['Metro','Changshou Lu (Line 1).']],map:A('上下九步行街')},
+ {n:'Liwan Lake Park',lo:113.238,la:23.127,ph:'walk',zh:'荔湾湖公园',trip:'45 min',tripn:'taxi 60–70 per car',pp:'Free',time:'1 h',
+  what:'A lake park in the old west of the city where locals gather in the morning for tai chi, dancing, singing and chess. One of the best places to see everyday Cantonese life. Panxi Restaurant for dim sum is at its edge.',
+  d:[['When','Early morning, about 07:00–10:00, is when it is liveliest.'],['Combine','Dim sum at Panxi, then Yongqingfang and Shangxiajiu, all within 15 min walk.'],['Metro','Changshou Lu or Zhongshan Ba (Line 1).']],map:A('荔湾湖公园')},
+ {n:'Sacred Heart Cathedral',lo:113.2635,la:23.1165,ph:'walk',zh:'石室圣心大教堂',trip:'35–40 min',tripn:'taxi 50–60 per car',pp:'Free',time:'30 min',
+  what:'A granite Gothic cathedral from 1888, one of the largest in Asia, with twin spires and stained glass.',
+  d:[['Hours','Daily 08:00–17:30; no wandering during Mass.'],['Dress','No shorts, short skirts or slippers; aprons are lent at the door.'],['Combine','Beijing Road is a 15 min walk.']],map:A('石室圣心大教堂')},
+ {n:'Beijing Road pedestrian street',lo:113.27,la:23.125,ph:'shop',zh:'北京路步行街',trip:'35–40 min',tripn:'taxi 50–60 per car',pp:'Free',time:'2 h',
+  what:'Guangzhou\'s oldest shopping street, busy and lit up at night. Glass panels in the pavement show road surfaces from the Tang to the Ming dynasty stacked on top of each other. Dafo (Big Buddha) Temple, with three 6 m bronze Buddhas, is just off the street.',
+  d:[['Do','Walk, shop, try street snacks: beef offal, double-skin milk pudding, egg tarts.'],['Food','Huifu East Road food street, 60–120 for dinner.'],['Hours','Shops about 10:00–22:00; best in the evening.'],['Tip','It is mostly a busy shopping street. For the feel of old Guangzhou, Yongqingfang is better.']],map:A('北京路步行街')}
+]},
+{id:'nature',t:'Parks and nature',p:'Two green escapes inside the city.',items:[
+ {n:'Yuexiu Park',lo:113.2655,la:23.1395,ph:'ticket',zh:'越秀公园',trip:'35 min',tripn:'taxi 50 per car',pp:'Free, museum 10',time:'2–3 h',
+  what:'Yuexiu is the district of the old city centre, and Yuexiu Park is its big hill park, the largest park in central Guangzhou: a green hill with lakes, paths and three landmarks. The Five Rams statue is the city\'s symbol (legend says five immortals rode in on rams carrying rice, so Guangzhou is the "City of Rams"). Zhenhai Tower is a five-storey red watchtower from 1380 that holds the Guangzhou Museum. Next to it runs a stretch of the old Ming city wall.',
+  d:[['Do','Walk the loop to the Five Rams and Zhenhai Tower. In the morning locals do tai chi, sing and dance here.'],['Hours','Park daily 06:00–22:00. Museum in Zhenhai Tower closed Mondays.'],['Metro','Line 2, Yuexiu Park station.']],map:A('越秀公园')},
+ {n:'Baiyun Mountain',lo:113.295,la:23.16,ph:'mountain',zh:'白云山',trip:'30–35 min',tripn:'taxi 45–55 per car to the South Gate',pp:'50 with cable car',time:'3–4 h',
+  what:'"Baiyun" means "White Cloud". It is a forested range of hills on the north edge of the city and a huge nature park where locals hike. The top, Moxing Ridge (382 m), looks out over the whole of Guangzhou.',
+  d:[['Do','Cable car up from the South Gate (南门), 20 min on a stone path to Moxing Ridge, the bird aviary in Mingchun Valley, then walk or ride down.'],['Hours','Last entry 17:30. Cable car 09:00–18:00 on weekdays. It was listed as closed for maintenance until 15 Dec 2026; electric shuttle buses run instead (10–20).'],['Cost','Entry 5; cable car 25 up, 20 down.'],['Bring','Water and a snack (few shops on the trails), a warm layer, good shoes. Don\'t feed the monkeys. Go only if the sky is clear; in fog you see nothing.'],['Tip','Go by day. For the night skyline, Party Pier or Huacheng Square are free and easier.']],map:A('白云山南门')}
+]},
+{id:'shop',t:'Markets and shopping',p:'Wholesale streets where locals shop: cheap, crowded and very Guangzhou. Pay by Alipay or cash, bargain politely.',items:[
+ {n:'Tiyu Xilu malls and Grandview Mall',lo:113.327,la:23.132,ph:'shop',zh:'正佳广场',trip:'20–25 min',tripn:'taxi 30–40 per car',pp:'Free to browse',time:'2–4 h',
+  what:'Guangzhou\'s busiest shopping district on Tianhe Road, where three of the city\'s largest malls (Grandview, Teemall, Parc Central) are linked underground like a small city. Grandview Mall is so big it is rated a 4A tourist attraction, with a polar aquarium, a natural-history museum with fossils, arcades and hundreds of shops and restaurants.',
+  d:[['Do','Wander the malls, eat in the food courts, visit Grandview Polar Ocean World (penguins, polar bears, jellyfish).'],['Hours','Malls about 10:00–22:00. Aquarium 10:00–21:30, last entry 21:00.'],['Cost','Malls free. Aquarium family ticket (1 adult + 1 child) about 200–220 on Klook or Trip.com; check the adult-only price there.'],['Metro','Tiyu Xilu (Lines 1, 3), underground link to all three malls.'],['Combine','Huacheng Square and the Canton Tower view are 10 min south by metro, good for the evening.']],map:A('正佳广场')},
+ {n:'Dongshankou',lo:113.296,la:23.124,ph:'shop',zh:'东山口',trip:'30–35 min',tripn:'taxi 45–55 per car',pp:'Free to browse',time:'2–4 h',
+  what:'Guangzhou\'s hippest neighbourhood and the place for trending local Chinese fashion brands: men\'s and women\'s clothes, shoes and accessories, many of the shops in red-brick Western-style villas built in the early 1900s by rich overseas Chinese merchants. Skip the international brands you can buy at home; this is where the local labels are.',
+  d:[['Do','Walk Miaoqian West Street (shopping) and Xuguyuan Road (villas). Shops include Badmarket (Chinese fashion and footwear), Mon Mon Shop (stationery and home), To Summer (fragrance). Look into Kui Yuan villa and gallery (free) and the Yifang Dongshan creative park.'],['Food','Liyin rice rolls, Enning Liu Fu Ji wonton noodles, hand-drip coffee at Yotree Café, Hope & Sesame speakeasy in the evening.'],['Hours','Not published; shops mostly late morning to evening. Many small shops and sights close on Mondays.'],['Prices','Local designer labels, so boutique prices rather than market prices.'],['Metro','Dongshankou station, Lines 1 and 6.']],map:A('东山口')},
+ {n:'Yide Road and Onelink Plaza (toys, gifts)',lo:113.262,la:23.117,ph:'market',zh:'一德路',trip:'40 min',tripn:'taxi 55–65 per car',pp:'Free to browse',time:'2–3 h',
+  what:'A century-old wholesale street by Yide Lu metro station, at the south end of the old centre near the river. It is best known for dried seafood (about 200 shops), dried fruit, nuts, teas and snacks, and for big multi-floor markets of toys, gifts, decorations, phone accessories and anime merchandise (Onelink International Plaza, 39 Jiefang South Road). There are also small cheap fashion shops in the lanes around the station, which is likely the clothing strip from TikTok.',
+  d:[['Do','Walk Yide Road from the station, look into Onelink Plaza, try snacks and teas. Good for cheap gifts and souvenirs.'],['Hours','Most shops about 09:30–17:30 or 18:00, every day. Weekday mornings are calmest.'],['Prices','Wholesale prices; most shops sell single items too, some only by the box, so ask. Buying several gets a discount. Dried seafood is priced per jin (500 g).'],['Metro','Line 6, Yide Lu station; Haizhu Square (Lines 2, 6) is 5 min away.'],['Combine','Sacred Heart Cathedral is a 5 min walk, Beijing Road 15 min.'],['Note','The exact clothing strip from the video is not confirmed in any guide; the station area is the place to look.']],map:A('一德路站')},
+ {n:'Baima Clothing Market',lo:113.262,la:23.15,ph:'market',zh:'白马服装市场',trip:'35–40 min',tripn:'taxi 50–60 per car',pp:'Free to browse',time:'2–3 h',
+  what:'One of the most famous clothing wholesale markets in China, a tower opposite Guangzhou Railway Station with thousands of stalls of mid-range to better-quality fashion, new styles every day.',
+  d:[['Floors','1F accessories and shoes, 2F women, 3F premium women, 4F men, 5F casual and sportswear, 6F kids, 7F wedding and evening dresses, 8F new designers.'],['Hours','Daily about 08:30–18:00. Weekday mornings are quietest.'],['Retail?','Mostly bulk sellers. Some stalls sell single pieces at a higher price, especially accessories and the lower floors. Ask "能零售吗?" (can I buy one?).'],['Prices','Wholesale guide: T-shirts 35–60, jeans 80–150, dresses 200–400. Bargain 10–20%.'],['Metro','Guangzhou Railway Station (Lines 2, 5).']],map:A('白马服装市场')},
+ {n:'Shisanhang clothing market',lo:113.255,la:23.115,ph:'market',zh:'十三行服装批发',trip:'40 min',tripn:'taxi 55–65 per car',pp:'Free to browse',time:'1–2 h',
+  what:'The historic Thirteen Factories trading area by the river, now a cluster of clothing wholesale malls known for cheap, trendy women\'s fashion. Ten minutes\' walk from Yide Road, so easy to combine.',
+  d:[['Hours','Starts early in the morning and winds down by late afternoon; go before noon.'],['Retail?','Wholesale first; single pieces only at some stalls, at a higher price.'],['Metro','Cultural Park (Lines 6, 8) or Yide Lu (Line 6).']],map:A('十三行服装批发市场')},
+ {n:'Sanyuanli leather and bag markets',lo:113.26,la:23.165,ph:'market',zh:'三元里皮具城',trip:'35 min',tripn:'taxi 50–60 per car',pp:'Free to browse',time:'1–2 h',
+  what:'The bag and leather district north of the railway station: Zhonggang Leatherware Mall (original-design leather goods), Sanyuanli Handcrafted Leather Street (handmade bags, shoes, belts) and Baiyun Leather City.',
+  d:[['Note','Some stalls sell copies of famous brands. Bringing fake branded goods into the EU can get them seized at customs; stick to unbranded and original designs.'],['Hours','Not published; most markets here run about 09:00–18:00.'],['Retail?','Many sell single items, at retail prices.'],['Metro','Sanyuanli (Line 2).']],map:A('中港皮具城')},
+ {n:'Guangzhou Beauty Exchange Center (Meibo City)',lo:113.26,la:23.166,ph:'market',zh:'广州美博城',trip:'35 min',tripn:'taxi 50–60 per car',pp:'Free to browse',time:'1–2 h',
+  what:'China\'s big wholesale hub for cosmetics, skincare, nail and hair products and salon tools, with Chinese beauty brands at factory prices.',
+  d:[['Retail?','Many shops sell single items; best prices by the box.'],['Hours','Not published; daytime, roughly 09:00–18:00.'],['Tip','Check expiry dates and that liquids fit your luggage rules.'],['Metro','Sanyuanli (Line 2), Exit D.']],map:A('广州美博城')},
+ {n:'Shahe clothing markets',lo:113.305,la:23.155,ph:'market',zh:'沙河服装批发',trip:'20 min',tripn:'taxi 25–35 per car, closest to the hotel',pp:'Free to browse',time:'1–2 h',
+  what:'Budget fast-fashion wholesale malls along Xianlie East Road in Tianhe (Wanjia at No. 143, Nancheng at No. 149). The cheapest clothes in town; quality varies.',
+  d:[['Hours','Opens very early for traders; go in the morning.'],['Retail?','Mainly bulk; some stalls sell single pieces.'],['Metro','Shahe or Tianping Jia area (Line 6).']],map:A('沙河万佳服装批发市场')},
+ {n:'Jiangnanxi underground mall',lo:113.27,la:23.1,ph:'shop',zh:'江南西地下商城',trip:'40–45 min',tripn:'taxi 60–70 per car',pp:'Free to browse',time:'1–2 h',
+  what:'A long shopping street under Jiangnanxi Road, south of the river: small non-brand shops with cheap, trendy Chinese fast fashion (mostly for young women), plus snack chains, rice rolls and lemon tea.',
+  d:[['Metro','Line 2, Jiangnanxi station, between Exits A and B; two stops south of Haizhu Square.'],['Prices','Described as low; non-brand shops.'],['Hours','Not published; most shops open late morning to evening.']],map:A('江南西地下商城')}
+]},
+{id:'eat',t:'Food and relaxing',p:'Cantonese food is the reason many people visit. Spas are a local institution.',items:[
+ {n:'Dim sum (yum cha)',lo:113.238,la:23.1265,ph:'food',zh:'饮茶',trip:'15–45 min',tripn:'depends on the restaurant',pp:'80–150',time:'1.5 h',
+  what:'The Cantonese tea-and-dumplings meal, eaten from morning to early afternoon. Tick dishes on a paper or QR menu: har gow (shrimp dumplings), char siu bao, cheung fun (rice rolls), egg tarts.',
+  d:[['Where','Panxi Restaurant (since 1947, garden setting by Liwan Lake, near the old town), Tao Tao Ju (old brand near Yongqingfang), Guangzhou Restaurant (Wenchang branch). Hotel and Tianhe mall restaurants are closer.'],['Cost','Baskets 20–32 each plus a tea charge of 6–15. Some places add 10% service at weekends.'],['Tip','Arrive before 11:30 and take a number at the door.']],map:A('泮溪酒家')},
+ {n:'Xihua Road street food',lo:113.255,la:23.129,ph:'food',zh:'西华路',trip:'40–45 min',tripn:'taxi 55–65 per car',pp:'50–100',time:'1–2 h',
+  what:'A plain old street near Chen Clan Hall where small family restaurants have served the same Cantonese dishes for decades. Eat like a local, no tourist menus.',
+  d:[['Try','Rice rolls at Fang Ji (No. 280), wonton noodles at Xing Xing (No. 356), clay-pot rice rolls at Zhen Zhen (No. 183), black sesame soup (No. 383), beef offal soup on Jinhua Straight Street.'],['Cost','Small dishes mostly 10–40 each; a full grazing lunch 50–100.'],['Tip','Point at pictures or other people\'s plates; menus are in Chinese. A private 2-hour food tour is also sold on Klook.'],['Metro','Ximenkou or Chen Clan Academy (Line 1), 10 min walk.']],map:A('西华路')},
+ {n:'24-hour spa',lo:113.327,la:23.153,ph:'spa',zh:'水疗',trip:'20–25 min',tripn:'taxi 30–40 per car to NO.9',pp:'330–380',time:'Evening or overnight',
+  what:'A Chinese 24-hour spa: hot pools, saunas, a buffet, lounges and a sleep area, with massages extra. A good reset after race week.',
+  d:[['NO.9 Spa Club','Floors 4–7, Zhongtai International Plaza, 161 Linhe West Road, opposite Guangzhou East station. About 330 (18 h) or 380 (24 h) with buffet.'],['YOMA Space','Premium option in Pazhou, about 1,200–1,450, about 30 min.'],['Bring','Passport, swimwear (needed in shared areas), spare underwear. Towels and slippers provided. Book ahead on Trip.com.']],map:A('中泰国际广场')}
+]},
+{id:'buy',t:'Things to buy',buy:true,p:'Small everyday things that are better or cheaper in China. Show the Chinese name to the shop staff. Prices are rough guides.',items:[
+ {n:'Pei Pa Koa herbal cough syrup',zh:'念慈菴 川贝枇杷膏',pp:'About 50–90 for 300 ml',where:'Any pharmacy (药店), Watsons, supermarkets, Taobao',
+  what:'The classic Chinese loquat and honey syrup for sore throats, coughs and phlegm, by the Hong Kong brand Nin Jiom. Thick, sweet, herbal; singers use it to soothe their throat.',
+  d:[['Look for','The red-and-gold box with the old couple and child on it.'],['Flying home','Glass jar of syrup: checked luggage, wrapped. Personal-use amounts of herbal remedies are normally fine in the EU; keep it in the original box.']]},
+ {n:'UV face mask with visor',zh:'防晒面罩',pp:'About 20–60',where:'Watsons, Miniso, street stalls, Taobao',
+  what:'A light, cooling full-face sun mask with a built-in visor, worn by locals on bikes and in queues. Useful in strong sun if you forget to reapply sunscreen.',
+  d:[['Look for','"UPF50+" on the label; ice-silk (冰丝) fabric is the cooling kind.']]},
+ {n:'SPES dry shampoo',zh:'诗裴丝 免洗喷雾',pp:'About 40–70 for 150 ml',where:'Watsons, Taobao, beauty floors in malls',
+  what:'The viral Chinese dry shampoo spray with very fine powder that leaves no white residue on dark hair. Several scents; sweet grapefruit (西柚) is the popular one.',
+  d:[['Flying home','Aerosol: in checked luggage, toiletry aerosols up to 0.5 kg or 0.5 l each and 2 kg in total per person are allowed; over 100 ml is not allowed in hand luggage.']]},
+ {n:'Glacier hydrating soothing mist',zh:'冰川 舒缓保湿喷雾',pp:'About 50–120',where:'Watsons, beauty halls, Taobao',
+  what:'A face mist for dry or dehydrated skin, said to be more moisturising than the La Roche-Posay or Avène waters but light. Several Chinese brands sell "glacier water" (冰川水) mists; ask the staff for their best seller.',
+  d:[['Tip','Show the Chinese name to the staff; the TikTok\'s exact brand is not named.'],['Flying home','Over 100 ml goes in checked luggage.']]}
+]},
+{id:'shenzhen',t:'Shenzhen',p:'The tech megacity on the Hong Kong border, about 130 km south. A full day trip: about 2 hours door to door each way. Travel times below are from the Swissôtel, door to door by train.',html:`<div class="cmp"><h3>Getting there: train or taxi?</h3><div class="scroll"><table><thead><tr><th>Option</th><th>Time each way</th><th>Cost per person, one way</th></tr></thead><tbody>
+<tr><td><b>Taxi to Guangzhou East, train to Shenzhen or Futian</b><br><span class="small">Intercity train, about every 15–30 min</span></td><td>About 2 h door to door<br><span class="small">25 min taxi + 1 h–1 h 40 train</span></td><td><b>About 90–110</b><br><span class="small">train about 80 + share of a 30–40 taxi</span></td></tr>
+<tr><td><b>Taxi to Guangzhou South, G train to Shenzhen North or Futian</b><br><span class="small">Fastest trains, about 285 a day</span></td><td>About 2 h door to door<br><span class="small">45 min taxi + 30–50 min train + metro or taxi in Shenzhen</span></td><td><b>About 110–130</b><br><span class="small">train 75 (to Shenzhen North) or 82 (to Futian) + share of an 80–100 taxi</span></td></tr>
+<tr><td><b>Taxi or DiDi all the way</b></td><td>About 2–2.5 h, much longer in rush hour</td><td><b>About 100–225</b><br><span class="small">roughly 400–450 per car incl. tolls (estimate), split by 2–4</span></td></tr>
+</tbody></table></div>
+<ul><li><b>Best choice:</b> train. It is faster and does not depend on traffic. Taxi only makes sense for 4 people with lots of luggage, or late at night.</li>
+<li><b>Tickets:</b> Trip.com (English, foreign cards work) or the official 12306 app (passport registration must be approved first). Book a day ahead; enter each traveller's passport number. At the station, scan your passport at the e-gate or show it at the manual gate. Arrive 30 min early for security.</li>
+<li><b>Which Shenzhen station:</b> Futian is under the CBD, next to the Ping An tower and two metro stops from Huaqiangbei. Shenzhen (Luohu) station is beside the Hong Kong border, three stops from Huaqiangbei. Shenzhen North is far out; it is 40 min by taxi (40–55) to Huaqiangbei.</li>
+<li><b>Coming back:</b> last trains are around 22:30–23:00. Monday and Sunday evening trains fill up, so book the return too.</li></ul></div>`,items:[
+ {n:'Huaqiangbei electronics market',zh:'华强北',lo:114.0855,la:22.5447,ph:'train',trip:'About 2 h',tripn:'by train, see above',pp:'Free to browse',time:'3–5 h',
+  what:'The world\'s biggest electronics market: whole towers (SEG Plaza, Huaqiang Electronic World, Mingtong Digital City) full of stalls selling components, phones, gadgets, drones, motors and batteries. Ground floors are consumer gadgets, upper floors are parts.',
+  d:[['Hours','About 09:30–18:00 (some to 20:00), open every day including Monday.'],['Tips','Pay with Alipay or WeChat. Compare two or three stalls; the same item is often on sale several times. Test before paying. Have part names in Chinese ready. LiPos bought here fly home in hand luggage only.'],['Food','Cheap lunch in the malls and side streets, 30–60.'],['Metro','Huaqiang Road (Line 1) or Huaqiangbei (Lines 2, 7).']],map:A('华强北','深圳')},
+ {n:'Ping An Finance Centre, Free Sky',zh:'平安金融中心',lo:114.0550,la:22.5335,ph:'ticket',trip:'About 2 h',tripn:'by train to Futian, then 5 min walk',pp:'180',time:'1–1.5 h',
+  what:'Shenzhen\'s tallest tower (599 m), with an observation deck on the 116th floor at 541 m, looking over Shenzhen and across to Hong Kong. Go for sunset, about 17:45 in December.',
+  d:[['Hours','10:00–20:00 most days, last entry 19:15.'],['Book','Trip.com or Klook with your passport, or at the counter.'],['Metro','Futian or Shopping Park.']],map:A('平安金融中心','深圳')},
+ {n:'Shenzhen Bay Park',zh:'深圳湾公园',lo:113.9530,la:22.5150,ph:'walk',trip:'About 2 h 15',tripn:'by train + metro',pp:'Free',time:'1–2 h',
+  what:'A 15 km seafront park along Shenzhen Bay, with Hong Kong\'s hills across the water. Flat paths for walking or renting a bike, and one of the best sunsets in the city.',
+  d:[['Hours','Open all day.'],['Metro','Shenzhen Bay Park (Line 9) or Houhai (Lines 2, 11), 10 min walk.'],['Combine','Instead of the Ping An deck on a grey day.']],map:A('深圳湾公园','深圳')},
+ {n:'OCT Loft',zh:'华侨城创意文化园',lo:113.9970,la:22.5410,ph:'walk',trip:'About 2 h 15',tripn:'by train + metro',pp:'Free',time:'1–2 h',
+  what:'Old factory buildings turned into a creative park: galleries, design shops, bookstores, cafés and street art. Shenzhen\'s answer to a hip arts district.',
+  d:[['Hours','Park always open; shops and galleries roughly 10:00–18:00, some closed Mondays.'],['Metro','Qiaocheng East (Line 1).']],map:A('华侨城创意文化园','深圳')},
+ {n:'Window of the World',zh:'世界之窗',lo:113.9730,la:22.5360,ph:'ticket',trip:'About 2 h 15',tripn:'by train + metro',pp:'About 220',time:'3–4 h',
+  what:'A big theme park of miniature world landmarks: Eiffel Tower, pyramids, Taj Mahal and more, with evening shows. Kitsch, fun, very Chinese.',
+  d:[['Hours','10:00–21:30.'],['Metro','Window of the World (Lines 1, 2). Splendid China Folk Village (about 220) is next door.']],map:A('世界之窗','深圳')},
+ {n:'Dafen Oil Painting Village',zh:'大芬油画村',lo:114.1340,la:22.6080,ph:'market',trip:'About 2 h 15',tripn:'by train + metro',pp:'Free to browse',time:'1–2 h',
+  what:'A village of painters\' studios that produces a large share of the world\'s oil-painting copies. Watch artists at work and buy paintings or commission a portrait.',
+  d:[['Prices','Small canvases from tens of RMB; bargain.'],['Metro','Dafen (Line 3).']],map:A('大芬油画村','深圳')},
+ {n:'Sea World, Shekou',zh:'海上世界',lo:113.9150,la:22.4840,ph:'food',trip:'About 2 h 30',tripn:'by train + metro',pp:'Free, food extra',time:'Evening',
+  what:'A waterfront dining and nightlife area built around a former French cruise liner, with a fountain show and international restaurants.',
+  d:[['Metro','Sea World (Line 2).'],['Back','From here, Futian station is about 25 min by taxi.']],map:A('海上世界','深圳')},
+ {n:'Dongmen pedestrian street',zh:'东门步行街',lo:114.1200,la:22.5460,ph:'shop',trip:'About 2 h',tripn:'by train to Shenzhen station, then 2 metro stops',pp:'Free',time:'1–2 h',
+  what:'Shenzhen\'s old commercial centre: a maze of bargain clothes and shoe shops and street food stalls. Close to Shenzhen (Luohu) station.',
+  d:[['Metro','Laojie (Lines 1, 3).']],map:A('东门步行街','深圳')}
+]},
+{id:'trips',t:'Day trips',p:'Full days out of the city.',items:[
+ {n:'Gulong Gorge',lo:113.15,la:24.25,ph:'ticket',zh:'古龙峡',trip:'2–2.5 h',tripn:'by car, each way',pp:'500–1,000',time:'Full day',
+  what:'A canyon park in Qingyuan, north of Guangzhou, with long glass skywalks and bridges over the gorge, a summit lift, the canyon go-kart (a track down the gorge) and coaster-style cliff rides.',
+  d:[['In December','Rafting is closed until May and some ride hours are cut, but the glass walk runs. Cold and quiet.'],['Cost','Gate 98–128, glass skywalk combo 198–288, canyon go-kart or cliff ride 58–98 each, sold at the park.'],['How','Private tour with driver and tickets from about HK$995 per booking on Klook, 07:30 or 08:30 hotel pickup, back about 18:00; cheaper split between several people. Train plus taxi on your own is slow.']],map:A('古龙峡','清远')}
+]}
+];
+const P={
+ base:[['多少钱？','Duōshǎo qián?','How much is it?'],['洗手间在哪里？','Xǐshǒujiān zài nǎlǐ?','Where is the toilet?'],['可以用支付宝吗？','Kěyǐ yòng Zhīfùbǎo ma?','Can I pay with Alipay?'],['谢谢！','Xièxie!','Thank you!']],
+ hotel:[['请送我去广州瑞士酒店，天河区华观路1961号。','Qǐng sòng wǒ qù Guǎngzhōu Ruìshì Jiǔdiàn, Tiānhé Qū Huáguān Lù 1961 hào.','Please take me to the Swissôtel Guangzhou, 1961 Huaguan Road, Tianhe.']],
+ ticket:[['两张票，谢谢。','Liǎng zhāng piào, xièxie.','Two tickets, please.'],['我在网上预约了，这是我的护照。','Wǒ zài wǎngshàng yùyuē le, zhè shì wǒ de hùzhào.','I booked online; here is my passport.'],['入口在哪里？','Rùkǒu zài nǎlǐ?','Where is the entrance?'],['几点关门？','Jǐ diǎn guānmén?','What time do you close?']],
+ market:[['可以便宜一点吗？','Kěyǐ piányi yīdiǎn ma?','Can you make it a bit cheaper?'],['能零售吗？我只要一件。','Néng língshòu ma? Wǒ zhǐ yào yī jiàn.','Do you sell single pieces? I only want one.'],['买三件多少钱？','Mǎi sān jiàn duōshǎo qián?','How much for three?'],['有大一点的吗？','Yǒu dà yīdiǎn de ma?','Do you have a bigger size?'],['我再看看。','Wǒ zài kànkan.','I will look around a bit more.']],
+ shop:[['可以试一下吗？','Kěyǐ shì yīxià ma?','Can I try it on?'],['有大一点的吗？','Yǒu dà yīdiǎn de ma?','Do you have a bigger size?'],['可以便宜一点吗？','Kěyǐ piányi yīdiǎn ma?','Can you make it a bit cheaper?'],['这个是本地品牌吗？','Zhège shì běndì pǐnpái ma?','Is this a local brand?']],
+ food:[['两位。','Liǎng wèi.','Table for two.'],['有英文菜单或者图片菜单吗？','Yǒu Yīngwén càidān huòzhě túpiàn càidān ma?','Do you have an English or picture menu?'],['这个，还有这个。','Zhège, hái yǒu zhège.','This one, and this one.'],['不要辣。','Bú yào là.','Not spicy, please.'],['买单。','Mǎidān.','The bill, please.']],
+ walk:[['可以帮我们拍张照吗？','Kěyǐ bāng wǒmen pāi zhāng zhào ma?','Could you take a photo of us?'],['附近有地铁站吗？','Fùjìn yǒu dìtiě zhàn ma?','Is there a metro station nearby?']],
+ mountain:[['缆车在哪里？','Lǎnchē zài nǎlǐ?','Where is the cable car?'],['摩星岭怎么走？','Móxīng Lǐng zěnme zǒu?','How do I get to Moxing Ridge?'],['缆车今天开吗？','Lǎnchē jīntiān kāi ma?','Is the cable car running today?']],
+ bar:[['两杯啤酒，谢谢。','Liǎng bēi píjiǔ, xièxie.','Two beers, please.'],['有露台吗？','Yǒu lùtái ma?','Is there a terrace?']],
+ transit:[['这趟车到广州塔吗？','Zhè tàng chē dào Guǎngzhōu Tǎ ma?','Does this go to Canton Tower?'],['在哪里下车？','Zài nǎlǐ xià chē?','Where do I get off?']],
+ spa:[['我们要两位，二十四小时。','Wǒmen yào liǎng wèi, èrshísì xiǎoshí.','Two people, 24 hours.'],['按摩多少钱？','Ànmó duōshǎo qián?','How much is a massage?'],['储物柜在哪里？','Chǔwùguì zài nǎlǐ?','Where are the lockers?']],
+ train:[['去深圳的火车在哪里检票？','Qù Shēnzhèn de huǒchē zài nǎlǐ jiǎnpiào?','Where is the gate for the Shenzhen train?'],['这是我的护照，我在网上买了票。','Zhè shì wǒ de hùzhào, wǒ zài wǎngshàng mǎi le piào.','Here is my passport; I bought the ticket online.'],['我想买无人机电机和电池。','Wǒ xiǎng mǎi wúrénjī diànjī hé diànchí.','I want to buy drone motors and batteries.']]
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HOTEL={zh:'广州瑞士酒店',addr:'天河区华观路1961号',en:'Swissôtel Guangzhou, 1961 Huaguan Road, Tianhe'};
+const NIGHT=new Set(['Canton Tower','Huacheng Square and the Opera House','Light festival','Ersha Island Art Park','Party Pier','Haizhu Tram along the river','Beijing Road pedestrian street','Shangxiajiu pedestrian street','Tiyu Xilu malls and Grandview Mall','24-hour spa','Sea World, Shekou','Yongqingfang and Enning Road']);
+const RAIN=new Set(['Guangdong Museum','Chen Clan Ancestral Hall','Tiyu Xilu malls and Grandview Mall','Baima Clothing Market','Guangzhou Beauty Exchange Center (Meibo City)','Yide Road and Onelink Plaza (toys, gifts)','Jiangnanxi underground mall','Shahe clothing markets','Sanyuanli leather and bag markets','Shisanhang clothing market','Dim sum (yum cha)','24-hour spa','Canton Tower','Huaqiangbei electronics market','Ping An Finance Centre, Free Sky','Xihua Road street food']);
+const TABS=[{id:'ov',t:'Overview'},{id:'d13',t:'Sun 13',day:1},{id:'d14',t:'Mon 14',day:1},{id:'d15',t:'Tue 15',day:1},{id:'d16',t:'Wed 16',day:1},{id:'d17',t:'Thu 17',day:1},{id:'d18',t:'Fri 18',day:1},{id:'map',t:'Map'}];
+const FIL=[{id:'free',t:'Free',f:i=>/^Free/.test(i.pp)},{id:'near',t:'Under 30 min',f:i=>{const m=/(\d+)/.exec(i.trip||'');return !!m&&!/h/.test(i.trip)&&+m[1]<=30}},{id:'night',t:'Good at night',f:i=>NIGHT.has(i.n)},{id:'rain',t:'Rainy day',f:i=>RAIN.has(i.n)}];
+const PHOTOS={"Canton Tower": {"img": "img/canton-tower.jpg", "credit": "钉钉, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Canton_Tower_at_night_1.jpg"}, "Huacheng Square and the Opera House": {"img": "img/huacheng-square-and-the-opera-house.jpg", "credit": "Zhou Guanhuai, CC0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Huacheng_Square_Guangzhou.jpg"}, "Chen Clan Ancestral Hall": {"img": "img/chen-clan-ancestral-hall.jpg", "credit": "Shujianyang, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Chen_Clan_Ancestral_Hall_2025.06_04.jpg"}, "Yongqingfang and Enning Road": {"img": "img/yongqingfang-and-enning-road.jpg", "credit": "钉钉, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Yongqingfang.jpg"}, "Shamian Island": {"img": "img/shamian-island.jpg", "credit": "Rutger van der Maar, CC BY 2.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Shamian_001.jpg"}, "Ersha Island Art Park": {"img": "img/ersha-island-art-park.jpg", "credit": "钉钉, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Canton_Tower_seen_from_Er_Sha_Island.jpg"}, "Party Pier": {"img": "img/party-pier.jpg", "credit": "Shujianyang, CC0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Zhujiang_New_Town_of_Guangzhou_at_night_02.jpg"}, "Haizhu Tram along the river": {"img": "img/haizhu-tram-along-the-river.jpg", "credit": "N509FZ, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Haizhu_Tram_007_at_Canton_Tower_(20180923175434).jpg"}, "Guangdong Museum": {"img": "img/guangdong-museum.jpg", "credit": "Shujianyang, CC0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Guangdong_Museum.jpg"}, "Shangxiajiu pedestrian street": {"img": "img/shangxiajiu-pedestrian-street.jpg", "credit": "The original uploader was Mungs at Chinese Wikipedia., CC BY-SA 3.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Shangxiajiu.JPG"}, "Liwan Lake Park": {"img": "img/liwan-lake-park.jpg", "credit": "MeiOLA 2290 WMENSZ, CC0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:GD_%E5%BB%A3%E6%9D%B1_Guangdong_%E5%BB%A3%E5%B7%9E_Guangzhou_%E8%8D%94%E7%81%A3%E5%8D%80_Liwan_%E9%BE%8D%E6%B4%A5%E8%A5%BF%E8%B7%AF_Longjin_West_Road_%E8%8D%94%E7%81%A3%E6%B9%96%E5%85%AC%E5%9C%92_LiwanHu_Park_lake_n_trees_June_2025_R12S_01.jpg"}, "Sacred Heart Cathedral": {"img": "img/sacred-heart-cathedral.jpg", "credit": "Shujianyang, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Sacred_Heart_Cathedral_of_Guangzhou_2025.06_05.jpg"}, "Beijing Road pedestrian street": {"img": "img/beijing-road-pedestrian-street.jpg", "credit": "Windmemories, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:20250222_Street_scene_of_Beijing_Road_03.jpg"}, "Yuexiu Park": {"img": "img/yuexiu-park.jpg", "credit": "Yumeto, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:20260120_Five-ram_statue.jpg"}, "Baiyun Mountain": {"img": "img/baiyun-mountain.jpg", "credit": "古海岸遗址, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Guangzhou_Baiyun_Mountain_20230515.150422.jpg"}, "Yide Road and Onelink Plaza (toys, gifts)": {"img": "img/yide-road-and-onelink-plaza-toys-gifts.jpg", "credit": "MeiOLA 2290 WMENSZ, CC0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:GD_%E5%BB%A3%E6%9D%B1_Guangdong_%E5%BB%A3%E5%B7%9E_Guangzhou_%E8%B6%8A%E7%A7%80_Yuexiu_%E4%B8%80%E5%BE%B7%E8%B7%AF_Yide_Road_building_June_2025_R12S_06.jpg"}, "Shisanhang clothing market": {"img": "img/shisanhang-clothing-market.jpg", "credit": "Unknown Chinese artist, Public domain, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Canton_factories.jpg"}, "Sanyuanli leather and bag markets": {"img": "img/sanyuanli-leather-and-bag-markets.jpg", "credit": "Chinatravelsavvy, CC BY-SA 3.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Guangzhou_Wholesale_Leather_Markets.jpg"}, "Shahe clothing markets": {"img": "img/shahe-clothing-markets.jpg", "credit": "Chinatravelsavvy, CC BY-SA 3.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Guangzhou_Wholesale_Market_3.jpg"}, "Jiangnanxi underground mall": {"img": "img/jiangnanxi-underground-mall.jpg", "credit": "GZMTR, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Jiangnanxi_South_CON.jpg"}, "Xihua Road street food": {"img": "img/xihua-road-street-food.jpg", "credit": "ZhengZhou, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Dried_shrimp_rice_noodle_roll.jpg"}, "Pei Pa Koa herbal cough syrup": {"img": "img/pei-pa-koa-herbal-cough-syrup.jpg", "credit": "Mk2010, CC BY-SA 3.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Nin_Jiom_Pei_Pa_Koa_at_HKTDC_Food_Expo_2011.jpg"}, "Huaqiangbei electronics market": {"img": "img/huaqiangbei-electronics-market.jpg", "credit": "Lyg 2001, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Huaqiangbei_July_2024_(1).jpg"}, "Ping An Finance Centre, Free Sky": {"img": "img/ping-an-finance-centre-free-sky.jpg", "credit": "Shihu7, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Shenzhen_Skyline_Fuhua_Road_Ping_An_International_Finance_Center.jpg"}, "Window of the World": {"img": "img/window-of-the-world.jpg", "credit": "Dinkun Chen, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:WINDOWS_OF_THE_WORLD_SHENZHEN_(37).jpg"}, "Dafen Oil Painting Village": {"img": "img/dafen-oil-painting-village.jpg", "credit": "Mx. Granger, CC0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Artists_at_work_in_Dafen_Oil_Painting_Village.jpg"}, "Sea World, Shekou": {"img": "img/sea-world-shekou.jpg", "credit": "Charlie fong, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Sea_World_in_Shekou_Shenzhen2021.jpg"}, "Dongmen pedestrian street": {"img": "img/dongmen-pedestrian-street.jpg", "credit": "MNXANL, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:201609_Dongmen,_Shenzhen_1.jpg"}, "Gulong Gorge": {"img": "img/gulong-gorge.jpg", "credit": "Silar, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:020241120_2107_Gulongxia_Glass_Bridge.jpg"}, "Light festival": {"img": "img/light-festival.jpg", "credit": "Nethuzara, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Fountain_and_light_show_at_the_Canton_tower.jpg"}, "Dim sum (yum cha)": {"img": "img/dim-sum-yum-cha.jpg", "credit": "N509FZ, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Har_Gow_at_Canal_Luna_restaurant,_InterContinental_Guangzhou_Exhibition_Center_(20180923125523).jpg"}, "Shenzhen Bay Park": {"img": "img/shenzhen-bay-park.jpg", "credit": "Huangdan2060, CC0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:View_of_Shenzhen_Bay_Bridge_from_the_coast2.jpg"}, "OCT Loft": {"img": "img/oct-loft.jpg", "credit": "Dinkun Chen, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:OCT_LOFT,_SHENZHEN_(52).jpg"}};
+const EXTRAS={"Canton Tower": [{"img": "img/extra/canton-tower-1.jpg", "credit": "Daniel Lu (User:dllu), CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/canton-tower-3.jpg", "credit": "钉钉, CC BY-SA 4.0, Wikimedia Commons"}], "Huacheng Square and the Opera House": [{"img": "img/extra/huacheng-square-and-the-opera-house-1.jpg", "credit": "Guangzhou Private Tours by Janvi, CC BY 4.0, Wikimedia Commons"}, {"img": "img/extra/huacheng-square-and-the-opera-house-2.jpg", "credit": "xiquinhosilva, CC BY 2.0, Wikimedia Commons"}, {"img": "img/extra/huacheng-square-and-the-opera-house-3.jpg", "credit": "xiquinhosilva, CC BY 2.0, Wikimedia Commons"}], "Chen Clan Ancestral Hall": [{"img": "img/extra/chen-clan-ancestral-hall-1.jpg", "credit": "Shujianyang, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/chen-clan-ancestral-hall-2.jpg", "credit": "Shujianyang, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/chen-clan-ancestral-hall-3.jpg", "credit": "Shujianyang, CC BY-SA 4.0, Wikimedia Commons"}], "Yongqingfang and Enning Road": [{"img": "img/extra/yongqingfang-and-enning-road-1.jpg", "credit": "钉钉, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/yongqingfang-and-enning-road-2.jpg", "credit": "钉钉, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/yongqingfang-and-enning-road-3.jpg", "credit": "钉钉, CC BY-SA 4.0, Wikimedia Commons"}], "Shamian Island": [{"img": "img/extra/shamian-island-1.jpg", "credit": "Rutger van der Maar, CC BY 2.0, Wikimedia Commons"}, {"img": "img/extra/shamian-island-2.jpg", "credit": "Rutger van der Maar, CC BY 2.0, Wikimedia Commons"}, {"img": "img/extra/shamian-island-3.jpg", "credit": "unknown, CC BY-SA 3.0, Wikimedia Commons"}], "Ersha Island Art Park": [{"img": "img/extra/ersha-island-art-park-1.jpg", "credit": "Sparktour, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/ersha-island-art-park-2.jpg", "credit": "Kxx, CC BY-SA 3.0, Wikimedia Commons"}, {"img": "img/extra/ersha-island-art-park-3.jpg", "credit": "JukoFF, CC BY 4.0, Wikimedia Commons"}], "Party Pier": [{"img": "img/extra/party-pier-1.jpg", "credit": "Shujianyang, CC0, Wikimedia Commons"}, {"img": "img/extra/party-pier-2.jpg", "credit": "钉钉, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/party-pier-3.jpg", "credit": "钉钉, CC BY-SA 4.0, Wikimedia Commons"}], "Guangdong Museum": [{"img": "img/extra/guangdong-museum-1.jpg", "credit": "xiquinhosilva, CC BY 2.0, Wikimedia Commons"}, {"img": "img/extra/guangdong-museum-2.jpg", "credit": "圍棋一級, CC BY-SA 3.0, Wikimedia Commons"}, {"img": "img/extra/guangdong-museum-3.jpg", "credit": "Zhangzhugang, CC BY-SA 3.0, Wikimedia Commons"}], "Shangxiajiu pedestrian street": [{"img": "img/extra/shangxiajiu-pedestrian-street-1.jpg", "credit": "钉钉, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/shangxiajiu-pedestrian-street-2.jpg", "credit": "钉钉, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/shangxiajiu-pedestrian-street-3.jpg", "credit": "Lai.jack, CC BY-SA 3.0, Wikimedia Commons"}], "Liwan Lake Park": [{"img": "img/extra/liwan-lake-park-1.jpg", "credit": "MeiOLA 2290 WMENSZ, CC0, Wikimedia Commons"}, {"img": "img/extra/liwan-lake-park-2.jpg", "credit": "MeiOLA 2290 WMENSZ, CC0, Wikimedia Commons"}, {"img": "img/extra/liwan-lake-park-3.jpg", "credit": "MeiOLA 2290 WMENSZ, CC0, Wikimedia Commons"}], "Sacred Heart Cathedral": [{"img": "img/extra/sacred-heart-cathedral-1.jpg", "credit": "Daniel Lu (User:dllu), CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/sacred-heart-cathedral-2.jpg", "credit": "Shujianyang, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/sacred-heart-cathedral-3.jpg", "credit": "Shujianyang, CC BY-SA 4.0, Wikimedia Commons"}], "Beijing Road pedestrian street": [{"img": "img/extra/beijing-road-pedestrian-street-1.jpg", "credit": "古海岸遗址, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/beijing-road-pedestrian-street-2.jpg", "credit": "古海岸遗址, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/beijing-road-pedestrian-street-3.jpg", "credit": "古海岸遗址, CC BY-SA 4.0, Wikimedia Commons"}], "Yuexiu Park": [{"img": "img/extra/yuexiu-park-1.jpg", "credit": "Yin Jichang / Chen Benzong / Kong Fanwei, CC BY 3.0, Wikimedia Commons"}, {"img": "img/extra/yuexiu-park-2.jpg", "credit": "User:Vmenkov, CC BY-SA 3.0, Wikimedia Commons"}, {"img": "img/extra/yuexiu-park-3.jpg", "credit": "User:Vmenkov, CC BY-SA 3.0, Wikimedia Commons"}], "Baiyun Mountain": [{"img": "img/extra/baiyun-mountain-1.jpg", "credit": "古海岸遗址, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/baiyun-mountain-2.jpg", "credit": "古海岸遗址, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/baiyun-mountain-3.jpg", "credit": "古海岸遗址, CC BY-SA 4.0, Wikimedia Commons"}], "Yide Road and Onelink Plaza (toys, gifts)": [{"img": "img/extra/yide-road-and-onelink-plaza-toys-gifts-1.jpg", "credit": "MeiOLA 2290 WMENSZ, CC0, Wikimedia Commons"}, {"img": "img/extra/yide-road-and-onelink-plaza-toys-gifts-2.jpg", "credit": "MeiOLA 2290 WMENSZ, CC0, Wikimedia Commons"}, {"img": "img/extra/yide-road-and-onelink-plaza-toys-gifts-3.jpg", "credit": "MeiOLA 2290 WMENSZ, CC0, Wikimedia Commons"}], "Shisanhang clothing market": [{"img": "img/extra/shisanhang-clothing-market-1.jpg", "credit": "AnonymousUnknown author, Public domain, Wikimedia Commons"}, {"img": "img/extra/shisanhang-clothing-market-2.jpg", "credit": "William Daniell, Public domain, Wikimedia Commons"}, {"img": "img/extra/shisanhang-clothing-market-3.jpg", "credit": "Attributed to Lam Qua, Public domain, Wikimedia Commons"}], "Xihua Road street food": [{"img": "img/extra/xihua-road-street-food-1.jpg", "credit": "Asamboi, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/xihua-road-street-food-2.jpg", "credit": "DragonSamYU, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/xihua-road-street-food-3.jpg", "credit": "DragonSamYU, CC BY-SA 4.0, Wikimedia Commons"}], "Pei Pa Koa herbal cough syrup": [{"img": "img/extra/pei-pa-koa-herbal-cough-syrup-1.jpg", "credit": "Mastrocom, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/pei-pa-koa-herbal-cough-syrup-3.jpg", "credit": "Hungkloodtaoucoltm, CC BY-SA 3.0, Wikimedia Commons"}], "Huaqiangbei electronics market": [{"img": "img/extra/huaqiangbei-electronics-market-1.jpg", "credit": "Charlie fong, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/huaqiangbei-electronics-market-2.jpg", "credit": "Lyg 2001, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/huaqiangbei-electronics-market-3.jpg", "credit": "Shenzhen Pages, CC BY-SA 4.0, Wikimedia Commons"}], "Ping An Finance Centre, Free Sky": [{"img": "img/extra/ping-an-finance-centre-free-sky-1.jpg", "credit": "Charlie fong, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/ping-an-finance-centre-free-sky-2.jpg", "credit": "Gigel.atat, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/ping-an-finance-centre-free-sky-3.jpg", "credit": "N509FZ, CC BY-SA 4.0, Wikimedia Commons"}], "Window of the World": [{"img": "img/extra/window-of-the-world-1.jpg", "credit": "Dinkun Chen, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/window-of-the-world-2.jpg", "credit": "Dinkun Chen, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/window-of-the-world-3.jpg", "credit": "Dinkun Chen, CC BY-SA 4.0, Wikimedia Commons"}], "Dafen Oil Painting Village": [{"img": "img/extra/dafen-oil-painting-village-1.jpg", "credit": "Renek78, CC0, Wikimedia Commons"}, {"img": "img/extra/dafen-oil-painting-village-2.jpg", "credit": "Renek78, CC0, Wikimedia Commons"}, {"img": "img/extra/dafen-oil-painting-village-3.jpg", "credit": "Renek78, CC0, Wikimedia Commons"}], "Sea World, Shekou": [{"img": "img/extra/sea-world-shekou-1.jpg", "credit": "そらみみ (Soramimi), CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/sea-world-shekou-2.jpg", "credit": "Dinkun Chen, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/sea-world-shekou-3.jpg", "credit": "Dinkun Chen, CC BY-SA 4.0, Wikimedia Commons"}], "Dongmen pedestrian street": [{"img": "img/extra/dongmen-pedestrian-street-1.jpg", "credit": "MNXANL, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/dongmen-pedestrian-street-2.jpg", "credit": "Breandy Makallonz, CC0, Wikimedia Commons"}, {"img": "img/extra/dongmen-pedestrian-street-3.jpg", "credit": "Breandy Makallonz, CC0, Wikimedia Commons"}], "Gulong Gorge": [{"img": "img/extra/gulong-gorge-1.jpg", "credit": "Nethuzara, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/gulong-gorge-2.jpg", "credit": "Nethuzara, CC BY-SA 4.0, Wikimedia Commons"}], "Light festival": [{"img": "img/extra/light-festival-1.jpg", "credit": "JULIANISME, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/light-festival-2.jpg", "credit": "JULIANISME, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/light-festival-3.jpg", "credit": "JULIANISME, CC BY-SA 4.0, Wikimedia Commons"}], "Dim sum (yum cha)": [{"img": "img/extra/dim-sum-yum-cha-1.jpg", "credit": "T.Tseng, CC BY 2.0, Wikimedia Commons"}, {"img": "img/extra/dim-sum-yum-cha-2.jpg", "credit": "Solomon203, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/dim-sum-yum-cha-3.jpg", "credit": "Peachyeung316, CC BY-SA 4.0, Wikimedia Commons"}], "Shenzhen Bay Park": [{"img": "img/extra/shenzhen-bay-park-2.jpg", "credit": "Dinkun Chen, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/shenzhen-bay-park-3.jpg", "credit": "Dinkun Chen, CC BY-SA 4.0, Wikimedia Commons"}], "OCT Loft": [{"img": "img/extra/oct-loft-1.jpg", "credit": "Dinkun Chen, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/oct-loft-2.jpg", "credit": "Dinkun Chen, CC BY-SA 4.0, Wikimedia Commons"}, {"img": "img/extra/oct-loft-3.jpg", "credit": "Dinkun Chen, CC BY-SA 4.0, Wikimedia Commons"}]};
+const items=[];cats.forEach(c=>c.items.forEach(i=>{const ph=PHOTOS[i.n];if(ph){i.img=ph.img;i.credit=ph.credit;i.src=ph.source}i.extra=EXTRAS[i.n]||[];i.cat=c.id;i.k=(c.id+'-'+i.n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-+$/,'');i.hook=(i.what.match(/^.*?[.!?](\s|$)/)||[i.what])[0].trim();items.push(i)}));
+const byK=Object.fromEntries(items.map(i=>[i.k,i]));
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+let tab=ls.get('gzp-tab')||'ov';if(!TABS.some(t=>t.id===tab))tab='ov';
+let fl=new Set();let here=ls.get('gz-here2');if(!byK[here])here=null;
+let mine=new Set(JSON.parse(ls.get('gz-stars')||'[]').filter(k=>byK[k]));let counts={};let db=null,uid=null,uname='';
+const $=id=>document.getElementById(id);
+let voice=null;const pickV=()=>{try{const v=speechSynthesis.getVoices()||[];voice=v.find(x=>/^zh[-_]CN/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang)&&!/HK|TW|yue/i.test(x.lang))||null}catch(e){}};
+if('speechSynthesis' in window){pickV();try{speechSynthesis.onvoiceschanged=pickV}catch(e){}}
+const say=(t,el)=>{try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';if(voice)u.voice=voice;u.rate=.85;document.querySelectorAll('.phr.on').forEach(b=>b.classList.remove('on'));if(el){el.classList.add('on');u.onend=()=>el.classList.remove('on')}speechSynthesis.speak(u)}catch(e){}};
+const UA=navigator.userAgent||'';const IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&'ontouchend' in document),AND=/Android/i.test(UA);
+const amap=i=>{const q=encodeURIComponent(i.zh.split(' ')[0]);return IOS?`iosamap://poi?sourceApplication=gzguide&name=${q}&dev=0`:AND?`androidamap://poi?sourceApplication=gzguide&keywords=${q}&dev=0`:i.map};
+const card=i=>{const n=counts[i.k]||0,on=mine.has(i.k);return `<article class="card${here===i.k?' pin':''}" data-k="${i.k}"><div class="ph">${i.img?`<img src="${i.img}" alt="${esc(i.n)}" loading="lazy">`:''}<span class="zh" lang="zh-CN">${i.zh}</span>${i.when?`<span class="when">${i.when}</span>`:''}<button class="star" type="button" data-star="${i.k}" aria-pressed="${on}" aria-label="Star ${esc(i.n)}">${on?'★':'☆'}${n?`<span class="c">${n}</span>`:''}</button></div>
+<div class="cb"><h3>${i.n}</h3><p class="hook">${i.hook}</p><div class="meta"><span class="pp">${i.pp}${/^Free/.test(i.pp)?'':' RMB'}</span>${i.trip?`<span class="tt"><b>${i.trip}</b> from Swissôtel</span>`:''}${i.where?`<span>${i.where}</span>`:''}${i.time?`<span>${i.time}</span>`:''}</div>
+<button class="more" type="button" data-more aria-expanded="false">Details</button>
+<div class="det">${i.extra.length?`<div class="gal" aria-label="More photos">${i.extra.map(x=>`<figure><img src="${x.img}" alt="${esc(i.n)}" loading="lazy"><figcaption>${esc(x.credit.replace(/, Wikimedia Commons$/,""))}</figcaption></figure>`).join("")}</div>`:""}${i.lo?mini(i):""}<p>${i.what}</p>${i.map?`<p class="small"><a href="${i.map}" target="_blank" rel="noopener">Amap in the browser</a> if the app button does nothing.</p>`:''}${i.tripn?`<p class="small">Getting there: ${i.trip}, ${i.tripn}.</p>`:''}<dl>${i.d.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>
+${i.lo?`<button class="btn taxi" type="button" data-taxi="${i.k}">Taxi card: show the driver</button><div class="acts"><a class="btn o" href="${amap(i)}" target="_blank" rel="noopener">Amap app</a><a class="btn o" href="alipays://platformapi/startapp" target="_blank" rel="noopener">Alipay taxi</a><button class="btn o" type="button" data-here="${i.k}">I'm here</button></div>`:''}</div></article>`};
+const visible=list=>list.filter(i=>[...fl].every(f=>FIL.find(x=>x.id===f).f(i)));
+const renderTabs=()=>{$('tabs').innerHTML=TABS.map(t=>{const n=t.id==='list'?new Set([...mine,...Object.keys(counts).filter(k=>counts[k])]).size:t.cats?visible(items.filter(i=>t.cats.includes(i.cat))).length:'';return `<button class="tab" role="tab" type="button" data-tab="${t.id}" aria-selected="${t.id===tab}">${t.t}${n!==''?`<span class="n">${n}</span>`:''}</button>`}).join('');
+ $('filters').innerHTML=FIL.map(f=>`<button class="chip" type="button" data-f="${f.id}" aria-pressed="${fl.has(f.id)}">${f.t}</button>`).join('')+(fl.size?'<button class="chip" type="button" data-f="none">Clear</button>':'');
+ $('fbtn').innerHTML=fl.size?`Filter <b>(${fl.size})</b>`:'Filter';$('fsum').textContent=fl.size?FIL.filter(f=>fl.has(f.id)).map(f=>f.t).join(' · '):'';};
+$('fbtn').addEventListener('click',()=>{const h=!$('filters').hidden;$('filters').hidden=h;$('fbtn').setAttribute('aria-expanded',!h)});
+const ESS=`<details class="ess"><summary>Good to know before you go</summary><ul>
+<li><b>Passport on you.</b> Trains, Canton Tower, museums, spas and the light festival are real-name; the original is checked at the gate.</li>
+<li><b>Alipay or WeChat Pay</b> almost everywhere. Keep 200–300 RMB cash. 1 EUR is roughly 8 RMB.</li>
+<li><b>Taxi:</b> about 3 RMB per km, 40–70 per car to most central spots; split it. Add 30–50% time at rush hour (08:00–09:30, 17:30–19:30). The hotel is 20 min walk from metro Line 21.</li>
+<li><b>Mondays:</b> most museums and Chen Clan Hall are closed.</li>
+<li><b>Weather:</b> about 10–18 °C, mostly dry. Bring a warm layer and good shoes.</li></ul></details>`;
+const render=()=>{renderTabs();const m=$('main');const t=TABS.find(x=>x.id===tab);if(t.day){renderDay(m,t);return}if(t.id==='ov'){renderOverview(m);return}setBase('swiss');
+ if(t.cats){m.innerHTML=(tab==='sights'?ESS:'')+t.cats.map(cid=>{const c=cats.find(x=>x.id===cid);const v=visible(c.items);if(!v.length&&!c.html)return '';return `<section class="grp"><h2>${c.t}</h2><p class="intro">${c.p}</p>${c.html||''}<div class="grid">${v.map(card).join('')}</div></section>`}).join('')||'<div class="empty">Nothing matches these filters.</div>';}
+ else if(tab==='list'){const ks=[...new Set([...mine,...Object.keys(counts).filter(k=>counts[k])])].filter(k=>byK[k]).sort((a,b)=>(counts[b]||0)-(counts[a]||0));
+  m.innerHTML=`<section class="grp"><h2>Shortlist</h2><p class="intro">${db?'Spots anyone on the team starred, most stars first.':'Your starred spots. They are saved on this device; team members who can edit the page share their stars here.'}</p>${ks.length?`<div class="grid">${visible(ks.map(k=>byK[k])).map(card).join('')}</div>`:'<div class="empty">No stars yet. Tap ☆ on any card to add it.</div>'}</section>`}
+ else renderMap(m);};
+// mini map in Details
+const HOT={lo:113.398,la:23.153},TOW={lo:113.3245,la:23.1065};
+const RIV2=[[113.18,23.10],[113.225,23.103],[113.240,23.107],[113.255,23.112],[113.270,23.113],[113.285,23.113],[113.300,23.114],[113.315,23.1135],[113.330,23.1115],[113.345,23.107],[113.36,23.102],[113.38,23.099],[113.40,23.097],[113.43,23.094],[113.47,23.09]];
+const dir=(a,b)=>{const r=Math.PI/180,x=(b.lo-a.lo)*Math.cos(23.13*r),y=b.la-a.la;const n=['N','NE','E','SE','S','SW','W','NW'];return n[Math.round(((Math.atan2(x,y)/r)+360)%360/45)%8]};
+const kmTxt=k=>k<1?Math.round(k*1000)+' m':(k<10?k.toFixed(1):Math.round(k))+' km';
+const mini=i=>{const P0={lo:i.lo,la:i.la},dh=dist(HOT.lo,HOT.la,i.lo,i.la),dt=dist(TOW.lo,TOW.la,i.lo,i.la),far=dh>30,atT=dt<0.4;
+ const pts=far||atT?[HOT,P0]:[HOT,TOW,P0],c=Math.cos(23.13*Math.PI/180);
+ let lo0=Math.min(...pts.map(p=>p.lo)),lo1=Math.max(...pts.map(p=>p.lo)),la0=Math.min(...pts.map(p=>p.la)),la1=Math.max(...pts.map(p=>p.la));
+ let w=(lo1-lo0)*c,h=la1-la0;const m=Math.max(w,h)*0.18+0.004;lo0-=m/c;lo1+=m/c;la0-=m;la1+=m;w=(lo1-lo0)*c;h=la1-la0;
+ if(h<w*0.5){const e=(w*0.5-h)/2;la0-=e;la1+=e;h=la1-la0}if(w<h*1.2){const e=(h*1.2-w)/2/c;lo0-=e;lo1+=e;w=(lo1-lo0)*c}
+ const W=600,H=Math.round(W*h/w),X=lo=>(lo-lo0)/(lo1-lo0)*W,Y=la=>(la1-la)/(la1-la0)*H;
+ const pin=(p,col,lab,r)=>{const x=X(p.lo),y=Y(p.la),right=x<W*0.62;return `<circle cx="${x}" cy="${y}" r="${r+3}" fill="${col}" stroke="#fff" stroke-width="3"/><text x="${right?x+r+9:x-r-9}" y="${y+7}" text-anchor="${right?'start':'end'}" fill="#fff" font-size="22" font-family="Inter" font-weight="600" paint-order="stroke" stroke="#171314" stroke-width="5">${lab}</text>`};
+ const sw=Math.max(4,Math.min(12,W*0.0025/(lo1-lo0)));
+ return `<figure class="mini"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Rough location of ${esc(i.n)}">${far?'':`<polyline points="${RIV2.map(([a,b])=>X(a).toFixed(1)+','+Y(b).toFixed(1)).join(' ')}" fill="none" stroke="#2c5370" stroke-width="${sw.toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`}
+<line x1="${X(HOT.lo)}" y1="${Y(HOT.la)}" x2="${X(i.lo)}" y2="${Y(i.la)}" stroke="#f2c14e" stroke-width="2" stroke-dasharray="6 6" opacity=".7"/>
+${pin(HOT,'#f2c14e',far?'Hotel, Guangzhou':'Hotel',9)}${far||atT?'':pin(TOW,'#6d9cc0','Canton Tower',7)}${pin(P0,'#d8343a',esc(i.n.replace(/ \(.*\)/,'').replace(/ and .*$/,'').slice(0,22)),10)}
+<text x="${W-8}" y="${H-8}" text-anchor="end" fill="#b9adae" font-size="18" font-family="Inter">N ↑ · approx.</text></svg>
+<figcaption>About ${kmTxt(dh)} ${dir(HOT,P0)} of the hotel${far||atT?'':`, ${kmTxt(dt)} ${dir(TOW,P0)} of Canton Tower`}, straight line.${far?' River not drawn at this scale.':' Blue line: Pearl River.'}</figcaption></figure>`};
+// ===== PLAN MODE =====
+const HOTELS={swiss:{lo:113.398,la:23.153,zh:'广州瑞士酒店',addr:'天河区华观路1961号',en:'Swissôtel Guangzhou, 1961 Huaguan Road, Tianhe',short:'Swissôtel'},
+ mehood:{lo:113.300,la:23.118,zh:'美豪丽致酒店（广州二沙岛店）',addr:'',en:'Mehood Elegant Hotel, Ersha Island. Check the booking for the exact Chinese name and address.',short:'Mehood, Ersha Island'}};
+const S=(tm,go,n,note)=>({tm,go,n,note}),N=(tm,go,txt)=>({tm,go,txt});
+const DAYS=[
+{id:'d13',t:'Sun 13',date:'Sunday 13 December',base:'swiss',who:'Whole team',title:'Tianhe and the river',sum:'Everything today is within 2 km of Canton Tower, so after one taxi in the morning it is all walking, the tram and short rides. Ends with the light festival on its second-to-last night.',
+ book:['Guangdong Museum: free real-name booking in the museum\'s WeChat mini program, a day or more ahead.','Canton Tower: buy a timed ticket for about 16:30 on Trip.com or Klook, so you are up top for sunset (about 17:45).','Light festival on Haixinsha island: free booking opens at 12:00 the day before (Saturday). Without it, watch the tower show from Huacheng Square for free.'],
+ steps:[S('09:30','Taxi 25 min from the hotel','Guangdong Museum','Opens 09:00, closed Mondays. Allow about 2 h.'),
+  S('11:45','Walk 5 min','Huacheng Square and the Opera House','Skyline photos, the Opera House and the library.'),
+  N('12:30','Walk','Lunch in the malls under and around Huacheng Square (Mall of the World, Parc Central). About 50–100 per person.'),
+  S('14:30','Taxi 10 min or 1 metro stop over the river','Haizhu Tram along the river','Ride east along the river to Party Pier and back, about 45 min.'),
+  S('16:30','From the tram stop beside the tower','Canton Tower','Be on the deck by about 17:15 for sunset and the city lights coming on.'),
+  S('18:30','Walk back over the river or take a short taxi','Light festival','Three-tower show from Huacheng Square, or Haixinsha if you booked.'),
+  S('20:00','Taxi 10 min','Party Pier','Dinner and drinks with the skyline. Taxi back to the Swissôtel about 30 min.')]},
+{id:'d14',t:'Mon 14',date:'Monday 14 December',base:'swiss',who:'Whole team',title:'Shenzhen day trip',sum:'Guangzhou\'s museums and Chen Clan Hall are closed on Mondays, so this is the day to leave town. Futian station sits beside the Ping An tower, so finishing there means a short walk to the train home.',
+ book:['Train tickets both ways on Trip.com or 12306 the day before, with every traveller\'s passport number. Outbound to Futian or Shenzhen station, return from Futian.','Ping An Free Sky deck: Trip.com or Klook, about 17:00 slot.','Passports with you all day.'],
+ steps:[N('08:00','Taxi 25 min to Guangzhou East','Train to Futian or Shenzhen station, about 1 h–1 h 40. Arrive at the station 30 min early.'),
+  S('10:30','Metro 2–3 stops','Huaqiangbei electronics market','Parts on the upper floors, gadgets downstairs. Lunch in the malls here.'),
+  S('15:00','Taxi 25 min','Shenzhen Bay Park','Seafront walk with Hong Kong across the water.'),
+  S('16:45','Taxi 25 min','Ping An Finance Centre, Free Sky','Sunset from 541 m.'),
+  N('18:30','Walk','Dinner in Futian, around the tower or the station.'),
+  N('19:30','Walk 5 min to Futian station','Train back to Guangzhou, then taxi to the hotel. If you arrive at Guangzhou East, the 24-hour spa is right opposite.'),
+  S('21:30','Optional, opposite Guangzhou East','24-hour spa','Hot pools, massage and a late buffet after a long day.')]},
+{id:'d15',t:'Tue 15',date:'Tuesday 15 December',base:'mehood',who:'Benedek and Andrea',title:'Move to Ersha, Dongshankou, old centre',sum:'Hotel move day. Ersha Island and Dongshankou are both walkable from the new hotel. In the afternoon, take one short taxi to the cathedral, then walk Yide Road and Beijing Road, which are all next to each other.',
+ book:['Nothing to book. Ask the Mehood to hold bags if the room is not ready.'],
+ steps:[N('11:00','Taxi about 30 min','Check out of the Swissôtel and taxi to the Mehood on Ersha Island. Drop the bags.'),
+  S('12:00','Walk 10 min','Ersha Island Art Park','Riverside lawn with a quiet view of Canton Tower.'),
+  S('13:00','Walk 15 min over the bridge','Dongshankou','Lunch in a café, then the local fashion brands in the old mansions.'),
+  S('16:00','Taxi 15 min','Sacred Heart Cathedral','Gothic stone cathedral, about 30 min inside.'),
+  S('16:40','Walk 10 min','Yide Road and Onelink Plaza (toys, gifts)','Wholesale toys, gifts and snacks. Most shops close around 18:00.'),
+  S('18:15','Walk 15 min','Beijing Road pedestrian street','Lit up in the evening. Dinner here, then a 15 min taxi back to the hotel.')]},
+{id:'d16',t:'Wed 16',date:'Wednesday 16 December',base:'mehood',who:'Benedek and Andrea',title:'Old Guangzhou (Liwan)',sum:'The old west side of the city, in one tight loop: breakfast dim sum, the Chen Clan Hall, Xihua Road for lunch, then Yongqingfang, a quick pass through Shangxiajiu, and Shamian Island for sunset. Most legs are walks or 10 min taxis.',
+ book:['Nothing to book. Chen Clan Hall tickets (about 10) are sold at the gate; bring your passport.'],
+ steps:[S('08:30','Taxi 25 min','Dim sum (yum cha)','Breakfast is the classic time for dim sum. Arrive before 09:30 to beat the queues.'),
+  S('10:00','Walk 2 min','Liwan Lake Park','A short stroll to walk off breakfast.'),
+  S('10:30','Walk 15 min or taxi 5 min','Chen Clan Ancestral Hall','Carvings and folk art. Allow about 1.5 h.'),
+  S('12:30','Walk 15 min','Xihua Road street food','Lunch: local snacks at local prices.'),
+  S('14:00','Taxi 10 min','Yongqingfang and Enning Road','Restored arcade streets. Check the opera museum\'s show times.'),
+  S('16:15','Walk 10 min','Shangxiajiu pedestrian street','Walk through it, but don\'t eat here.'),
+  S('17:00','Walk 20 min or taxi 10 min','Shamian Island','Sunset among the colonial buildings, then dinner on the island. Taxi back to the hotel about 20 min.')]},
+{id:'d17',t:'Thu 17',date:'Thursday 17 December',base:'mehood',who:'Benedek and Andrea',title:'Yuexiu Park and Baiyun Mountain',sum:'The green north of the city. Do Baiyun Mountain in daylight; the views are better and the late-evening trips up are the tourist trap. The Baima market is on the way, by Guangzhou Railway Station. Swap option: Gulong Gorge as a full day out instead.',
+ book:['Baiyun cable car: pay at the station. Maintenance was listed until 15 Dec, so it should run again; check on the day.','If you swap to Gulong Gorge, book a tour with hotel pickup the day before.'],
+ steps:[S('09:30','Taxi 20 min','Baima Clothing Market','Optional. Wholesale fashion, best in the morning.'),
+  S('11:00','Walk 15 min','Yuexiu Park','Five Rams statue, Zhenhai Tower and the old city wall. Lunch near the south gate.'),
+  S('14:00','Taxi 25 min','Baiyun Mountain','Cable car up, walk the ridge, come down by about 17:00.'),
+  N('18:00','Taxi about 25 min','Dinner back near the hotel: Dongshankou or Ersha Island.')]},
+{id:'d18',t:'Fri 18',date:'Friday 18 December',base:'mehood',who:'Benedek and Andrea',title:'Easy last day, flight at night',sum:'Light and close to the hotel. Spend the afternoon shopping indoors at Tiyu Xilu and finish with a last view over Huacheng Square. Then pick up the bags and leave for the airport at about 22:00 for CZ649, which departs at 01:30.',
+ book:['Ask for a late checkout, or leave the bags at reception.','The 4 "To buy" items (cough syrup, UV mask, dry shampoo, mist) are at Watsons or any pharmacy in the Tiyu Xilu malls.'],
+ steps:[N('11:30','','Check out and leave the bags at the Mehood.'),
+  S('12:00','Taxi 15 min','Tiyu Xilu malls and Grandview Mall','Lunch, last shopping, and the polar aquarium if you feel like it.'),
+  S('17:00','Metro 2 stops or walk 20 min','Huacheng Square and the Opera House','Last evening view of Canton Tower lighting up.'),
+  N('18:30','Walk','Farewell dinner in Zhujiang New Town.'),
+  N('21:15','Taxi 15 min','Back to the Mehood for the bags.'),
+  N('22:00','Taxi 45–50 min, about 120–150 per car','To Baiyun Airport (CAN). Check in for CZ649, which departs at 01:30. Passports.')]}
+];
+const byN=Object.fromEntries(items.map(i=>[i.n,i]));
+const INPLAN=new Set();DAYS.forEach(d=>d.steps.forEach(s=>{if(s.n){s.i=byN[s.n];if(!s.i)console.warn('missing',s.n);else INPLAN.add(s.i)}}));
+const setBase=b=>{const h=HOTELS[b];HOT.lo=h.lo;HOT.la=h.la;HOTEL.zh=h.zh;HOTEL.addr=h.addr;HOTEL.en=h.en;P.hotel=[[`请送我去${h.zh}${h.addr?'，'+h.addr:''}。`,'Qǐng sòng wǒ qù … (hotel name)','Please take me to my hotel, '+h.short+'.']]};
+const dayMap=d=>{let st=d.steps.filter(s=>s.i&&s.i.lo);const h=HOTELS[d.base];const far=st.filter(s=>dist(h.lo,h.la,s.i.lo,s.i.la)>=30);const useH=!far.length;if(far.length)st=far;const useT=useH&&st.some(s=>dist(TOW.lo,TOW.la,s.i.lo,s.i.la)<3);
+ const pts=[...st.map(s=>({lo:s.i.lo,la:s.i.la})),...(useH?[h]:[]),...(useT?[TOW]:[])],c=Math.cos(23.13*Math.PI/180);
+ let lo0=Math.min(...pts.map(p=>p.lo)),lo1=Math.max(...pts.map(p=>p.lo)),la0=Math.min(...pts.map(p=>p.la)),la1=Math.max(...pts.map(p=>p.la));
+ let w=(lo1-lo0)*c,hh=la1-la0;const m=Math.max(w,hh)*0.12+0.004;lo0-=m/c;lo1+=m/c;la0-=m;la1+=m;w=(lo1-lo0)*c;hh=la1-la0;
+ if(hh<w*0.55){const e=(w*0.55-hh)/2;la0-=e;la1+=e;hh=la1-la0}if(w<hh*1.2){const e=(hh*1.2-w)/2/c;lo0-=e;lo1+=e;w=(lo1-lo0)*c}
+ const W=700,H=Math.round(W*hh/w),X=lo=>(lo-lo0)/(lo1-lo0)*W,Y=la=>(la1-la)/(la1-la0)*H;
+ const sw=Math.max(4,Math.min(12,W*0.0025/(lo1-lo0)));
+ const lab=(x,y,t,col)=>`<text x="${x<W*0.6?x+16:x-16}" y="${y+7}" text-anchor="${x<W*0.6?'start':'end'}" fill="${col||'#fff'}" font-size="20" font-family="Inter" font-weight="600" paint-order="stroke" stroke="#171314" stroke-width="5">${t}</text>`;
+ const route=(useH?[h]:[]).concat(st.map(s=>s.i));
+ return `<figure class="mini"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Route of the day">${useH?`<polyline points="${RIV2.map(([a,b])=>X(a).toFixed(1)+','+Y(b).toFixed(1)).join(' ')}" fill="none" stroke="#2c5370" stroke-width="${sw.toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`:''}
+<polyline points="${route.map(p=>X(p.lo).toFixed(1)+','+Y(p.la).toFixed(1)).join(' ')}" fill="none" stroke="#f2c14e" stroke-width="2.5" stroke-dasharray="7 6" opacity=".75"/>
+${useH?`<rect x="${X(h.lo)-9}" y="${Y(h.la)-9}" width="18" height="18" rx="3" fill="#f2c14e" stroke="#fff" stroke-width="2"/>${lab(X(h.lo),Y(h.la),'Hotel','#f2c14e')}`+(!useT||st.some(s=>dist(TOW.lo,TOW.la,s.i.lo,s.i.la)<0.4)?'':`<circle cx="${X(TOW.lo)}" cy="${Y(TOW.la)}" r="7" fill="#6d9cc0" stroke="#fff" stroke-width="2"/>${lab(X(TOW.lo),Y(TOW.la),'Canton Tower','#9cc3e0')}`):''}
+${st.map((s)=>{const n=d.steps.filter(z=>z.i).indexOf(s);const x=X(s.i.lo),y=Y(s.i.la);return `<g data-jump="${s.i.k}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="14" fill="#d8343a" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" fill="#fff" font-size="17" font-weight="700" font-family="Inter">${n+1}</text></g>`}).join('')}
+<text x="${W-8}" y="${H-8}" text-anchor="end" fill="#b9adae" font-size="16" font-family="Inter">N ↑ · approx.</text></svg>
+<figcaption>${useH?'Square: hotel. ':''}Numbers follow the order of the day. Tap a number to jump to that stop.</figcaption></figure>`};
+const renderDay=(m,t)=>{const d=DAYS.find(x=>x.id===t.id);setBase(d.base);let n=0;
+ m.innerHTML=`<section class="grp day"><h2>${d.date}: ${d.title}</h2><p class="who"><span>${d.who}</span><span>Base: ${HOTELS[d.base].short}</span></p><p class="intro">${d.sum}</p>${dayMap(d)}
+<details class="ess"><summary>Book or prepare</summary><ul>${d.book.map(b=>`<li>${b}</li>`).join('')}</ul></details>
+<ol class="steps">${d.steps.map(s=>`<li class="step${s.i?'':' note'}"><div class="sh"><span class="tm">${s.tm}</span>${s.i?`<span class="num">${++n}</span>`:''}<span class="go">${s.go||''}</span></div>${s.i?`${s.note?`<p class="sn">${s.note}</p>`:''}${card(s.i)}`:`<p class="sn">${s.txt}</p>`}</li>`).join('')}</ol>
+<p class="small">The times are a guide, not a schedule. The taxi times on the cards are from the Swissôtel; the times in this plan are from the previous stop.</p></section>`};
+const renderOverview=m=>{setBase('swiss');m.innerHTML=`<section class="grp"><h2>Day-by-day plan</h2><p class="intro">Main sights grouped by area, so each day needs only one or two longer rides. 13 and 14 are for the whole team. From the 15th it's Benedek and Andrea, based at the Mehood on Ersha Island. Tap a day to open it; every stop there opens into the full card, with photos, map, taxi card and phrases.</p>
+<div class="ovw">${DAYS.map(d=>`<button class="dayb" type="button" data-tab="${d.id}"><span class="dt">${d.t}</span><b>${d.title}</b><span class="dw">${d.who} · ${HOTELS[d.base].short}</span><span class="ds">${d.steps.filter(s=>s.i).map(s=>s.i.n.replace(/ \(.*\)/,'')).join(' · ')}</span></button>`).join('')}</div>
+<details class="ess"><summary>Good to know</summary><ul><li><b>Passport on you every day.</b> Trains, Canton Tower, museums and spas check it at the gate.</li><li><b>Mondays:</b> museums and the Chen Clan Hall are closed, which is why Shenzhen is on Monday.</li><li><b>Taxi back to the hotel:</b> the bar under the tabs has a taxi card for the hotel of that day. For the Mehood, check the Chinese name and address against your booking first, because this page only has the hotel's name.</li><li><b>River cruise</b> is left out; the organisers ran it on 12 December.</li></ul></details></section>`};
+
+// map
+const BB={lo0:113.225,lo1:113.355,la0:23.095,la1:23.17};
+const RIVER=[[113.225,23.103],[113.240,23.107],[113.255,23.112],[113.270,23.113],[113.285,23.113],[113.300,23.112],[113.315,23.111],[113.330,23.108],[113.345,23.104],[113.355,23.102]];
+const renderMap=m=>{const W=1000,H=Math.round(W*(BB.la1-BB.la0)/(BB.lo1-BB.lo0)/Math.cos(23.13*Math.PI/180));const X=lo=>(lo-BB.lo0)/(BB.lo1-BB.lo0)*W,Y=la=>(BB.la1-la)/(BB.la1-BB.la0)*H;
+ const pins=visible(items.filter(i=>INPLAN.has(i)&&i.lo&&i.lo>=BB.lo0&&i.lo<=BB.lo1&&i.la>=BB.la0&&i.la<=BB.la1));const hx=X(113.4065),hy=Y(23.1735);
+ m.innerHTML=`<section class="grp"><h2>Map</h2><p class="intro">Schematic, positions approximate. Only the spots in the plan. Tap a pin to jump to its day. Shenzhen and Gulong Gorge are off this map. The Swissôtel is further east, off the right edge.</p><div class="mapw"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of Guangzhou spots">
+<polyline points="${RIVER.map(([a,b])=>X(a)+','+Y(b)).join(' ')}" fill="none" stroke="#2c5370" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="${X(113.29)}" y="${Y(23.108)}" fill="#6d9cc0" font-size="13" font-family="Inter">Pearl River (approx.)</text>
+<g><path d="M${W-40},${Math.min(H-30,Math.max(30,hy))} l30,0" stroke="#f2c14e" stroke-width="3" marker-end="url(#ar)"/><text x="${W-200}" y="${Math.min(H-30,Math.max(30,hy))-10}" fill="#f2c14e" font-size="13" font-family="Inter">Swissôtel, about 8 km →</text></g>
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#f2c14e"/></marker></defs>
+${pins.map(i=>`<g class="pinc" data-pin="${i.k}" tabindex="0" role="button" aria-label="${esc(i.n)}"><circle cx="${X(i.lo)}" cy="${Y(i.la)}" r="9" fill="${mine.has(i.k)?'#f2c14e':'#d8343a'}" stroke="#fff" stroke-width="2"/><text class="pinlab" x="${X(i.lo)+12}" y="${Y(i.la)+4}">${esc(i.n.replace(/ \(.*\)/,'').replace(/ and .*$/,'').slice(0,26))}</text></g>`).join('')}
+</svg><p class="legend">Red: spot. Gold: starred. Filters apply to the map too.</p></div></section>`;};
+const goTo=k=>{const i=byK[k];if(!i)return;const d=DAYS.find(x=>x.steps.some(s=>s.i===i));if(!d)return;const t=TABS.find(x=>x.id===d.id);tab=t.id;ls.set('gzp-tab',tab);fl.clear();render();const el=document.querySelector(`#main [data-k="${k}"]`);if(el){el.classList.add('open');el.querySelector('[data-more]').setAttribute('aria-expanded','true');el.querySelector('[data-more]').textContent='Less';try{el.scrollIntoView({block:'start'})}catch(e){}}};
+// here
+const dist=(a,b,c,d)=>{const r=Math.PI/180,x=(c-a)*r*Math.cos((b+d)/2*r),y=(d-b)*r;return 6371*Math.hypot(x,y)};
+const showHere=(k,km,open)=>{const i=byK[k];if(!i)return;here=k;ls.set('gz-here2',k);const list=[...(P[i.ph]||[]),...P.base,...P.hotel];
+ $('hereLbl').innerHTML=`At <b>${esc(i.n)}</b>${km!=null?` (about ${km<1?Math.round(km*1000)+' m':km.toFixed(1)+' km'})`:''}`;
+ $('hereBox').hidden=!open;$('clrBtn').hidden=false;$('togBtn').hidden=false;$('togBtn').setAttribute('aria-expanded',!!open);$('togBtn').textContent=open?'Hide':'Phrases';
+ $('hereBox').innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-taxi="hotel">Taxi back: show driver</button><a class="btn o" href="alipays://platformapi/startapp" target="_blank" rel="noopener">Alipay taxi</a><button class="btn o" type="button" data-go="${k}">Open card</button></div><div class="phrs">${list.map(([hz,py,en],n)=>`<button class="phr" type="button" data-say="${n}"><span class="hz" lang="zh-CN">${hz}</span><span class="pl">Play</span><span class="py">${py}</span><span class="en">${en}</span></button>`).join('')}</div>`;
+ $('hereBox')._list=list;document.querySelectorAll('.card.pin').forEach(c=>c.classList.remove('pin'));document.querySelectorAll(`[data-k="${k}"]`).forEach(c=>c.classList.add('pin'));if(open){try{window.scrollTo({top:0})}catch(e){}}};
+$('togBtn').addEventListener('click',()=>{const o=$('hereBox').hidden;$('hereBox').hidden=!o;$('togBtn').setAttribute('aria-expanded',o);$('togBtn').textContent=o?'Hide':'Phrases'});
+$('clrBtn').addEventListener('click',()=>{here=null;ls.del('gz-here2');$('hereBox').hidden=true;$('clrBtn').hidden=true;$('togBtn').hidden=true;$('hereLbl').textContent='Phrases and taxi back for where you are';document.querySelectorAll('.card.pin').forEach(c=>c.classList.remove('pin'))});
+$('locBtn').addEventListener('click',()=>{const fail=()=>{$('hereLbl').innerHTML="No location here. Open your spot's card and tap <b>I'm here</b>."};if(!navigator.geolocation){fail();return}$('hereLbl').textContent='Finding you…';
+ try{navigator.geolocation.getCurrentPosition(p=>{const{latitude:la,longitude:lo}=p.coords;let b=null,bd=1e9;items.filter(i=>i.lo).forEach(i=>{const d=dist(lo,la,i.lo,i.la);if(d<bd){bd=d;b=i}});if(b)showHere(b.k,bd,true)},fail,{timeout:8000,maximumAge:60000})}catch(e){fail()}});
+// overlay
+let ovText='';const openOv=k=>{const i=k==='hotel'?HOTEL:byK[k];if(!i)return;$('ovZh').textContent=i.zh;$('ovAddr').textContent=i.addr||'';$('ovEn').textContent=k==='hotel'?HOTEL.en:i.n;ovText='师傅，请带我去'+i.zh+(i.addr?'，'+i.addr:'');$('ov').classList.add('on');$('ovX').focus()};
+$('ovX').addEventListener('click',()=>$('ov').classList.remove('on'));$('ovSay').addEventListener('click',()=>say(ovText,null));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('ov').classList.remove('on')});
+// stars
+const toggleStar=async k=>{const on=!mine.has(k);on?mine.add(k):mine.delete(k);ls.set('gz-stars',JSON.stringify([...mine]));
+ if(db&&uid){try{const ref=db.doc('stars/'+(k+'__'+uid).slice(0,140));if(on)await ref.set({spot:k,uid,name:uname,at:Date.now()});else await ref.delete()}catch(e){}}
+ if(!db){counts[k]=on?1:0}render()};
+document.body.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(j){const el=document.querySelector(`#main [data-k="${j.dataset.jump}"]`);if(el)try{el.closest('.step').scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}return}const t=e.target.closest('[data-tab],[data-f],[data-star],[data-more],[data-here],[data-taxi],[data-say],[data-go],[data-pin]');if(!t)return;
+ if(t.dataset.tab){tab=t.dataset.tab;ls.set('gzp-tab',tab);render();try{window.scrollTo({top:0})}catch(e){}}
+ else if(t.dataset.f){const f=t.dataset.f;if(f==='none')fl.clear();else fl.has(f)?fl.delete(f):fl.add(f);render()}
+ else if(t.dataset.star){e.preventDefault();toggleStar(t.dataset.star)}
+ else if('more' in t.dataset){const c=t.closest('.card');const o=c.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?'Less':'Details'}
+ else if(t.dataset.here){showHere(t.dataset.here,null,true)}
+ else if(t.dataset.taxi){openOv(t.dataset.taxi)}
+ else if(t.dataset.say!=null&&$('hereBox')._list){say($('hereBox')._list[+t.dataset.say][0],t)}
+ else if(t.dataset.go){goTo(t.dataset.go)}
+ else if(t.dataset.pin){goTo(t.dataset.pin)}});
+document.body.addEventListener('keydown',e=>{const t=e.target.closest('[data-pin]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goTo(t.dataset.pin)}});
+mine.forEach(k=>counts[k]=1);
+render();if(here)showHere(here,null,false);
+const cr=items.filter(s=>s.credit);$('credits').textContent=cr.length?'Photos from Wikimedia Commons: '+cr.map(s=>s.n+': '+s.credit.replace(/, Wikimedia Commons$/,'')).join('; ')+'.':'';
+// shared stars
+(async()=>{try{if(!window.claude||!claude.use)return;const d=await claude.use('db');if(!d)return;const u=await claude.use('user');if(u){try{uid=await u.id()}catch(e){}try{const me=await u.me?.();uname=(me&&me.name)||''}catch(e){}}if(!uid)return;db=d;
+ db.collection('stars').onSnapshot(snap=>{const c={},m=new Set();snap.docs.forEach(s=>{const x=s.data();if(!x||!byK[x.spot])return;c[x.spot]=(c[x.spot]||0)+1;if(x.uid===uid)m.add(x.spot)});
+  if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
+  const local=[...mine].filter(k=>!m.has(k));counts=c;mine=m;ls.set('gz-stars',JSON.stringify([...mine]));
+  local.forEach(k=>{db.doc('stars/'+(k+'__'+uid).slice(0,140)).set({spot:k,uid,name:uname,at:Date.now()}).catch(()=>{});mine.add(k);counts[k]=(counts[k]||0)+1});render();if(here)showHere(here,null,!$('hereBox').hidden)},()=>{db=null})}catch(e){db=null}})();
+}
+</script>
+</body>
+</html>
