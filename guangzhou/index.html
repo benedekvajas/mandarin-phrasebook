@@ -15,22 +15,26 @@ a{color:var(--pink)}
 h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0}
 button{font:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-.top{background:linear-gradient(180deg,var(--redd),#5a0d10);padding:22px 0 16px}
-.top h1{font-size:clamp(30px,7vw,46px);line-height:1.05}
-.top p{margin:6px 0 0;color:#f3d9d9;font-size:15px;max-width:62ch}
+.top{background:linear-gradient(180deg,var(--redd),#5a0d10);padding:10px 0}
+.top .wrap{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.top h1{font-size:22px}
+.top span{color:#f3d9d9;font-size:13px}
 .bar{position:sticky;top:0;z-index:20;background:rgba(19,16,17,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 8px;scrollbar-width:none}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px 0 6px}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer;font-weight:600;font-size:15px}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:6px 4px;min-height:46px;cursor:pointer;font-weight:600;font-size:14px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .tab[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
-.tab .n{font-weight:500;opacity:.75;margin-left:4px;font-size:13px}
-.filters{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.tab .n{font-weight:500;opacity:.75;font-size:11px}
+.frow{display:flex;align-items:center;gap:8px;padding:0 0 8px;flex-wrap:wrap}
+.fbtn{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:6px 12px;min-height:38px;cursor:pointer;font-size:14px;font-weight:600}
+.fbtn b{color:var(--gold)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 10px}
 .filters::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:6px;padding:7px 12px;min-height:40px;cursor:pointer;font-size:14px}
+.chip{border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:6px;padding:7px 12px;min-height:40px;cursor:pointer;font-size:14px}
 .chip[aria-pressed=true]{border-style:solid;border-color:var(--gold);color:var(--gold);background:rgba(242,193,78,.08)}
 .here{background:var(--panel);border-bottom:1px solid var(--line)}
 .hererow{display:flex;align-items:center;gap:10px;padding:8px 0;flex-wrap:wrap}
-.hererow .lbl{font-size:14px;color:var(--muted);flex:1 1 180px}
+.hererow .lbl{font-size:14px;color:var(--muted);flex:1 1 150px}
 .hererow .lbl b{color:var(--ink)}
 .btn{border:1px solid var(--red);color:#fff;background:var(--red);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;font-weight:600;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
 .btn.o{background:transparent;color:var(--pink);border-color:var(--line)}
@@ -70,6 +74,10 @@ main{padding:16px 0 30px}
 .det{display:none;flex-direction:column;gap:10px}
 .card.open .det{display:flex}
 .det p{margin:0;font-size:15px}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -14px;padding:0 14px 4px}
+.gal figure{flex:0 0 82%;margin:0;scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:var(--panel2)}
+.gal figcaption{font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 dl{margin:0;display:grid;gap:8px;font-size:15px}
 dt{color:var(--muted);font-size:13px;font-weight:600;text-transform:none}
 dd{margin:0 0 4px}
@@ -105,19 +113,17 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 40px;border-top:1px soli
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <h1>Things to do in Guangzhou</h1>
-  <p>Options after the race. Price per person in RMB, travel time by taxi from the Swissôtel (Tianhe). Checked 12 Dec 2026.</p>
-</div></header>
+<header class="top"><div class="wrap"><h1>Guangzhou options</h1><span>RMB per person · taxi time from Swissôtel</span></div></header>
 
 <div class="bar"><div class="wrap">
   <div class="tabs" id="tabs" role="tablist" aria-label="Groups"></div>
-  <div class="filters" id="filters" aria-label="Filters"></div>
+  <div class="frow"><button class="fbtn" id="fbtn" type="button" aria-expanded="false">Filter</button><span class="small" id="fsum"></span></div>
+  <div class="filters" id="filters" aria-label="Filters" hidden></div>
 </div></div>
 
 <section class="here" aria-label="Where are you now"><div class="wrap">
-  <div class="hererow"><span class="lbl" id="hereLbl">Where are you? Tap <b>I'm here</b> on a card for phrases and a ride back.</span>
-  <button class="btn s" id="locBtn" type="button">Find nearest</button><button class="btn s o" id="clrBtn" type="button" hidden>Close</button></div>
+  <div class="hererow"><span class="lbl" id="hereLbl">Phrases and taxi back for where you are</span>
+  <button class="btn s" id="locBtn" type="button">I'm at…</button><button class="btn s o" id="togBtn" type="button" hidden aria-expanded="false">Phrases</button><button class="btn s o" id="clrBtn" type="button" hidden>✕</button></div>
   <div class="herebox" id="hereBox" hidden></div>
 </div></section>
 
@@ -306,10 +312,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const HOTEL={zh:'广州瑞士酒店',addr:'天河区华观路1961号',en:'Swissôtel Guangzhou, 1961 Huaguan Road, Tianhe'};
 const NIGHT=new Set(['Canton Tower','Huacheng Square and the Opera House','Light festival','Ersha Island Art Park','Party Pier','Haizhu Tram along the river','Beijing Road pedestrian street','Shangxiajiu pedestrian street','Tiyu Xilu malls and Grandview Mall','24-hour spa','Sea World, Shekou','Yongqingfang and Enning Road']);
 const RAIN=new Set(['Guangdong Museum','Chen Clan Ancestral Hall','Tiyu Xilu malls and Grandview Mall','Baima Clothing Market','Guangzhou Beauty Exchange Center (Meibo City)','Yide Road and Onelink Plaza (toys, gifts)','Jiangnanxi underground mall','Shahe clothing markets','Sanyuanli leather and bag markets','Shisanhang clothing market','Dim sum (yum cha)','24-hour spa','Canton Tower','Huaqiangbei electronics market','Ping An Finance Centre, Free Sky','Xihua Road street food']);
-const TABS=[{id:'sights',t:'Sights',cats:['views','culture','nature']},{id:'shop',t:'Shopping',cats:['shop']},{id:'eat',t:'Food & spa',cats:['eat']},{id:'shenzhen',t:'Shenzhen',cats:['shenzhen']},{id:'trips',t:'Day trips',cats:['trips']},{id:'buy',t:'To buy',cats:['buy']},{id:'list',t:'Shortlist'},{id:'map',t:'Map'}];
+const TABS=[{id:'sights',t:'Sights',cats:['views','culture','nature']},{id:'shop',t:'Shopping',cats:['shop']},{id:'eat',t:'Food & spa',cats:['eat']},{id:'shenzhen',t:'Shenzhen',cats:['shenzhen']},{id:'trips',t:'Day trips',cats:['trips']},{id:'buy',t:'To buy',cats:['buy']},{id:'list',t:'★ Shortlist'},{id:'map',t:'Map'}];
 const FIL=[{id:'free',t:'Free',f:i=>/^Free/.test(i.pp)},{id:'near',t:'Under 30 min',f:i=>{const m=/(\d+)/.exec(i.trip||'');return !!m&&!/h/.test(i.trip)&&+m[1]<=30}},{id:'night',t:'Good at night',f:i=>NIGHT.has(i.n)},{id:'rain',t:'Rainy day',f:i=>RAIN.has(i.n)}];
 const PHOTOS={"Canton Tower": {"img": "img/canton-tower.jpg", "credit": "钉钉, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Canton_Tower_at_night_1.jpg"}, "Huacheng Square and the Opera House": {"img": "img/huacheng-square-and-the-opera-house.jpg", "credit": "Zhou Guanhuai, CC0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Huacheng_Square_Guangzhou.jpg"}, "Chen Clan Ancestral Hall": {"img": "img/chen-clan-ancestral-hall.jpg", "credit": "Shujianyang, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Chen_Clan_Ancestral_Hall_2025.06_04.jpg"}, "Yongqingfang and Enning Road": {"img": "img/yongqingfang-and-enning-road.jpg", "credit": "钉钉, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Yongqingfang.jpg"}, "Shamian Island": {"img": "img/shamian-island.jpg", "credit": "Rutger van der Maar, CC BY 2.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Shamian_001.jpg"}, "Ersha Island Art Park": {"img": "img/ersha-island-art-park.jpg", "credit": "钉钉, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Canton_Tower_seen_from_Er_Sha_Island.jpg"}, "Party Pier": {"img": "img/party-pier.jpg", "credit": "Shujianyang, CC0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Zhujiang_New_Town_of_Guangzhou_at_night_02.jpg"}, "Haizhu Tram along the river": {"img": "img/haizhu-tram-along-the-river.jpg", "credit": "N509FZ, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Haizhu_Tram_007_at_Canton_Tower_(20180923175434).jpg"}, "Guangdong Museum": {"img": "img/guangdong-museum.jpg", "credit": "Shujianyang, CC0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Guangdong_Museum.jpg"}, "Shangxiajiu pedestrian street": {"img": "img/shangxiajiu-pedestrian-street.jpg", "credit": "The original uploader was Mungs at Chinese Wikipedia., CC BY-SA 3.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Shangxiajiu.JPG"}, "Liwan Lake Park": {"img": "img/liwan-lake-park.jpg", "credit": "MeiOLA 2290 WMENSZ, CC0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:GD_%E5%BB%A3%E6%9D%B1_Guangdong_%E5%BB%A3%E5%B7%9E_Guangzhou_%E8%8D%94%E7%81%A3%E5%8D%80_Liwan_%E9%BE%8D%E6%B4%A5%E8%A5%BF%E8%B7%AF_Longjin_West_Road_%E8%8D%94%E7%81%A3%E6%B9%96%E5%85%AC%E5%9C%92_LiwanHu_Park_lake_n_trees_June_2025_R12S_01.jpg"}, "Sacred Heart Cathedral": {"img": "img/sacred-heart-cathedral.jpg", "credit": "Shujianyang, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Sacred_Heart_Cathedral_of_Guangzhou_2025.06_05.jpg"}, "Beijing Road pedestrian street": {"img": "img/beijing-road-pedestrian-street.jpg", "credit": "Windmemories, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:20250222_Street_scene_of_Beijing_Road_03.jpg"}, "Yuexiu Park": {"img": "img/yuexiu-park.jpg", "credit": "Yumeto, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:20260120_Five-ram_statue.jpg"}, "Baiyun Mountain": {"img": "img/baiyun-mountain.jpg", "credit": "古海岸遗址, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Guangzhou_Baiyun_Mountain_20230515.150422.jpg"}, "Yide Road and Onelink Plaza (toys, gifts)": {"img": "img/yide-road-and-onelink-plaza-toys-gifts.jpg", "credit": "MeiOLA 2290 WMENSZ, CC0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:GD_%E5%BB%A3%E6%9D%B1_Guangdong_%E5%BB%A3%E5%B7%9E_Guangzhou_%E8%B6%8A%E7%A7%80_Yuexiu_%E4%B8%80%E5%BE%B7%E8%B7%AF_Yide_Road_building_June_2025_R12S_06.jpg"}, "Shisanhang clothing market": {"img": "img/shisanhang-clothing-market.jpg", "credit": "Unknown Chinese artist, Public domain, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Canton_factories.jpg"}, "Sanyuanli leather and bag markets": {"img": "img/sanyuanli-leather-and-bag-markets.jpg", "credit": "Chinatravelsavvy, CC BY-SA 3.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Guangzhou_Wholesale_Leather_Markets.jpg"}, "Shahe clothing markets": {"img": "img/shahe-clothing-markets.jpg", "credit": "Chinatravelsavvy, CC BY-SA 3.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Guangzhou_Wholesale_Market_3.jpg"}, "Jiangnanxi underground mall": {"img": "img/jiangnanxi-underground-mall.jpg", "credit": "GZMTR, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Jiangnanxi_South_CON.jpg"}, "Xihua Road street food": {"img": "img/xihua-road-street-food.jpg", "credit": "ZhengZhou, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Dried_shrimp_rice_noodle_roll.jpg"}, "Pei Pa Koa herbal cough syrup": {"img": "img/pei-pa-koa-herbal-cough-syrup.jpg", "credit": "Mk2010, CC BY-SA 3.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Nin_Jiom_Pei_Pa_Koa_at_HKTDC_Food_Expo_2011.jpg"}, "Huaqiangbei electronics market": {"img": "img/huaqiangbei-electronics-market.jpg", "credit": "Lyg 2001, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Huaqiangbei_July_2024_(1).jpg"}, "Ping An Finance Centre, Free Sky": {"img": "img/ping-an-finance-centre-free-sky.jpg", "credit": "Shihu7, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Shenzhen_Skyline_Fuhua_Road_Ping_An_International_Finance_Center.jpg"}, "Window of the World": {"img": "img/window-of-the-world.jpg", "credit": "Dinkun Chen, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:WINDOWS_OF_THE_WORLD_SHENZHEN_(37).jpg"}, "Dafen Oil Painting Village": {"img": "img/dafen-oil-painting-village.jpg", "credit": "Mx. Granger, CC0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Artists_at_work_in_Dafen_Oil_Painting_Village.jpg"}, "Sea World, Shekou": {"img": "img/sea-world-shekou.jpg", "credit": "Charlie fong, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Sea_World_in_Shekou_Shenzhen2021.jpg"}, "Dongmen pedestrian street": {"img": "img/dongmen-pedestrian-street.jpg", "credit": "MNXANL, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:201609_Dongmen,_Shenzhen_1.jpg"}, "Gulong Gorge": {"img": "img/gulong-gorge.jpg", "credit": "Silar, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:020241120_2107_Gulongxia_Glass_Bridge.jpg"}, "Light festival": {"img": "img/light-festival.jpg", "credit": "Nethuzara, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Fountain_and_light_show_at_the_Canton_tower.jpg"}, "Dim sum (yum cha)": {"img": "img/dim-sum-yum-cha.jpg", "credit": "N509FZ, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:Har_Gow_at_Canal_Luna_restaurant,_InterContinental_Guangzhou_Exhibition_Center_(20180923125523).jpg"}, "Shenzhen Bay Park": {"img": "img/shenzhen-bay-park.jpg", "credit": "Huangdan2060, CC0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:View_of_Shenzhen_Bay_Bridge_from_the_coast2.jpg"}, "OCT Loft": {"img": "img/oct-loft.jpg", "credit": "Dinkun Chen, CC BY-SA 4.0, Wikimedia Commons", "source": "https://commons.wikimedia.org/wiki/File:OCT_LOFT,_SHENZHEN_(52).jpg"}};
-const items=[];cats.forEach(c=>c.items.forEach(i=>{const ph=PHOTOS[i.n];if(ph){i.img=ph.img;i.credit=ph.credit;i.src=ph.source}i.cat=c.id;i.k=(c.id+'-'+i.n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-+$/,'');i.hook=(i.what.match(/^.*?[.!?](\s|$)/)||[i.what])[0].trim();items.push(i)}));
+const EXTRAS={};
+const items=[];cats.forEach(c=>c.items.forEach(i=>{const ph=PHOTOS[i.n];if(ph){i.img=ph.img;i.credit=ph.credit;i.src=ph.source}i.extra=EXTRAS[i.n]||[];i.cat=c.id;i.k=(c.id+'-'+i.n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-+$/,'');i.hook=(i.what.match(/^.*?[.!?](\s|$)/)||[i.what])[0].trim();items.push(i)}));
 const byK=Object.fromEntries(items.map(i=>[i.k,i]));
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 let tab=ls.get('gz-tab')||'sights';if(!TABS.some(t=>t.id===tab))tab='sights';
@@ -324,11 +331,13 @@ const amap=i=>{const q=encodeURIComponent(i.zh.split(' ')[0]);return IOS?`iosama
 const card=i=>{const n=counts[i.k]||0,on=mine.has(i.k);return `<article class="card${here===i.k?' pin':''}" data-k="${i.k}"><div class="ph">${i.img?`<img src="${i.img}" alt="${esc(i.n)}" loading="lazy">`:''}<span class="zh" lang="zh-CN">${i.zh}</span>${i.when?`<span class="when">${i.when}</span>`:''}<button class="star" type="button" data-star="${i.k}" aria-pressed="${on}" aria-label="Star ${esc(i.n)}">${on?'★':'☆'}${n?`<span class="c">${n}</span>`:''}</button></div>
 <div class="cb"><h3>${i.n}</h3><p class="hook">${i.hook}</p><div class="meta"><span class="pp">${i.pp}${/^Free/.test(i.pp)?'':' RMB'}</span>${i.trip?`<span class="tt"><b>${i.trip}</b> from hotel</span>`:''}${i.where?`<span>${i.where}</span>`:''}${i.time?`<span>${i.time}</span>`:''}</div>
 <button class="more" type="button" data-more aria-expanded="false">Details</button>
-<div class="det"><p>${i.what}</p>${i.map?`<p class="small"><a href="${i.map}" target="_blank" rel="noopener">Amap in the browser</a> if the app button does nothing.</p>`:''}${i.tripn?`<p class="small">Getting there: ${i.trip}, ${i.tripn}.</p>`:''}<dl>${i.d.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>
+<div class="det">${i.extra.length?`<div class="gal" aria-label="More photos">${i.extra.map(x=>`<figure><img src="${x.img}" alt="${esc(i.n)}" loading="lazy"><figcaption>${esc(x.credit.replace(/, Wikimedia Commons$/,""))}</figcaption></figure>`).join("")}</div>`:""}<p>${i.what}</p>${i.map?`<p class="small"><a href="${i.map}" target="_blank" rel="noopener">Amap in the browser</a> if the app button does nothing.</p>`:''}${i.tripn?`<p class="small">Getting there: ${i.trip}, ${i.tripn}.</p>`:''}<dl>${i.d.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>
 ${i.lo?`<button class="btn taxi" type="button" data-taxi="${i.k}">Taxi card: show the driver</button><div class="acts"><a class="btn o" href="${amap(i)}" target="_blank" rel="noopener">Amap app</a><a class="btn o" href="alipays://platformapi/startapp" target="_blank" rel="noopener">Alipay taxi</a><button class="btn o" type="button" data-here="${i.k}">I'm here</button></div>`:''}</div></article>`};
 const visible=list=>list.filter(i=>[...fl].every(f=>FIL.find(x=>x.id===f).f(i)));
 const renderTabs=()=>{$('tabs').innerHTML=TABS.map(t=>{const n=t.id==='list'?new Set([...mine,...Object.keys(counts).filter(k=>counts[k])]).size:t.cats?visible(items.filter(i=>t.cats.includes(i.cat))).length:'';return `<button class="tab" role="tab" type="button" data-tab="${t.id}" aria-selected="${t.id===tab}">${t.t}${n!==''?`<span class="n">${n}</span>`:''}</button>`}).join('');
- $('filters').innerHTML=FIL.map(f=>`<button class="chip" type="button" data-f="${f.id}" aria-pressed="${fl.has(f.id)}">${f.t}</button>`).join('')+(fl.size?'<button class="chip" type="button" data-f="none">Clear filters</button>':'');};
+ $('filters').innerHTML=FIL.map(f=>`<button class="chip" type="button" data-f="${f.id}" aria-pressed="${fl.has(f.id)}">${f.t}</button>`).join('')+(fl.size?'<button class="chip" type="button" data-f="none">Clear</button>':'');
+ $('fbtn').innerHTML=fl.size?`Filter <b>(${fl.size})</b>`:'Filter';$('fsum').textContent=fl.size?FIL.filter(f=>fl.has(f.id)).map(f=>f.t).join(' · '):'';};
+$('fbtn').addEventListener('click',()=>{const h=!$('filters').hidden;$('filters').hidden=h;$('fbtn').setAttribute('aria-expanded',!h)});
 const ESS=`<details class="ess"><summary>Good to know before you go</summary><ul>
 <li><b>Passport on you.</b> Trains, Canton Tower, museums, spas and the light festival are real-name; the original is checked at the gate.</li>
 <li><b>Alipay or WeChat Pay</b> almost everywhere. Keep 200–300 RMB cash. 1 EUR is roughly 8 RMB.</li>
@@ -355,14 +364,15 @@ ${pins.map(i=>`<g class="pinc" data-pin="${i.k}" tabindex="0" role="button" aria
 const goTo=k=>{const i=byK[k];if(!i)return;const t=TABS.find(x=>x.cats&&x.cats.includes(i.cat));tab=t.id;ls.set('gz-tab',tab);fl.clear();render();const el=document.querySelector(`#main [data-k="${k}"]`);if(el){el.classList.add('open');el.querySelector('[data-more]').setAttribute('aria-expanded','true');el.querySelector('[data-more]').textContent='Less';try{el.scrollIntoView({block:'start'})}catch(e){}}};
 // here
 const dist=(a,b,c,d)=>{const r=Math.PI/180,x=(c-a)*r*Math.cos((b+d)/2*r),y=(d-b)*r;return 6371*Math.hypot(x,y)};
-const showHere=(k,km)=>{const i=byK[k];if(!i)return;here=k;ls.set('gz-here2',k);const list=[...(P[i.ph]||[]),...P.base,...P.hotel];
- $('hereLbl').innerHTML=`You're at <b>${esc(i.n)}</b>${km!=null?` (nearest, about ${km<1?Math.round(km*1000)+' m':km.toFixed(1)+' km'})`:''}.`;
- $('hereBox').hidden=false;$('clrBtn').hidden=false;
+const showHere=(k,km,open)=>{const i=byK[k];if(!i)return;here=k;ls.set('gz-here2',k);const list=[...(P[i.ph]||[]),...P.base,...P.hotel];
+ $('hereLbl').innerHTML=`At <b>${esc(i.n)}</b>${km!=null?` (about ${km<1?Math.round(km*1000)+' m':km.toFixed(1)+' km'})`:''}`;
+ $('hereBox').hidden=!open;$('clrBtn').hidden=false;$('togBtn').hidden=false;$('togBtn').setAttribute('aria-expanded',!!open);$('togBtn').textContent=open?'Hide':'Phrases';
  $('hereBox').innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-taxi="hotel">Taxi back: show driver</button><a class="btn o" href="alipays://platformapi/startapp" target="_blank" rel="noopener">Alipay taxi</a><button class="btn o" type="button" data-go="${k}">Open card</button></div><div class="phrs">${list.map(([hz,py,en],n)=>`<button class="phr" type="button" data-say="${n}"><span class="hz" lang="zh-CN">${hz}</span><span class="pl">Play</span><span class="py">${py}</span><span class="en">${en}</span></button>`).join('')}</div>`;
- $('hereBox')._list=list;document.querySelectorAll('.card.pin').forEach(c=>c.classList.remove('pin'));document.querySelectorAll(`[data-k="${k}"]`).forEach(c=>c.classList.add('pin'));try{window.scrollTo({top:0})}catch(e){}};
-$('clrBtn').addEventListener('click',()=>{here=null;ls.del('gz-here2');$('hereBox').hidden=true;$('clrBtn').hidden=true;$('hereLbl').innerHTML="Where are you? Tap <b>I'm here</b> on a card for phrases and a ride back.";document.querySelectorAll('.card.pin').forEach(c=>c.classList.remove('pin'))});
-$('locBtn').addEventListener('click',()=>{const fail=()=>{$('hereLbl').innerHTML="Location isn't shared in this viewer. Tap <b>I'm here</b> on the card of your spot."};if(!navigator.geolocation){fail();return}$('hereLbl').textContent='Finding you…';
- try{navigator.geolocation.getCurrentPosition(p=>{const{latitude:la,longitude:lo}=p.coords;let b=null,bd=1e9;items.filter(i=>i.lo).forEach(i=>{const d=dist(lo,la,i.lo,i.la);if(d<bd){bd=d;b=i}});if(b)showHere(b.k,bd)},fail,{timeout:8000,maximumAge:60000})}catch(e){fail()}});
+ $('hereBox')._list=list;document.querySelectorAll('.card.pin').forEach(c=>c.classList.remove('pin'));document.querySelectorAll(`[data-k="${k}"]`).forEach(c=>c.classList.add('pin'));if(open){try{window.scrollTo({top:0})}catch(e){}}};
+$('togBtn').addEventListener('click',()=>{const o=$('hereBox').hidden;$('hereBox').hidden=!o;$('togBtn').setAttribute('aria-expanded',o);$('togBtn').textContent=o?'Hide':'Phrases'});
+$('clrBtn').addEventListener('click',()=>{here=null;ls.del('gz-here2');$('hereBox').hidden=true;$('clrBtn').hidden=true;$('togBtn').hidden=true;$('hereLbl').textContent='Phrases and taxi back for where you are';document.querySelectorAll('.card.pin').forEach(c=>c.classList.remove('pin'))});
+$('locBtn').addEventListener('click',()=>{const fail=()=>{$('hereLbl').innerHTML="No location here. Open your spot's card and tap <b>I'm here</b>."};if(!navigator.geolocation){fail();return}$('hereLbl').textContent='Finding you…';
+ try{navigator.geolocation.getCurrentPosition(p=>{const{latitude:la,longitude:lo}=p.coords;let b=null,bd=1e9;items.filter(i=>i.lo).forEach(i=>{const d=dist(lo,la,i.lo,i.la);if(d<bd){bd=d;b=i}});if(b)showHere(b.k,bd,true)},fail,{timeout:8000,maximumAge:60000})}catch(e){fail()}});
 // overlay
 let ovText='';const openOv=k=>{const i=k==='hotel'?HOTEL:byK[k];if(!i)return;$('ovZh').textContent=i.zh;$('ovAddr').textContent=i.addr||'';$('ovEn').textContent=k==='hotel'?HOTEL.en:i.n;ovText='师傅，请带我去'+i.zh+(i.addr?'，'+i.addr:'');$('ov').classList.add('on');$('ovX').focus()};
 $('ovX').addEventListener('click',()=>$('ov').classList.remove('on'));$('ovSay').addEventListener('click',()=>say(ovText,null));
@@ -376,21 +386,21 @@ document.body.addEventListener('click',e=>{const t=e.target.closest('[data-tab],
  else if(t.dataset.f){const f=t.dataset.f;if(f==='none')fl.clear();else fl.has(f)?fl.delete(f):fl.add(f);render()}
  else if(t.dataset.star){e.preventDefault();toggleStar(t.dataset.star)}
  else if('more' in t.dataset){const c=t.closest('.card');const o=c.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?'Less':'Details'}
- else if(t.dataset.here){showHere(t.dataset.here,null)}
+ else if(t.dataset.here){showHere(t.dataset.here,null,true)}
  else if(t.dataset.taxi){openOv(t.dataset.taxi)}
  else if(t.dataset.say!=null&&$('hereBox')._list){say($('hereBox')._list[+t.dataset.say][0],t)}
  else if(t.dataset.go){goTo(t.dataset.go)}
  else if(t.dataset.pin){goTo(t.dataset.pin)}});
 document.body.addEventListener('keydown',e=>{const t=e.target.closest('[data-pin]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goTo(t.dataset.pin)}});
 mine.forEach(k=>counts[k]=1);
-render();if(here)showHere(here,null);
+render();if(here)showHere(here,null,false);
 const cr=items.filter(s=>s.credit);$('credits').textContent=cr.length?'Photos from Wikimedia Commons: '+cr.map(s=>s.n+': '+s.credit.replace(/, Wikimedia Commons$/,'')).join('; ')+'.':'';
 // shared stars
 (async()=>{try{if(!window.claude||!claude.use)return;const d=await claude.use('db');if(!d)return;const u=await claude.use('user');if(u){try{uid=await u.id()}catch(e){}try{const me=await u.me?.();uname=(me&&me.name)||''}catch(e){}}if(!uid)return;db=d;
  db.collection('stars').onSnapshot(snap=>{const c={},m=new Set();snap.docs.forEach(s=>{const x=s.data();if(!x||!byK[x.spot])return;c[x.spot]=(c[x.spot]||0)+1;if(x.uid===uid)m.add(x.spot)});
   if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
   const local=[...mine].filter(k=>!m.has(k));counts=c;mine=m;ls.set('gz-stars',JSON.stringify([...mine]));
-  local.forEach(k=>{db.doc('stars/'+(k+'__'+uid).slice(0,140)).set({spot:k,uid,name:uname,at:Date.now()}).catch(()=>{});mine.add(k);counts[k]=(counts[k]||0)+1});render();if(here)showHere(here,null)},()=>{db=null})}catch(e){db=null}})();
+  local.forEach(k=>{db.doc('stars/'+(k+'__'+uid).slice(0,140)).set({spot:k,uid,name:uname,at:Date.now()}).catch(()=>{});mine.add(k);counts[k]=(counts[k]||0)+1});render();if(here)showHere(here,null,!$('hereBox').hidden)},()=>{db=null})}catch(e){db=null}})();
 }
 </script>
 </body>
