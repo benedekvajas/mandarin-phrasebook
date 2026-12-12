@@ -19,8 +19,11 @@ button{font:inherit}
 .top{background:linear-gradient(180deg,var(--redd),#5a0d10);padding:10px 0}
 .top .wrap{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
 .top h1{font-size:22px}
-.top span{color:#f3d9d9;font-size:13px}
-.bar{position:sticky;top:0;z-index:20;background:rgba(19,16,17,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .sub{color:#f3d9d9;font-size:13px;display:block;margin-top:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.28);border-radius:12px;padding:4px;gap:4px}
+.seg a{display:block;text-align:center;padding:10px 6px;border-radius:9px;color:#f3d9d9;font-weight:700;font-size:17px;text-decoration:none}
+.seg a[aria-current]{background:#fff;color:#8f1519}
+.bar{position:relative;z-index:20;background:rgba(19,16,17,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px 0 6px}
 .tabs::-webkit-scrollbar{display:none}
 .tab{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:6px 4px;min-height:46px;cursor:pointer;font-weight:600;font-size:14px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -74,12 +77,20 @@ main{padding:16px 0 30px}
 .more{border:0;background:none;color:var(--pink);font-weight:600;padding:6px 0;cursor:pointer;text-align:left;min-height:40px;font-size:15px}
 .det{display:none;flex-direction:column;gap:10px}
 .card.open .det{display:flex}
-.mini{margin:0;background:#171314;border:1px solid var(--line);border-radius:12px;overflow:hidden}.mini svg{display:block;width:100%;height:auto;max-height:260px}.mini figcaption{font-size:13px;color:var(--muted);padding:6px 10px}
+.mini{margin:0;background:#171314;border:1px solid var(--line);border-radius:12px;overflow:hidden}.mini svg{display:block;width:100%;height:auto;max-height:300px;background:#f2efe9}.mini figcaption{font-size:13px;color:var(--muted);padding:6px 10px}.bigw{overflow:auto;border-radius:12px}.mini.big{width:1100px;max-width:none}.mini.big svg{max-height:none}.mini .osm{display:block;font-size:11px;opacity:.8}
 .det p{margin:0;font-size:15px}
-.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -14px;padding:0 14px 4px}
-.gal figure{flex:0 0 82%;margin:0;scroll-snap-align:start}
-.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:var(--panel2)}
-.gal figcaption{font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px}
+.thumbs button{all:unset;cursor:pointer;display:block;border-radius:8px;overflow:hidden;aspect-ratio:1;background:var(--panel2)}
+.thumbs button:focus-visible{outline:2px solid var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.94);display:none;flex-direction:column;align-items:center;justify-content:center;touch-action:pan-y}
+.lb.on{display:flex}.lb img{max-width:100vw;max-height:78vh;object-fit:contain;display:block}
+.lb .cap{color:#ccc;font-size:12px;padding:8px 14px;text-align:center;max-width:90vw}
+.lb .cnt{position:absolute;top:14px;left:16px;color:#ccc;font-size:14px}
+.lb .x,.lb .nav{all:unset;cursor:pointer;position:absolute;color:#fff;background:rgba(255,255,255,.14);border-radius:99px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.lb .x{top:10px;right:12px}.lb .pv{left:10px;top:50%;transform:translateY(-50%)}.lb .nx{right:10px;top:50%;transform:translateY(-50%)}
+.topb{position:fixed;right:14px;bottom:18px;z-index:30;display:none;background:var(--red);color:#fff;border:0;border-radius:99px;padding:12px 16px;font:600 15px Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.topb.on{display:block}
 dl{margin:0;display:grid;gap:8px;font-size:15px}
 dt{color:var(--muted);font-size:13px;font-weight:600;text-transform:none}
 dd{margin:0 0 4px}
@@ -126,7 +137,7 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 40px;border-top:1px soli
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><h1>Guangzhou day plan</h1><span>13–18 Dec · <a href="index.html" target="_blank" rel="noopener" style="color:var(--pink)">all options</a></span></div></header>
+<header class="top"><div class="wrap"><nav class="seg" aria-label="Pages"><a href="./" target="_self">Options</a><a aria-current="page">Day plan</a></nav><span class="sub">Guangzhou · 13–18 December · grouped by area</span></div></header>
 
 <div class="bar"><div class="wrap">
   <div class="tabs" id="tabs" role="tablist" aria-label="Groups"></div>
@@ -140,6 +151,8 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 40px;border-top:1px soli
   <div class="herebox" id="hereBox" hidden></div>
 </div></section>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><span class="cnt" id="lbC"></span><button class="x" id="lbX" type="button" aria-label="Close">✕</button><button class="nav pv" id="lbP" type="button" aria-label="Previous">‹</button><img id="lbI" alt=""><button class="nav nx" id="lbN" type="button" aria-label="Next">›</button><div class="cap" id="lbT"></div></div>
+<button class="topb" id="topB" type="button">Tabs ↑</button>
 <main><div class="wrap" id="main"></div></main>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Show to the taxi driver">
@@ -253,6 +266,44 @@ const cats=[
   what:'A Chinese 24-hour spa: hot pools, saunas, a buffet, lounges and a sleep area, with massages extra. A good reset after race week.',
   d:[['NO.9 Spa Club','Floors 4–7, Zhongtai International Plaza, 161 Linhe West Road, opposite Guangzhou East station. About 330 (18 h) or 380 (24 h) with buffet.'],['YOMA Space','Premium option in Pazhou, about 1,200–1,450, about 30 min.'],['Bring','Passport, swimwear (needed in shared areas), spare underwear. Towels and slippers provided. Book ahead on Trip.com.']],map:A('中泰国际广场')}
 ]},
+{id:'local',t:'Local favourites, not tourist traps',p:'Places Guangzhou locals queue for, several of them Michelin-listed (Bib Gourmand or Selected) and cheap. Most have picture or QR menus; point and pay with Alipay. Hours vary and some close mid-afternoon, so check Amap before going. Positions on the maps are approximate.',items:[
+ {n:'Bingsheng Pinwei (black char siu)',lo:113.3335,la:23.1385,ph:'food',zh:'炳胜品味',addr:'天河区天河东路168号',trip:'20 min',tripn:'taxi 35–45 per car',pp:'150–250',time:'1.5 h',
+  what:'A Michelin-listed Cantonese restaurant that is a favourite with locals. It is known for black char siu (glossy, sweet barbecued pork), roast goose and fresh fish dishes. It is the place for a proper sit-down Cantonese dinner in Tianhe.',
+  d:[['Order','黑叉烧 black char siu (ask for 半肥瘦, half fat), 烧鹅 roast goose, a steamed fish, seasonal greens.'],['Tip','Busy at dinner: arrive before 18:00 or take a number.']],map:A('炳胜品味 天河东路')},
+ {n:'Datong Restaurant (dim sum)',lo:113.3305,la:23.1215,ph:'food',zh:'大同酒家',addr:'天河区华强路3号富力盈力大厦2楼',trip:'20 min',tripn:'taxi 35–45 per car',pp:'80–130',time:'1.5 h',
+  what:'An old Guangzhou dim sum house (founded in 1938), now in Zhujiang New Town. Locals come here for weekend yum cha.',
+  d:[['Order','虾饺 har gow, 叉烧包 char siu bao, 蛋挞 egg tarts, 脆皮鸡 crispy chicken.'],['Tip','Dim sum runs from morning to about 14:30; go before 11:30 at weekends.']],map:A('大同酒家 华强路')},
+ {n:'Wisca (sizzling claypot)',lo:113.301,la:23.133,ph:'food',zh:'惠食佳',addr:'越秀区东风东路760号',trip:'25 min',tripn:'taxi 40–50 per car',pp:'100–180',time:'1.5 h',
+  what:'A famous specialist in 啫啫煲, claypots that arrive at the table still sizzling, and in claypot eel. It is Michelin-recognised and has several branches. This one is on Dongfeng East Road, near Dongshankou and Ersha.',
+  d:[['Order','啫啫鸡 sizzling chicken, 啫啫黄鳝 eel, 啫啫菜心 greens, claypot rice.'],['Tip','Good for 2–4 people sharing 3–4 pots.']],map:A('惠食佳 东风东路')},
+ {n:'Dayang slow-cooked soups',lo:113.2745,la:23.1235,ph:'food',zh:'达扬原味炖品',addr:'越秀区文明路160号之一',trip:'30 min',tripn:'taxi 45–55 per car',pp:'30–60',time:'45 min',
+  what:'A small 2025 Bib Gourmand shop for Cantonese double-boiled soups, served in individual pots. A cheap, very local lunch near Beijing Road.',
+  d:[['Order','椰子鸡汤 coconut chicken soup, plus rice and a plate of greens.']],map:A('达扬原味炖品 文明路')},
+ {n:'Yinji rice rolls',lo:113.2725,la:23.1275,ph:'food',zh:'银记肠粉店',addr:'越秀区惠福东路519号',trip:'30 min',tripn:'taxi 45–55 per car',pp:'20–35',time:'30 min',
+  what:'A classic name for 肠粉, steamed rice-noodle rolls with shrimp, beef or pork, on Huifu East Road by Beijing Road. A quick breakfast or snack locals actually eat.',
+  d:[['Order','鲜虾肠 shrimp roll, 牛肉肠 beef roll, 艇仔粥 sampan congee.'],['Nearby','Minji claypot rice (民记煲仔饭) is on the same street at No. 452.']],map:A('银记肠粉店 惠福东路')},
+ {n:'Rong Yi Fa beef offal',lo:113.264,la:23.126,ph:'food',zh:'容意发牛杂',addr:'越秀区诗书路',trip:'30 min',tripn:'taxi 45–55 per car',pp:'15–30',time:'20 min',
+  what:'A tiny Bib Gourmand stall for 牛杂, beef offal and radish slow-cooked in master stock. It is the local benchmark. A street snack for the adventurous, a few minutes west of Beijing Road.',
+  d:[['Order','牛杂 mixed offal, or ask for 萝卜 radish and 牛腩 brisket only if offal is too much.']],map:A('容意发牛杂 诗书路')},
+ {n:'North Garden (Beiyuan) dim sum',lo:113.2775,la:23.1395,ph:'food',zh:'北园酒家',addr:'越秀区小北路202号',trip:'25 min',tripn:'taxi 40–50 per car',pp:'100–150',time:'1.5 h',
+  what:'A Michelin-listed restaurant from 1928, set around a Lingnan-style garden courtyard. It serves refined dim sum and classic Cantonese dishes. It is 10 minutes from Yuexiu Park, so a natural lunch on the park day.',
+  d:[['Order','Dim sum at lunch: 虾饺 har gow, 叉烧酥 char siu pastry, 炒牛河 beef ho fun.']],map:A('北园酒家')},
+ {n:'Xintaile (claypot eel)',lo:113.2625,la:23.1365,ph:'food',zh:'新泰乐',addr:'越秀区盘福路65号',trip:'30 min',tripn:'taxi 45–55 per car',pp:'80–120',time:'1 h',
+  what:'A loud, local restaurant famous for eel: in claypots, chilled, or with rice. It is on the west side of Yuexiu Park.',
+  d:[['Order','啫啫黄鳝煲 sizzling eel pot, 冰镇鳝 chilled eel, claypot rice.']],map:A('新泰乐 盘福路')},
+ {n:'Chen Tian Ji (fish skin)',lo:113.2495,la:23.1225,ph:'food',zh:'陈添记',addr:'荔湾区宝华路十五甫三巷2号',trip:'40 min',tripn:'taxi 55–65 per car',pp:'20–40',time:'30 min',
+  what:'A hole-in-the-wall Xiguan institution in an alley off Baohua Road. It is known for 鱼皮, a cold fish-skin salad with peanuts and ginger, and for sampan congee. It is close to Yongqingfang and Shangxiajiu.',
+  d:[['Order','爽鱼皮 fish skin salad, 艇仔粥 sampan congee, 肠粉 rice roll.'],['Tip','Expect a short queue and shared tables.']],map:A('陈添记 宝华路')},
+ {n:'Nanxin desserts (double-skin milk)',lo:113.2465,la:23.1195,ph:'food',zh:'南信牛奶甜品专家',addr:'荔湾区第十甫路47号',trip:'40 min',tripn:'taxi 55–65 per car',pp:'15–30',time:'20 min',
+  what:'A long-running dessert shop for 双皮奶, double-skin milk pudding, and ginger milk curd. It is right at the west end of Shangxiajiu: eat here rather than at the stalls on the street.',
+  d:[['Order','双皮奶 double-skin milk, 姜撞奶 ginger milk curd, 红豆沙 red bean soup.']],map:A('南信牛奶甜品专家')},
+ {n:'Xiang Qun (home-style Cantonese)',lo:113.2535,la:23.1275,ph:'food',zh:'向群饭店',addr:'荔湾区龙津东路853号',trip:'40 min',tripn:'taxi 55–65 per car',pp:'60–100',time:'1 h',
+  what:'A plain, busy, Michelin-listed neighbourhood restaurant cooking everyday Cantonese dishes. It is between Chen Clan Hall and Xihua Road.',
+  d:[['Order','姜葱鸡 ginger-scallion chicken, 鹅肠 goose intestine, a steamed fish, greens.']],map:A('向群饭店 龙津东路')},
+ {n:'Qiaomei Shijia (roast pigeon)',lo:113.2435,la:23.1068,ph:'food',zh:'侨美食家',addr:'荔湾区沙面南街52号',trip:'40 min',tripn:'taxi 55–65 per car',pp:'80–150',time:'1.5 h',
+  what:'A Cantonese restaurant on Shamian Island known for roast pigeon and steamed seafood. It is a sit-down dinner after the Shamian sunset walk.',
+  d:[['Order','烧乳鸽 roast pigeon, 白切鸡 white-cut chicken, steamed fish.']],map:A('侨美食家 沙面')}
+]},
 {id:'buy',t:'Things to buy',buy:true,p:'Small everyday things that are better or cheaper in China. Show the Chinese name to the shop staff. Prices are rough guides.',items:[
  {n:'Pei Pa Koa herbal cough syrup',zh:'念慈菴 川贝枇杷膏',pp:'About 50–90 for 300 ml',where:'Any pharmacy (药店), Watsons, supermarkets, Taobao',
   what:'The classic Chinese loquat and honey syrup for sore throats, coughs and phlegm, by the Hong Kong brand Nin Jiom. Thick, sweet, herbal; singers use it to soothe their throat.',
@@ -341,10 +392,11 @@ if('speechSynthesis' in window){pickV();try{speechSynthesis.onvoiceschanged=pick
 const say=(t,el)=>{try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';if(voice)u.voice=voice;u.rate=.85;document.querySelectorAll('.phr.on').forEach(b=>b.classList.remove('on'));if(el){el.classList.add('on');u.onend=()=>el.classList.remove('on')}speechSynthesis.speak(u)}catch(e){}};
 const UA=navigator.userAgent||'';const IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&'ontouchend' in document),AND=/Android/i.test(UA);
 const amap=i=>{const q=encodeURIComponent(i.zh.split(' ')[0]);return IOS?`iosamap://poi?sourceApplication=gzguide&name=${q}&dev=0`:AND?`androidamap://poi?sourceApplication=gzguide&keywords=${q}&dev=0`:i.map};
-const card=i=>{const n=counts[i.k]||0,on=mine.has(i.k);return `<article class="card${here===i.k?' pin':''}" data-k="${i.k}"><div class="ph">${i.img?`<img src="${i.img}" alt="${esc(i.n)}" loading="lazy">`:''}<span class="zh" lang="zh-CN">${i.zh}</span>${i.when?`<span class="when">${i.when}</span>`:''}<button class="star" type="button" data-star="${i.k}" aria-pressed="${on}" aria-label="Star ${esc(i.n)}">${on?'★':'☆'}${n?`<span class="c">${n}</span>`:''}</button></div>
+const gl=i=>[...(i.img?[{img:i.img,credit:i.credit||''}]:[]),...i.extra];
+const card=i=>{const n=counts[i.k]||0,on=mine.has(i.k);return `<article class="card${here===i.k?' pin':''}" data-k="${i.k}"><div class="ph">${i.img?`<img src="${i.img}" alt="${esc(i.n)}" loading="lazy" data-lb="${i.k}|0" style="cursor:zoom-in">`:''}<span class="zh" lang="zh-CN">${i.zh}</span>${i.when?`<span class="when">${i.when}</span>`:''}<button class="star" type="button" data-star="${i.k}" aria-pressed="${on}" aria-label="Star ${esc(i.n)}">${on?'★':'☆'}${n?`<span class="c">${n}</span>`:''}</button></div>
 <div class="cb"><h3>${i.n}</h3><p class="hook">${i.hook}</p><div class="meta"><span class="pp">${i.pp}${/^Free/.test(i.pp)?'':' RMB'}</span>${i.trip?`<span class="tt"><b>${i.trip}</b> from Swissôtel</span>`:''}${i.where?`<span>${i.where}</span>`:''}${i.time?`<span>${i.time}</span>`:''}</div>
 <button class="more" type="button" data-more aria-expanded="false">Details</button>
-<div class="det">${i.extra.length?`<div class="gal" aria-label="More photos">${i.extra.map(x=>`<figure><img src="${x.img}" alt="${esc(i.n)}" loading="lazy"><figcaption>${esc(x.credit.replace(/, Wikimedia Commons$/,""))}</figcaption></figure>`).join("")}</div>`:""}${i.lo?mini(i):""}<p>${i.what}</p>${i.map?`<p class="small"><a href="${i.map}" target="_blank" rel="noopener">Amap in the browser</a> if the app button does nothing.</p>`:''}${i.tripn?`<p class="small">Getting there: ${i.trip}, ${i.tripn}.</p>`:''}<dl>${i.d.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>
+<div class="det">${i.extra.length?`<div class="thumbs" aria-label="Photos, tap to enlarge">${gl(i).map((x,n)=>`<button type="button" data-lb="${i.k}|${n}" aria-label="Photo ${n+1}"><img src="${x.img}" alt="" loading="lazy"></button>`).join("")}</div>`:""}${i.lo?mini(i):""}<p>${i.what}</p>${i.map?`<p class="small"><a href="${i.map}" target="_blank" rel="noopener">Amap in the browser</a> if the app button does nothing.</p>`:''}${i.tripn?`<p class="small">Getting there: ${i.trip}, ${i.tripn}.</p>`:''}<dl>${i.d.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>
 ${i.lo?`<button class="btn taxi" type="button" data-taxi="${i.k}">Taxi card: show the driver</button><div class="acts"><a class="btn o" href="${amap(i)}" target="_blank" rel="noopener">Amap app</a><a class="btn o" href="alipays://platformapi/startapp" target="_blank" rel="noopener">Alipay taxi</a><button class="btn o" type="button" data-here="${i.k}">I'm here</button></div>`:''}</div></article>`};
 const visible=list=>list.filter(i=>[...fl].every(f=>FIL.find(x=>x.id===f).f(i)));
 const renderTabs=()=>{$('tabs').innerHTML=TABS.map(t=>{const n=t.id==='list'?new Set([...mine,...Object.keys(counts).filter(k=>counts[k])]).size:t.cats?visible(items.filter(i=>t.cats.includes(i.cat))).length:'';return `<button class="tab" role="tab" type="button" data-tab="${t.id}" aria-selected="${t.id===tab}">${t.t}${n!==''?`<span class="n">${n}</span>`:''}</button>`}).join('');
@@ -367,22 +419,37 @@ const HOT={lo:113.398,la:23.153},TOW={lo:113.3245,la:23.1065};
 const RIV2=[[113.18,23.10],[113.225,23.103],[113.240,23.107],[113.255,23.112],[113.270,23.113],[113.285,23.113],[113.300,23.114],[113.315,23.1135],[113.330,23.1115],[113.345,23.107],[113.36,23.102],[113.38,23.099],[113.40,23.097],[113.43,23.094],[113.47,23.09]];
 const dir=(a,b)=>{const r=Math.PI/180,x=(b.lo-a.lo)*Math.cos(23.13*r),y=b.la-a.la;const n=['N','NE','E','SE','S','SW','W','NW'];return n[Math.round(((Math.atan2(x,y)/r)+360)%360/45)%8]};
 const kmTxt=k=>k<1?Math.round(k*1000)+' m':(k<10?k.toFixed(1):Math.round(k))+' km';
+const TILES={"gz13":{"z":13,"x0":6671,"x1":6677,"y0":3553,"y1":3556},"gz14":{"z":14,"x0":13344,"x1":13353,"y0":7107,"y1":7111},"sz13":{"z":13,"x0":6687,"x1":6693,"y0":3567,"y1":3571}};
+const mx=(lo,z)=>(lo+180)/360*256*2**z,my=(la,z)=>{const r=la*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*256*2**z};
+const inReg=(R,p)=>{const z=R.z,x=mx(p.lo,z)/256,y=my(p.la,z)/256;return x>=R.x0&&x<=R.x1+1&&y>=R.y0&&y<=R.y1+1};
+// pts: [{lo,la,t:'hotel'|'tower'|'spot'|'num',lab,n,k}]
+const tmap=(pts,cap,disp)=>{disp=disp||600;let R=null;const span=z=>{const xs=pts.map(p=>mx(p.lo,z)),ys=pts.map(p=>my(p.la,z));return Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))};
+ if(pts.every(p=>inReg(TILES.sz13,p)))R=TILES.sz13;else if(pts.every(p=>inReg(TILES.gz14,p))&&(disp>600||span(14)<900))R=TILES.gz14;else if(pts.every(p=>inReg(TILES.gz13,p)))R=TILES.gz13;
+ if(!R)return cap?`<p class="small">${cap}</p>`:'';const z=R.z;
+ const xs=pts.map(p=>mx(p.lo,z)),ys=pts.map(p=>my(p.la,z));let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ let pad=Math.max(x1-x0,y1-y0)*0.15+70;x0-=pad;x1+=pad;y0-=pad;y1+=pad;let w=x1-x0,h=y1-y0;
+ if(h<w*0.62){const e=(w*0.62-h)/2;y0-=e;y1+=e;h=y1-y0}if(w<h*1.15){const e=(h*1.15-w)/2;x0-=e;x1+=e;w=x1-x0}
+ x0=Math.max(x0,R.x0*256);y0=Math.max(y0,R.y0*256);x1=Math.min(x1,(R.x1+1)*256);y1=Math.min(y1,(R.y1+1)*256);w=x1-x0;h=y1-y0;
+ const tl=[];for(let tx=Math.max(R.x0,Math.floor(x0/256));tx<=Math.min(R.x1,Math.floor(x1/256));tx++)for(let ty=Math.max(R.y0,Math.floor(y0/256));ty<=Math.min(R.y1,Math.floor(y1/256));ty++)tl.push(`<image href="tiles/${z}/${tx}_${ty}.jpg" x="${tx*256}" y="${ty*256}" width="257" height="257"/>`);
+ const u=w/disp,fs=(19*u).toFixed(1),sw=(4*u).toFixed(1);
+ const lab=(x,y,t,col,r)=>{const right=x<x0+w*0.62;return `<text x="${(right?x+r+6*u:x-r-6*u).toFixed(1)}" y="${(y+7*u).toFixed(1)}" text-anchor="${right?'start':'end'}" fill="${col}" font-size="${fs}" font-family="Inter,sans-serif" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="${sw}">${t}</text>`};
+ const sp=pts.filter(p=>p.t==='num'),hp=pts.find(p=>p.t==='hotel');
+ const route=sp.length?`<polyline points="${(hp?[hp,...sp]:sp).map(p=>mx(p.lo,z).toFixed(1)+','+my(p.la,z).toFixed(1)).join(' ')}" fill="none" stroke="#d8343a" stroke-width="${(3*u).toFixed(1)}" stroke-dasharray="${8*u} ${6*u}" opacity=".85"/>`:'';
+ const mk=pts.map(p=>{const x=mx(p.lo,z),y=my(p.la,z);
+  if(p.t==='hotel'){const r=10*u;return `<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" rx="${3*u}" fill="#e0a400" stroke="#fff" stroke-width="${3*u}"/>${lab(x,y,p.lab||'Hotel','#7a5600',r)}`}
+  if(p.t==='tower'||p.t==='ref'){const r=9*u;return `<circle cx="${x}" cy="${y}" r="${r}" fill="#2f6fae" stroke="#fff" stroke-width="${3*u}"/>${lab(x,y,p.lab||'Canton Tower','#1f4f80',r)}`}
+  if(p.t==='num'){const r=14*u;return `<g data-jump="${p.k}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${r}" fill="#d8343a" stroke="#fff" stroke-width="${3*u}"/><text x="${x}" y="${y+6*u}" text-anchor="middle" fill="#fff" font-size="${(17*u).toFixed(1)}" font-weight="700" font-family="Inter,sans-serif">${p.n}</text></g>`}
+  if(p.t==='pin'){const r=8*u;return `<g class="pinc" data-pin="${p.k}" tabindex="0" role="button" aria-label="${p.lab}"><circle cx="${x}" cy="${y}" r="${r}" fill="${p.col||'#d8343a'}" stroke="#fff" stroke-width="${2.5*u}"/><text x="${x+r+4*u}" y="${y+5*u}" fill="#5a0d10" font-size="${(14*u).toFixed(1)}" font-family="Inter,sans-serif" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="${3*u}">${p.lab}</text></g>`}
+  const r=12*u;return `<circle cx="${x}" cy="${y}" r="${r}" fill="#d8343a" stroke="#fff" stroke-width="${3*u}"/>${lab(x,y,p.lab,'#8f1519',r)}`}).join('');
+ return `<figure class="mini"><svg viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" role="img" aria-label="Map">${tl.join('')}${route}${mk}</svg><figcaption>${cap||''} <span class="osm">Map © OpenStreetMap contributors</span></figcaption></figure>`};
 const mini=i=>{const P0={lo:i.lo,la:i.la},dh=dist(HOT.lo,HOT.la,i.lo,i.la),dt=dist(TOW.lo,TOW.la,i.lo,i.la),far=dh>30,atT=dt<0.4;
- const pts=far||atT?[HOT,P0]:[HOT,TOW,P0],c=Math.cos(23.13*Math.PI/180);
- let lo0=Math.min(...pts.map(p=>p.lo)),lo1=Math.max(...pts.map(p=>p.lo)),la0=Math.min(...pts.map(p=>p.la)),la1=Math.max(...pts.map(p=>p.la));
- let w=(lo1-lo0)*c,h=la1-la0;const m=Math.max(w,h)*0.18+0.004;lo0-=m/c;lo1+=m/c;la0-=m;la1+=m;w=(lo1-lo0)*c;h=la1-la0;
- if(h<w*0.5){const e=(w*0.5-h)/2;la0-=e;la1+=e;h=la1-la0}if(w<h*1.2){const e=(h*1.2-w)/2/c;lo0-=e;lo1+=e;w=(lo1-lo0)*c}
- const W=600,H=Math.round(W*h/w),X=lo=>(lo-lo0)/(lo1-lo0)*W,Y=la=>(la1-la)/(la1-la0)*H;
- const pin=(p,col,lab,r)=>{const x=X(p.lo),y=Y(p.la),right=x<W*0.62;return `<circle cx="${x}" cy="${y}" r="${r+3}" fill="${col}" stroke="#fff" stroke-width="3"/><text x="${right?x+r+9:x-r-9}" y="${y+7}" text-anchor="${right?'start':'end'}" fill="#fff" font-size="22" font-family="Inter" font-weight="600" paint-order="stroke" stroke="#171314" stroke-width="5">${lab}</text>`};
- const sw=Math.max(4,Math.min(12,W*0.0025/(lo1-lo0)));
- return `<figure class="mini"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Rough location of ${esc(i.n)}">${far?'':`<polyline points="${RIV2.map(([a,b])=>X(a).toFixed(1)+','+Y(b).toFixed(1)).join(' ')}" fill="none" stroke="#2c5370" stroke-width="${sw.toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`}
-<line x1="${X(HOT.lo)}" y1="${Y(HOT.la)}" x2="${X(i.lo)}" y2="${Y(i.la)}" stroke="#f2c14e" stroke-width="2" stroke-dasharray="6 6" opacity=".7"/>
-${pin(HOT,'#f2c14e',far?'Hotel, Guangzhou':'Hotel',9)}${far||atT?'':pin(TOW,'#6d9cc0','Canton Tower',7)}${pin(P0,'#d8343a',esc(i.n.replace(/ \(.*\)/,'').replace(/ and .*$/,'').slice(0,22)),10)}
-<text x="${W-8}" y="${H-8}" text-anchor="end" fill="#b9adae" font-size="18" font-family="Inter">N ↑ · approx.</text></svg>
-<figcaption>About ${kmTxt(dh)} ${dir(HOT,P0)} of the hotel${far||atT?'':`, ${kmTxt(dt)} ${dir(TOW,P0)} of Canton Tower`}, straight line.${far?' River not drawn at this scale.':' Blue line: Pearl River.'}</figcaption></figure>`};
+ const nm=esc(i.n.replace(/ \(.*\)/,'').replace(/ and .*$/,'').slice(0,24));
+ const FUT={lo:114.0553,la:22.5376},nearF=dist(FUT.lo,FUT.la,i.lo,i.la);
+ const pts=far?[...(inReg(TILES.sz13,P0)&&nearF>0.5?[{...FUT,t:'ref',lab:'Futian station'}]:[]),{...P0,t:'spot',lab:nm}]:[{...HOT,t:'hotel'},...(atT?[]:[{...TOW,t:'tower'}]),{...P0,t:'spot',lab:nm}];
+ return tmap(pts,`About ${kmTxt(dh)} ${dir(HOT,P0)} of the hotel${far||atT?'':`, ${kmTxt(dt)} ${dir(TOW,P0)} of Canton Tower`}${far&&inReg(TILES.sz13,P0)?`; ${kmTxt(nearF)} ${dir(FUT,P0)} of Futian station`:''}, straight line.`)};
 // ===== PLAN MODE =====
 const HOTELS={swiss:{lo:113.398,la:23.153,zh:'广州瑞士酒店',addr:'天河区华观路1961号',en:'Swissôtel Guangzhou, 1961 Huaguan Road, Tianhe',short:'Swissôtel'},
- mehood:{lo:113.300,la:23.118,zh:'美豪丽致酒店（广州二沙岛店）',addr:'',en:'Mehood Elegant Hotel, Ersha Island. Check the booking for the exact Chinese name and address.',short:'Mehood, Ersha Island'}};
+ mehood:{lo:113.301,la:23.1135,zh:'美豪丽致酒店（广州二沙岛店）',addr:'',en:'Mehood Elegant Hotel, Ersha Island. Check the booking for the exact Chinese name and address.',short:'Mehood, Ersha Island'}};
 const S=(tm,go,n,note)=>({tm,go,n,note}),N=(tm,go,txt)=>({tm,go,txt});
 const DAYS=[
 {id:'d13',t:'Sun 13',date:'Sunday 13 December',base:'swiss',who:'Whole team',title:'Tianhe and the river',sum:'Everything today is within 2 km of Canton Tower, so after one taxi in the morning it is all walking, the tram and short rides. Ends with the light festival on its second-to-last night.',
@@ -438,24 +505,16 @@ const DAYS=[
 const byN=Object.fromEntries(items.map(i=>[i.n,i]));
 const INPLAN=new Set();DAYS.forEach(d=>d.steps.forEach(s=>{if(s.n){s.i=byN[s.n];if(!s.i)console.warn('missing',s.n);else INPLAN.add(s.i)}}));
 const setBase=b=>{const h=HOTELS[b];HOT.lo=h.lo;HOT.la=h.la;HOTEL.zh=h.zh;HOTEL.addr=h.addr;HOTEL.en=h.en;P.hotel=[[`请送我去${h.zh}${h.addr?'，'+h.addr:''}。`,'Qǐng sòng wǒ qù … (hotel name)','Please take me to my hotel, '+h.short+'.']]};
-const dayMap=d=>{let st=d.steps.filter(s=>s.i&&s.i.lo);const h=HOTELS[d.base];const far=st.filter(s=>dist(h.lo,h.la,s.i.lo,s.i.la)>=30);const useH=!far.length;if(far.length)st=far;const useT=useH&&st.some(s=>dist(TOW.lo,TOW.la,s.i.lo,s.i.la)<3);
- const pts=[...st.map(s=>({lo:s.i.lo,la:s.i.la})),...(useH?[h]:[]),...(useT?[TOW]:[])],c=Math.cos(23.13*Math.PI/180);
- let lo0=Math.min(...pts.map(p=>p.lo)),lo1=Math.max(...pts.map(p=>p.lo)),la0=Math.min(...pts.map(p=>p.la)),la1=Math.max(...pts.map(p=>p.la));
- let w=(lo1-lo0)*c,hh=la1-la0;const m=Math.max(w,hh)*0.12+0.004;lo0-=m/c;lo1+=m/c;la0-=m;la1+=m;w=(lo1-lo0)*c;hh=la1-la0;
- if(hh<w*0.55){const e=(w*0.55-hh)/2;la0-=e;la1+=e;hh=la1-la0}if(w<hh*1.2){const e=(hh*1.2-w)/2/c;lo0-=e;lo1+=e;w=(lo1-lo0)*c}
- const W=700,H=Math.round(W*hh/w),X=lo=>(lo-lo0)/(lo1-lo0)*W,Y=la=>(la1-la)/(la1-la0)*H;
- const sw=Math.max(4,Math.min(12,W*0.0025/(lo1-lo0)));
- const lab=(x,y,t,col)=>`<text x="${x<W*0.6?x+16:x-16}" y="${y+7}" text-anchor="${x<W*0.6?'start':'end'}" fill="${col||'#fff'}" font-size="20" font-family="Inter" font-weight="600" paint-order="stroke" stroke="#171314" stroke-width="5">${t}</text>`;
- const route=(useH?[h]:[]).concat(st.map(s=>s.i));
- return `<figure class="mini"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Route of the day">${useH?`<polyline points="${RIV2.map(([a,b])=>X(a).toFixed(1)+','+Y(b).toFixed(1)).join(' ')}" fill="none" stroke="#2c5370" stroke-width="${sw.toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`:''}
-<polyline points="${route.map(p=>X(p.lo).toFixed(1)+','+Y(p.la).toFixed(1)).join(' ')}" fill="none" stroke="#f2c14e" stroke-width="2.5" stroke-dasharray="7 6" opacity=".75"/>
-${useH?`<rect x="${X(h.lo)-9}" y="${Y(h.la)-9}" width="18" height="18" rx="3" fill="#f2c14e" stroke="#fff" stroke-width="2"/>${lab(X(h.lo),Y(h.la),'Hotel','#f2c14e')}`+(!useT||st.some(s=>dist(TOW.lo,TOW.la,s.i.lo,s.i.la)<0.4)?'':`<circle cx="${X(TOW.lo)}" cy="${Y(TOW.la)}" r="7" fill="#6d9cc0" stroke="#fff" stroke-width="2"/>${lab(X(TOW.lo),Y(TOW.la),'Canton Tower','#9cc3e0')}`):''}
-${st.map((s)=>{const n=d.steps.filter(z=>z.i).indexOf(s);const x=X(s.i.lo),y=Y(s.i.la);return `<g data-jump="${s.i.k}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="14" fill="#d8343a" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y+6}" text-anchor="middle" fill="#fff" font-size="17" font-weight="700" font-family="Inter">${n+1}</text></g>`}).join('')}
-<text x="${W-8}" y="${H-8}" text-anchor="end" fill="#b9adae" font-size="16" font-family="Inter">N ↑ · approx.</text></svg>
-<figcaption>${useH?'Square: hotel. ':''}Numbers follow the order of the day. Tap a number to jump to that stop.</figcaption></figure>`};
+const dayMap=d=>{let st=d.steps.filter(s=>s.i&&s.i.lo);const h=HOTELS[d.base];const far=st.filter(s=>dist(h.lo,h.la,s.i.lo,s.i.la)>=30);const useH=!far.length;if(far.length)st=far;const useT=useH&&st.some(s=>dist(TOW.lo,TOW.la,s.i.lo,s.i.la)<3)&&!st.some(s=>dist(TOW.lo,TOW.la,s.i.lo,s.i.la)<0.4);
+ const idx=d.steps.filter(z=>z.i);
+ return tmap([...(useH?[{lo:h.lo,la:h.la,t:'hotel'}]:[]),...(useT?[{...TOW,t:'tower'}]:[]),...st.map(s=>({lo:s.i.lo,la:s.i.la,t:'num',n:idx.indexOf(s)+1,k:s.i.k}))],`${useH?'Square: hotel. ':''}Numbers follow the order of the day; tap one to jump to it.`)};
+const FOOD={d13:['Datong Restaurant (dim sum)','Bingsheng Pinwei (black char siu)'],d15:['Wisca (sizzling claypot)','Dayang slow-cooked soups','Yinji rice rolls','Rong Yi Fa beef offal'],d16:['Chen Tian Ji (fish skin)','Xiang Qun (home-style Cantonese)','Nanxin desserts (double-skin milk)','Qiaomei Shijia (roast pigeon)'],d17:['North Garden (Beiyuan) dim sum','Xintaile (claypot eel)'],d18:['Bingsheng Pinwei (black char siu)','Datong Restaurant (dim sum)']};
+Object.values(FOOD).flat().forEach(n=>{if(byN[n])INPLAN.add(byN[n])});
+const FOODTIP={d14:'In Shenzhen, eat in the Huaqiangbei malls at lunch and around Futian station in the evening; nothing worth a detour.'};
 const renderDay=(m,t)=>{const d=DAYS.find(x=>x.id===t.id);setBase(d.base);let n=0;
  m.innerHTML=`<section class="grp day"><h2>${d.date}: ${d.title}</h2><p class="who"><span>${d.who}</span><span>Base: ${HOTELS[d.base].short}</span></p><p class="intro">${d.sum}</p>${dayMap(d)}
 <details class="ess"><summary>Book or prepare</summary><ul>${d.book.map(b=>`<li>${b}</li>`).join('')}</ul></details>
+${FOOD[d.id]?`<details class="ess food"><summary>Food nearby, optional (${FOOD[d.id].length})</summary><p class="small">Highly rated local places near today's route. Pick one for a meal instead of a mall or street stall.</p><div class="grid">${FOOD[d.id].map(n=>byN[n]).filter(Boolean).map(card).join('')}</div></details>`:''}${FOODTIP[d.id]?`<p class="small">${FOODTIP[d.id]}</p>`:''}
 <ol class="steps">${d.steps.map(s=>`<li class="step${s.i?'':' note'}"><div class="sh"><span class="tm">${s.tm}</span>${s.i?`<span class="num">${++n}</span>`:''}<span class="go">${s.go||''}</span></div>${s.i?`${s.note?`<p class="sn">${s.note}</p>`:''}${card(s.i)}`:`<p class="sn">${s.txt}</p>`}</li>`).join('')}</ol>
 <p class="small">The times are a guide, not a schedule. The taxi times on the cards are from the Swissôtel; the times in this plan are from the previous stop.</p></section>`};
 const renderOverview=m=>{setBase('swiss');m.innerHTML=`<section class="grp"><h2>Day-by-day plan</h2><p class="intro">Main sights grouped by area, so each day needs only one or two longer rides. 13 and 14 are for the whole team. From the 15th it's Benedek and Andrea, based at the Mehood on Ersha Island. Tap a day to open it; every stop there opens into the full card, with photos, map, taxi card and phrases.</p>
@@ -465,16 +524,10 @@ const renderOverview=m=>{setBase('swiss');m.innerHTML=`<section class="grp"><h2>
 // map
 const BB={lo0:113.225,lo1:113.355,la0:23.095,la1:23.17};
 const RIVER=[[113.225,23.103],[113.240,23.107],[113.255,23.112],[113.270,23.113],[113.285,23.113],[113.300,23.112],[113.315,23.111],[113.330,23.108],[113.345,23.104],[113.355,23.102]];
-const renderMap=m=>{const W=1000,H=Math.round(W*(BB.la1-BB.la0)/(BB.lo1-BB.lo0)/Math.cos(23.13*Math.PI/180));const X=lo=>(lo-BB.lo0)/(BB.lo1-BB.lo0)*W,Y=la=>(BB.la1-la)/(BB.la1-BB.la0)*H;
- const pins=visible(items.filter(i=>INPLAN.has(i)&&i.lo&&i.lo>=BB.lo0&&i.lo<=BB.lo1&&i.la>=BB.la0&&i.la<=BB.la1));const hx=X(113.4065),hy=Y(23.1735);
- m.innerHTML=`<section class="grp"><h2>Map</h2><p class="intro">Schematic, positions approximate. Only the spots in the plan. Tap a pin to jump to its day. Shenzhen and Gulong Gorge are off this map. The Swissôtel is further east, off the right edge.</p><div class="mapw"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of Guangzhou spots">
-<polyline points="${RIVER.map(([a,b])=>X(a)+','+Y(b)).join(' ')}" fill="none" stroke="#2c5370" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="${X(113.29)}" y="${Y(23.108)}" fill="#6d9cc0" font-size="13" font-family="Inter">Pearl River (approx.)</text>
-<g><path d="M${W-40},${Math.min(H-30,Math.max(30,hy))} l30,0" stroke="#f2c14e" stroke-width="3" marker-end="url(#ar)"/><text x="${W-200}" y="${Math.min(H-30,Math.max(30,hy))-10}" fill="#f2c14e" font-size="13" font-family="Inter">Swissôtel, about 8 km →</text></g>
-<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#f2c14e"/></marker></defs>
-${pins.map(i=>`<g class="pinc" data-pin="${i.k}" tabindex="0" role="button" aria-label="${esc(i.n)}"><circle cx="${X(i.lo)}" cy="${Y(i.la)}" r="9" fill="${mine.has(i.k)?'#f2c14e':'#d8343a'}" stroke="#fff" stroke-width="2"/><text class="pinlab" x="${X(i.lo)+12}" y="${Y(i.la)+4}">${esc(i.n.replace(/ \(.*\)/,'').replace(/ and .*$/,'').slice(0,26))}</text></g>`).join('')}
-</svg><p class="legend">Red: spot. Gold: starred. Filters apply to the map too.</p></div></section>`;};
-const goTo=k=>{const i=byK[k];if(!i)return;const d=DAYS.find(x=>x.steps.some(s=>s.i===i));if(!d)return;const t=TABS.find(x=>x.id===d.id);tab=t.id;ls.set('gzp-tab',tab);fl.clear();render();const el=document.querySelector(`#main [data-k="${k}"]`);if(el){el.classList.add('open');el.querySelector('[data-more]').setAttribute('aria-expanded','true');el.querySelector('[data-more]').textContent='Less';try{el.scrollIntoView({block:'start'})}catch(e){}}};
+const renderMap=m=>{const pins=visible(items.filter(i=>INPLAN.has(i)&&i.lo&&inReg(TILES.gz13,i)));
+ const map=tmap([{...HOT,t:'hotel'},...pins.map(i=>({lo:i.lo,la:i.la,t:'pin',k:i.k,col:mine.has(i.k)?'#e0a400':(i.cat==='local'?'#2e8b57':'#d8343a'),lab:esc(i.n.replace(/ \(.*\)/,'').replace(/ and .*$/,'').slice(0,22))}))],'Tap a pin to open its card. Red: sights and shops. Green: local food. Gold: starred. Square: hotel.',1100);
+ m.innerHTML=`<section class="grp"><h2>Map</h2><p class="intro">Positions approximate. Only the stops and food spots in the plan; tap a pin to jump to its day. Shenzhen is off this map. Filters apply here too. Scroll the map sideways; it is wider than the screen.</p><div class="bigw">${map.replace('class="mini"','class="mini big"')}</div></section>`;};
+const goTo=k=>{const i=byK[k];if(!i)return;const d=DAYS.find(x=>x.steps.some(s=>s.i===i))||DAYS.find(x=>(FOOD[x.id]||[]).includes(i.n));if(!d)return;const t=TABS.find(x=>x.id===d.id);tab=t.id;ls.set('gzp-tab',tab);fl.clear();render();const el=document.querySelector(`#main [data-k="${k}"]`);if(el){el.classList.add('open');el.querySelector('[data-more]').setAttribute('aria-expanded','true');el.querySelector('[data-more]').textContent='Less';try{el.scrollIntoView({block:'start'})}catch(e){}}};
 // here
 const dist=(a,b,c,d)=>{const r=Math.PI/180,x=(c-a)*r*Math.cos((b+d)/2*r),y=(d-b)*r;return 6371*Math.hypot(x,y)};
 const showHere=(k,km,open)=>{const i=byK[k];if(!i)return;here=k;ls.set('gz-here2',k);const list=[...(P[i.ph]||[]),...P.base,...P.hotel];
@@ -494,7 +547,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('ov').classList.re
 const toggleStar=async k=>{const on=!mine.has(k);on?mine.add(k):mine.delete(k);ls.set('gz-stars',JSON.stringify([...mine]));
  if(db&&uid){try{const ref=db.doc('stars/'+(k+'__'+uid).slice(0,140));if(on)await ref.set({spot:k,uid,name:uname,at:Date.now()});else await ref.delete()}catch(e){}}
  if(!db){counts[k]=on?1:0}render()};
-document.body.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(j){const el=document.querySelector(`#main [data-k="${j.dataset.jump}"]`);if(el)try{el.closest('.step').scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}return}const t=e.target.closest('[data-tab],[data-f],[data-star],[data-more],[data-here],[data-taxi],[data-say],[data-go],[data-pin]');if(!t)return;
+document.body.addEventListener('click',e=>{const lbt=e.target.closest('[data-lb]');if(lbt){const [k,n]=lbt.dataset.lb.split('|');openLb(k,+n);return}const j=e.target.closest('[data-jump]');if(j){const el=document.querySelector(`#main [data-k="${j.dataset.jump}"]`);if(el)try{el.closest('.step').scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}return}const t=e.target.closest('[data-tab],[data-f],[data-star],[data-more],[data-here],[data-taxi],[data-say],[data-go],[data-pin]');if(!t)return;
  if(t.dataset.tab){tab=t.dataset.tab;ls.set('gzp-tab',tab);render();try{window.scrollTo({top:0})}catch(e){}}
  else if(t.dataset.f){const f=t.dataset.f;if(f==='none')fl.clear();else fl.has(f)?fl.delete(f):fl.add(f);render()}
  else if(t.dataset.star){e.preventDefault();toggleStar(t.dataset.star)}
@@ -505,6 +558,15 @@ document.body.addEventListener('click',e=>{const j=e.target.closest('[data-jump]
  else if(t.dataset.go){goTo(t.dataset.go)}
  else if(t.dataset.pin){goTo(t.dataset.pin)}});
 document.body.addEventListener('keydown',e=>{const t=e.target.closest('[data-pin]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goTo(t.dataset.pin)}});
+// lightbox
+let lbL=[],lbN=0;const lbShow=()=>{const x=lbL[lbN];$('lbI').src=x.img;$('lbT').textContent=(x.credit||'').replace(/, Wikimedia Commons$/,'');$('lbC').textContent=(lbN+1)+' / '+lbL.length;$('lbP').style.visibility=$('lbN').style.visibility=lbL.length>1?'visible':'hidden'};
+const openLb=(k,n)=>{const i=byK[k];if(!i)return;lbL=gl(i);if(!lbL.length)return;lbN=Math.min(n,lbL.length-1);lbShow();$('lb').classList.add('on');$('lbX').focus()};
+const lbGo=d=>{lbN=(lbN+d+lbL.length)%lbL.length;lbShow()};const lbClose=()=>$('lb').classList.remove('on');
+$('lbX').onclick=lbClose;$('lbP').onclick=e=>{e.stopPropagation();lbGo(-1)};$('lbN').onclick=e=>{e.stopPropagation();lbGo(1)};
+$('lb').addEventListener('click',e=>{if(e.target.id==='lb')lbClose()});
+document.addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;if(e.key==='Escape')lbClose();else if(e.key==='ArrowLeft')lbGo(-1);else if(e.key==='ArrowRight')lbGo(1)});
+let lbX0=null;$('lb').addEventListener('touchstart',e=>{lbX0=e.touches[0].clientX},{passive:true});$('lb').addEventListener('touchend',e=>{if(lbX0==null)return;const dx=e.changedTouches[0].clientX-lbX0;lbX0=null;if(Math.abs(dx)>40)lbGo(dx<0?1:-1)});
+window.addEventListener('scroll',()=>{$('topB').classList.toggle('on',window.scrollY>500)},{passive:true});$('topB').onclick=()=>{try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}};
 mine.forEach(k=>counts[k]=1);
 render();if(here)showHere(here,null,false);
 const cr=items.filter(s=>s.credit);$('credits').textContent=cr.length?'Photos from Wikimedia Commons: '+cr.map(s=>s.n+': '+s.credit.replace(/, Wikimedia Commons$/,'')).join('; ')+'.':'';
