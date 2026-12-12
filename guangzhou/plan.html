@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Guangzhou"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#8f1519">
 <title>Guangzhou day plan</title>
 <meta name="claude:search" content="Day-by-day sightseeing plan for Guangzhou and a Shenzhen day trip, 13 to 18 December: each day grouped by area to cut travel time, a route map per day, and expandable stop cards with photos, a location map, a taxi-driver card and Mandarin phrases.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -590,5 +590,5 @@ const cr=items.filter(s=>s.credit);$('credits').textContent=cr.length?'Photos fr
   local.forEach(k=>{db.doc('stars/'+(k+'__'+uid).slice(0,140)).set({spot:k,uid,name:uname,at:Date.now()}).catch(()=>{});mine.add(k);counts[k]=(counts[k]||0)+1});render();if(here)showHere(here,null,!$('hereBox').hidden)},()=>{db=null})}catch(e){db=null}})();
 }
 </script>
-</body>
+<p class="small" id="offl" style="text-align:center;padding:0 16px 24px;color:#b9adae"></p><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>caches.keys()).then(ks=>{const k=ks.find(x=>x.startsWith("gz-"));if(!k)return;return caches.open(k).then(c=>c.keys()).then(r=>{const el=document.getElementById("offl");if(el)el.textContent=r.length>=250?"Saved for offline use. Updates download automatically when you are online.":"Saving for offline use… keep the page open for a minute on Wi-Fi or 4G."})}).catch(()=>{})}</script></body>
 </html>
