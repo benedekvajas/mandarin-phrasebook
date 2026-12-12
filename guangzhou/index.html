@@ -73,6 +73,7 @@ main{padding:16px 0 30px}
 .more{border:0;background:none;color:var(--pink);font-weight:600;padding:6px 0;cursor:pointer;text-align:left;min-height:40px;font-size:15px}
 .det{display:none;flex-direction:column;gap:10px}
 .card.open .det{display:flex}
+.mini{margin:0;background:#171314;border:1px solid var(--line);border-radius:12px;overflow:hidden}.mini svg{display:block;width:100%;height:auto;max-height:260px}.mini figcaption{font-size:13px;color:var(--muted);padding:6px 10px}
 .det p{margin:0;font-size:15px}
 .gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -14px;padding:0 14px 4px}
 .gal figure{flex:0 0 82%;margin:0;scroll-snap-align:start}
@@ -331,7 +332,7 @@ const amap=i=>{const q=encodeURIComponent(i.zh.split(' ')[0]);return IOS?`iosama
 const card=i=>{const n=counts[i.k]||0,on=mine.has(i.k);return `<article class="card${here===i.k?' pin':''}" data-k="${i.k}"><div class="ph">${i.img?`<img src="${i.img}" alt="${esc(i.n)}" loading="lazy">`:''}<span class="zh" lang="zh-CN">${i.zh}</span>${i.when?`<span class="when">${i.when}</span>`:''}<button class="star" type="button" data-star="${i.k}" aria-pressed="${on}" aria-label="Star ${esc(i.n)}">${on?'★':'☆'}${n?`<span class="c">${n}</span>`:''}</button></div>
 <div class="cb"><h3>${i.n}</h3><p class="hook">${i.hook}</p><div class="meta"><span class="pp">${i.pp}${/^Free/.test(i.pp)?'':' RMB'}</span>${i.trip?`<span class="tt"><b>${i.trip}</b> from hotel</span>`:''}${i.where?`<span>${i.where}</span>`:''}${i.time?`<span>${i.time}</span>`:''}</div>
 <button class="more" type="button" data-more aria-expanded="false">Details</button>
-<div class="det">${i.extra.length?`<div class="gal" aria-label="More photos">${i.extra.map(x=>`<figure><img src="${x.img}" alt="${esc(i.n)}" loading="lazy"><figcaption>${esc(x.credit.replace(/, Wikimedia Commons$/,""))}</figcaption></figure>`).join("")}</div>`:""}<p>${i.what}</p>${i.map?`<p class="small"><a href="${i.map}" target="_blank" rel="noopener">Amap in the browser</a> if the app button does nothing.</p>`:''}${i.tripn?`<p class="small">Getting there: ${i.trip}, ${i.tripn}.</p>`:''}<dl>${i.d.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>
+<div class="det">${i.extra.length?`<div class="gal" aria-label="More photos">${i.extra.map(x=>`<figure><img src="${x.img}" alt="${esc(i.n)}" loading="lazy"><figcaption>${esc(x.credit.replace(/, Wikimedia Commons$/,""))}</figcaption></figure>`).join("")}</div>`:""}${i.lo?mini(i):""}<p>${i.what}</p>${i.map?`<p class="small"><a href="${i.map}" target="_blank" rel="noopener">Amap in the browser</a> if the app button does nothing.</p>`:''}${i.tripn?`<p class="small">Getting there: ${i.trip}, ${i.tripn}.</p>`:''}<dl>${i.d.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>
 ${i.lo?`<button class="btn taxi" type="button" data-taxi="${i.k}">Taxi card: show the driver</button><div class="acts"><a class="btn o" href="${amap(i)}" target="_blank" rel="noopener">Amap app</a><a class="btn o" href="alipays://platformapi/startapp" target="_blank" rel="noopener">Alipay taxi</a><button class="btn o" type="button" data-here="${i.k}">I'm here</button></div>`:''}</div></article>`};
 const visible=list=>list.filter(i=>[...fl].every(f=>FIL.find(x=>x.id===f).f(i)));
 const renderTabs=()=>{$('tabs').innerHTML=TABS.map(t=>{const n=t.id==='list'?new Set([...mine,...Object.keys(counts).filter(k=>counts[k])]).size:t.cats?visible(items.filter(i=>t.cats.includes(i.cat))).length:'';return `<button class="tab" role="tab" type="button" data-tab="${t.id}" aria-selected="${t.id===tab}">${t.t}${n!==''?`<span class="n">${n}</span>`:''}</button>`}).join('');
@@ -349,6 +350,24 @@ const render=()=>{renderTabs();const m=$('main');const t=TABS.find(x=>x.id===tab
  else if(tab==='list'){const ks=[...new Set([...mine,...Object.keys(counts).filter(k=>counts[k])])].filter(k=>byK[k]).sort((a,b)=>(counts[b]||0)-(counts[a]||0));
   m.innerHTML=`<section class="grp"><h2>Shortlist</h2><p class="intro">${db?'Spots anyone on the team starred, most stars first.':'Your starred spots. They are saved on this device; team members who can edit the page share their stars here.'}</p>${ks.length?`<div class="grid">${visible(ks.map(k=>byK[k])).map(card).join('')}</div>`:'<div class="empty">No stars yet. Tap ☆ on any card to add it.</div>'}</section>`}
  else renderMap(m);};
+// mini map in Details
+const HOT={lo:113.398,la:23.153},TOW={lo:113.3245,la:23.1065};
+const RIV2=[[113.18,23.10],[113.225,23.103],[113.240,23.107],[113.255,23.112],[113.270,23.113],[113.285,23.113],[113.300,23.114],[113.315,23.1135],[113.330,23.1115],[113.345,23.107],[113.36,23.102],[113.38,23.099],[113.40,23.097],[113.43,23.094],[113.47,23.09]];
+const dir=(a,b)=>{const r=Math.PI/180,x=(b.lo-a.lo)*Math.cos(23.13*r),y=b.la-a.la;const n=['N','NE','E','SE','S','SW','W','NW'];return n[Math.round(((Math.atan2(x,y)/r)+360)%360/45)%8]};
+const kmTxt=k=>k<1?Math.round(k*1000)+' m':(k<10?k.toFixed(1):Math.round(k))+' km';
+const mini=i=>{const P0={lo:i.lo,la:i.la},dh=dist(HOT.lo,HOT.la,i.lo,i.la),dt=dist(TOW.lo,TOW.la,i.lo,i.la),far=dh>30,atT=dt<0.4;
+ const pts=far||atT?[HOT,P0]:[HOT,TOW,P0],c=Math.cos(23.13*Math.PI/180);
+ let lo0=Math.min(...pts.map(p=>p.lo)),lo1=Math.max(...pts.map(p=>p.lo)),la0=Math.min(...pts.map(p=>p.la)),la1=Math.max(...pts.map(p=>p.la));
+ let w=(lo1-lo0)*c,h=la1-la0;const m=Math.max(w,h)*0.18+0.004;lo0-=m/c;lo1+=m/c;la0-=m;la1+=m;w=(lo1-lo0)*c;h=la1-la0;
+ if(h<w*0.5){const e=(w*0.5-h)/2;la0-=e;la1+=e;h=la1-la0}if(w<h*1.2){const e=(h*1.2-w)/2/c;lo0-=e;lo1+=e;w=(lo1-lo0)*c}
+ const W=600,H=Math.round(W*h/w),X=lo=>(lo-lo0)/(lo1-lo0)*W,Y=la=>(la1-la)/(la1-la0)*H;
+ const pin=(p,col,lab,r)=>{const x=X(p.lo),y=Y(p.la),right=x<W*0.62;return `<circle cx="${x}" cy="${y}" r="${r+3}" fill="${col}" stroke="#fff" stroke-width="3"/><text x="${right?x+r+9:x-r-9}" y="${y+7}" text-anchor="${right?'start':'end'}" fill="#fff" font-size="22" font-family="Inter" font-weight="600" paint-order="stroke" stroke="#171314" stroke-width="5">${lab}</text>`};
+ const sw=Math.max(4,Math.min(12,W*0.0025/(lo1-lo0)));
+ return `<figure class="mini"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Rough location of ${esc(i.n)}">${far?'':`<polyline points="${RIV2.map(([a,b])=>X(a).toFixed(1)+','+Y(b).toFixed(1)).join(' ')}" fill="none" stroke="#2c5370" stroke-width="${sw.toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`}
+<line x1="${X(HOT.lo)}" y1="${Y(HOT.la)}" x2="${X(i.lo)}" y2="${Y(i.la)}" stroke="#f2c14e" stroke-width="2" stroke-dasharray="6 6" opacity=".7"/>
+${pin(HOT,'#f2c14e',far?'Hotel, Guangzhou':'Hotel',9)}${far||atT?'':pin(TOW,'#6d9cc0','Canton Tower',7)}${pin(P0,'#d8343a',esc(i.n.replace(/ \(.*\)/,'').replace(/ and .*$/,'').slice(0,22)),10)}
+<text x="${W-8}" y="${H-8}" text-anchor="end" fill="#b9adae" font-size="18" font-family="Inter">N ↑ · approx.</text></svg>
+<figcaption>About ${kmTxt(dh)} ${dir(HOT,P0)} of the hotel${far||atT?'':`, ${kmTxt(dt)} ${dir(TOW,P0)} of Canton Tower`}, straight line.${far?' River not drawn at this scale.':' Blue line: Pearl River.'}</figcaption></figure>`};
 // map
 const BB={lo0:113.225,lo1:113.355,la0:23.095,la1:23.17};
 const RIVER=[[113.225,23.103],[113.240,23.107],[113.255,23.112],[113.270,23.113],[113.285,23.113],[113.300,23.112],[113.315,23.111],[113.330,23.108],[113.345,23.104],[113.355,23.102]];
