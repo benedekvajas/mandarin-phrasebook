@@ -74,6 +74,9 @@ main{padding:16px 0 30px}
 .meta span{background:var(--panel2);border-radius:6px;padding:4px 9px;font-size:14px}
 .meta .pp{color:var(--gold);font-weight:600}
 .meta .tt b{color:var(--pink)}
+.mrow{display:flex;justify-content:space-between;align-items:center}.shr{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:99px;padding:6px 14px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;min-height:36px}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:99px;font-weight:600;z-index:70;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.card.hl{outline:3px solid var(--gold);outline-offset:2px}
 .more{border:0;background:none;color:var(--pink);font-weight:600;padding:6px 0;cursor:pointer;text-align:left;min-height:40px;font-size:15px}
 .det{display:none;flex-direction:column;gap:10px}
 .card.open .det{display:flex}
@@ -414,7 +417,7 @@ const REQS=[['不要辣','bú yào là','Not spicy, please'],['不要香菜','b�
 const menuHtml=()=>{const groups=[...new Set(DISHES.map(d=>d[4]))];return groups.map(g=>`<h3 class="mh">${g}</h3><div class="dishes">${DISHES.map((d,n)=>[d,n]).filter(([d])=>d[4]===g).map(([d,n])=>{const ph=PHOTOS['Dish: '+d[2]];return `<button class="dish" type="button" data-dish="${n}">${ph?`<img src="${ph.img}" alt="" loading="lazy">`:'<span class="noimg"></span>'}<span class="dz" lang="zh-CN">${d[0]}</span><span class="de">${d[2]}</span><span class="dn">${d[3]}</span></button>`}).join('')}</div>`).join('')+`<h3 class="mh">Requests</h3><div class="reqs">${REQS.map((r,n)=>`<button class="req" type="button" data-req="${n}"><span class="dz" lang="zh-CN">${r[0]}</span><span class="de">${r[2]}</span></button>`).join('')}</div>`};
 const card=i=>{const n=counts[i.k]||0,on=mine.has(i.k);return `<article class="card${here===i.k?' pin':''}" data-k="${i.k}"><div class="ph">${i.img?`<img src="${i.img}" alt="${esc(i.n)}" loading="lazy" data-lb="${i.k}|0" style="cursor:zoom-in">`:''}<span class="zh" lang="zh-CN">${i.zh}</span>${i.when?`<span class="when">${i.when}</span>`:''}<button class="star" type="button" data-star="${i.k}" aria-pressed="${on}" aria-label="Star ${esc(i.n)}">${on?'★':'☆'}${n?`<span class="c">${n}</span>`:''}</button></div>
 <div class="cb"><h3>${i.n}</h3><p class="hook">${i.hook}</p><div class="meta"><span class="pp">${i.pp}${/^Free/.test(i.pp)?'':' RMB'}</span>${i.trip?`<span class="tt"><b>${i.trip}</b> from hotel</span>`:''}${i.where?`<span>${i.where}</span>`:''}${i.time?`<span>${i.time}</span>`:''}</div>
-<button class="more" type="button" data-more aria-expanded="false">Details</button>
+<div class="mrow"><button class="more" type="button" data-more aria-expanded="false">Details</button><button class="shr" type="button" data-share="${i.k}" aria-label="Share link to ${esc(i.n)}">Share</button></div>
 <div class="det">${i.extra.length?`<div class="thumbs" aria-label="Photos, tap to enlarge">${gl(i).map((x,n)=>`<button type="button" data-lb="${i.k}|${n}" aria-label="Photo ${n+1}"><img src="${x.img}" alt="" loading="lazy"></button>`).join("")}</div>`:""}${i.lo?mini(i):""}<p>${i.what}</p>${i.map?`<p class="small"><a href="${i.map}" target="_blank" rel="noopener">Amap in the browser</a> if the app button does nothing.</p>`:''}${i.tripn?`<p class="small">Getting there: ${i.trip}, ${i.tripn}.</p>`:''}<dl>${i.d.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>
 ${i.lo?`<button class="btn taxi" type="button" data-taxi="${i.k}">Taxi card: show the driver</button><div class="acts"><a class="btn o" href="${amap(i)}" target="_blank" rel="noopener">Amap: place</a><a class="btn o" href="${route(i)}" target="_blank" rel="noopener">Amap: route / taxi</a><a class="btn o" href="alipays://platformapi/startapp?appId=20000778" target="_blank" rel="noopener">DiDi in Alipay</a><button class="btn o" type="button" data-here="${i.k}">I'm here</button></div>`:''}</div></article>`};
 const visible=list=>list.filter(i=>[...fl].every(f=>FIL.find(x=>x.id===f).f(i)));
@@ -494,6 +497,7 @@ const toggleStar=async k=>{const on=!mine.has(k);on?mine.add(k):mine.delete(k);l
  if(db&&uid){try{const ref=db.doc('stars/'+(k+'__'+uid).slice(0,140));if(on)await ref.set({spot:k,uid,name:uname,at:Date.now()});else await ref.delete()}catch(e){}}
  if(!db){counts[k]=on?1:0}render()};
 document.body.addEventListener('click',e=>{if(e.target.closest('#mz')&&(e.target.closest('[data-jump],[data-pin]')))$('mz').classList.remove('on');else if(e.target.closest('.mini svg')&&!e.target.closest('[data-jump],[data-pin]')){openMz(e.target.closest('.mini svg'));return}
+ const shb=e.target.closest('[data-share]');if(shb){share(shb.dataset.share);return}
  const dsh=e.target.closest('[data-dish],[data-req]');if(dsh){if(dsh.dataset.dish!=null){const d=DISHES[+dsh.dataset.dish];openShow('我想要这个：',d[0],d[1],d[2],'我想要'+d[0])}else{const r=REQS[+dsh.dataset.req];openShow('',r[0],r[1],r[2],r[0])}return}
  const lbt=e.target.closest('[data-lb]');if(lbt){const [k,n]=lbt.dataset.lb.split('|');openLb(k,+n);return}const t=e.target.closest('[data-tab],[data-f],[data-star],[data-more],[data-here],[data-taxi],[data-say],[data-go],[data-pin]');if(!t)return;
  if(t.dataset.tab){tab=t.dataset.tab;ls.set('gz-tab',tab);render();try{window.scrollTo({top:0})}catch(e){}}
@@ -522,7 +526,14 @@ document.addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))ret
 let lbX0=null;$('lb').addEventListener('touchstart',e=>{lbX0=e.touches[0].clientX},{passive:true});$('lb').addEventListener('touchend',e=>{if(lbX0==null)return;const dx=e.changedTouches[0].clientX-lbX0;lbX0=null;if(Math.abs(dx)>40)lbGo(dx<0?1:-1)});
 window.addEventListener('scroll',()=>{$('topB').classList.toggle('on',window.scrollY>500)},{passive:true});$('topB').onclick=()=>{try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}};
 mine.forEach(k=>counts[k]=1);
-render();if(here)showHere(here,null,false);
+// share links
+const SHARE_BASE='https://benedekvajas.github.io/mandarin-phrasebook/guangzhou/';
+const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)};
+const share=async k=>{const i=byK[k];if(!i)return;const url=SHARE_BASE+'#'+k;try{if(navigator.share){await navigator.share({title:i.n,text:i.n+' ('+i.zh+')',url});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(url);toast('Link copied')}catch(e){const d=document.createElement('div');d.className='toast';d.innerHTML='Copy: <input readonly style="width:60vw">';d.querySelector('input').value=url;document.body.appendChild(d);d.querySelector('input').select();setTimeout(()=>d.remove(),8000)}};
+const openHash=()=>{const k=decodeURIComponent((location.hash||'').slice(1));if(!k||!byK[k])return;goTo(k);const el=document.querySelector(`#main [data-k="${k}"]`);if(el){el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),4000);setTimeout(()=>{try{el.scrollIntoView({block:'start'})}catch(e){}},300)}};
+window.addEventListener('hashchange',openHash);
+render();if(here)showHere(here,null,false);openHash();
 const cr=items.filter(s=>s.credit);$('credits').textContent=cr.length?'Photos from Wikimedia Commons: '+cr.map(s=>s.n+': '+s.credit.replace(/, Wikimedia Commons$/,'')).join('; ')+'.':'';
 // shared stars
 (async()=>{try{if(!window.claude||!claude.use)return;const d=await claude.use('db');if(!d)return;const u=await claude.use('user');if(u){try{uid=await u.id()}catch(e){}try{const me=await u.me?.();uname=(me&&me.name)||''}catch(e){}}if(!uid)return;db=d;
