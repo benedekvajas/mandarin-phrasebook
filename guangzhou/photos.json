@@ -21,8 +21,9 @@
   "Guangzhou Haizhu tram"
  ],
  "Light festival": [
-  "Guangzhou International Light Festival",
-  "Guangzhou light festival Haixinsha"
+  "Canton Tower light show",
+  "Guangzhou light festival night",
+  "Haixinsha night"
  ],
  "Guangdong Museum": [
   "Guangdong Provincial Museum",
@@ -66,12 +67,14 @@
   "Baiyun Mountain"
  ],
  "Tiyu Xilu malls and Grandview Mall": [
-  "Grandview Mall Guangzhou",
-  "Tianhe Road Guangzhou"
+  "Grandview Mall exterior",
+  "Tianhe Road skyline",
+  "Teemall Guangzhou"
  ],
  "Dongshankou": [
-  "Dongshankou",
-  "Dongshan Guangzhou villa"
+  "Dongshan villas Guangzhou",
+  "Dongshan Yuexiu red brick",
+  "Xinhepu Road"
  ],
  "Yide Road and Onelink Plaza (toys, gifts)": [
   "Yide Road Guangzhou",
@@ -102,8 +105,9 @@
   "Jiangnan Xi Guangzhou"
  ],
  "Dim sum (yum cha)": [
-  "Dim sum Guangzhou",
-  "Har gow dim sum"
+  "Har gow",
+  "Dim sum basket",
+  "Yum cha Guangzhou"
  ],
  "Xihua Road street food": [
   "Cheung fun rice noodle roll",
@@ -136,12 +140,13 @@
   "Ping An International Finance Centre Shenzhen"
  ],
  "Shenzhen Bay Park": [
-  "Shenzhen Bay Park",
-  "Shenzhen Bay"
+  "Shenzhen Bay Park sunset",
+  "Shenzhen Talent Park",
+  "Shenzhen Bay coast"
  ],
  "OCT Loft": [
-  "OCT Loft Shenzhen",
-  "OCT-LOFT"
+  "OCT Loft creative park",
+  "OCT Loft Shenzhen street"
  ],
  "Window of the World": [
   "Window of the World Shenzhen"
@@ -164,9 +169,11 @@
   "Qingyuan glass bridge"
  ],
  "_redo": [
-  "Ersha Island Art Park",
-  "Party Pier",
-  "Guangdong Museum",
-  "Haizhu Tram along the river"
+  "Light festival",
+  "Tiyu Xilu malls and Grandview Mall",
+  "Dongshankou",
+  "Dim sum (yum cha)",
+  "Shenzhen Bay Park",
+  "OCT Loft"
  ]
 }
