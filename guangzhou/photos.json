@@ -168,9 +168,7 @@
   "Gulongxia glass bridge",
   "Qingyuan glass bridge"
  ],
- "_redo": [
-  "Grandview Mall"
- ],
+ "_redo": [],
  "Race venue: Guangdong Olympic Sports Center": [
   "Guangdong Olympic Stadium",
   "Guangdong Olympic Sports Center"
@@ -318,5 +316,10 @@
   "Grandview Polar Ocean World",
   "Grandview Mall exterior",
   "Teemall Guangzhou"
+ ],
+ "Beijing Road Teemall": [
+  "北京路天河城",
+  "Beijing Road Teemall",
+  "Teemall Beijing Road Guangzhou"
  ]
 }
