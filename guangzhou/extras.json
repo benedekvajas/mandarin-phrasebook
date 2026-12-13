@@ -1403,5 +1403,25 @@
    "title": "File:Dafo Temple, Guangzhou, picture6.jpg"
   }
  ],
- "Xuelei Fragrance Museum": []
+ "Xuelei Fragrance Museum": [],
+ "Grandview Mall": [
+  {
+   "file": "img/extra/grandview-mall-1.jpg",
+   "credit": "Tim Wu, CC BY-SA 4.0, Wikimedia Commons",
+   "source": "https://commons.wikimedia.org/wiki/File:XPeng_G9_2024_in_Grandview_Mall,_Guangzhou_20240309.jpg",
+   "title": "File:XPeng G9 2024 in Grandview Mall, Guangzhou 20240309.jpg"
+  },
+  {
+   "file": "img/extra/grandview-mall-2.jpg",
+   "credit": "Tim Wu, CC BY-SA 4.0, Wikimedia Commons",
+   "source": "https://commons.wikimedia.org/wiki/File:AITO_M9_in_Grandview_Mall,_Guangzhou_20240214-B.jpg",
+   "title": "File:AITO M9 in Grandview Mall, Guangzhou 20240214-B.jpg"
+  },
+  {
+   "file": "img/extra/grandview-mall-3.jpg",
+   "credit": "Tim Wu, CC BY-SA 4.0, Wikimedia Commons",
+   "source": "https://commons.wikimedia.org/wiki/File:AITO_M9_in_Grandview_Mall,_Guangzhou_20240214-C.jpg",
+   "title": "File:AITO M9 in Grandview Mall, Guangzhou 20240214-C.jpg"
+  }
+ ]
 }
