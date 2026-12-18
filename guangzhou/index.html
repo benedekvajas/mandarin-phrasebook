@@ -370,9 +370,9 @@ const cats=[
  {n:'Rong Yi Fa beef offal',lo:113.264,la:23.126,ph:'food',zh:'容意发牛杂',addr:'越秀区诗书路',trip:'30 min',tripn:'taxi 45–55 per car',pp:'15–30',time:'20 min',
   what:'A tiny Bib Gourmand stall for 牛杂, beef offal and radish slow-cooked in master stock. It is the local benchmark. A street snack for the adventurous, a few minutes west of Beijing Road.',
   d:[['Order','牛杂 mixed offal, or ask for 萝卜 radish and 牛腩 brisket only if offal is too much.']],map:A('容意发牛杂 诗书路')},
- {n:'North Garden (Beiyuan) dim sum',lo:113.2775,la:23.1395,ph:'food',zh:'北园酒家',addr:'越秀区小北路202号',trip:'25 min',tripn:'taxi 40–50 per car',pp:'100–150',time:'1.5 h',
+ {n:'North Garden (Beiyuan) dim sum',lo:113.2775,la:23.1395,ph:'food',zh:'北园酒家',amapq:'北园酒家 小北路202号',addr:'越秀区小北路202号',trip:'25 min',tripn:'taxi 40–50 per car',pp:'100–150',time:'1.5 h',
   what:'A Michelin-listed restaurant from 1928, set around a Lingnan-style garden courtyard. It serves refined dim sum and classic Cantonese dishes. It is 10 minutes from Yuexiu Park, so a natural lunch on the park day.',
-  d:[['Order','Dim sum at lunch: 虾饺 har gow, 叉烧酥 char siu pastry, 炒牛河 beef ho fun.']],map:A('北园酒家')},
+  d:[['Order','Dim sum at lunch: 虾饺 har gow, 叉烧酥 char siu pastry, 炒牛河 beef ho fun.']],map:A('北园酒家 小北路202号')},
  {n:'Xintaile (claypot eel)',lo:113.2625,la:23.1365,ph:'food',zh:'新泰乐',addr:'越秀区盘福路65号',trip:'30 min',tripn:'taxi 45–55 per car',pp:'80–120',time:'1 h',
   what:'A loud, local restaurant famous for eel: in claypots, chilled, or with rice. It is on the west side of Yuexiu Park.',
   d:[['Order','啫啫黄鳝煲 sizzling eel pot, 冰镇鳝 chilled eel, claypot rice.']],map:A('新泰乐 盘福路')},
@@ -482,7 +482,7 @@ let voice=null;const pickV=()=>{try{const v=speechSynthesis.getVoices()||[];voic
 if('speechSynthesis' in window){pickV();try{speechSynthesis.onvoiceschanged=pickV}catch(e){}}
 const say=(t,el)=>{try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';if(voice)u.voice=voice;u.rate=.85;document.querySelectorAll('.phr.on').forEach(b=>b.classList.remove('on'));if(el){el.classList.add('on');u.onend=()=>el.classList.remove('on')}speechSynthesis.speak(u)}catch(e){}};
 const UA=navigator.userAgent||'';const IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&'ontouchend' in document),AND=/Android/i.test(UA);
-const amap=i=>{if(i.amap)return i.amap;const q=encodeURIComponent(i.zh.split(' ')[0]);return IOS?`iosamap://poi?sourceApplication=gzguide&name=${q}&dev=0`:AND?`androidamap://poi?sourceApplication=gzguide&keywords=${q}&dev=0`:i.map};
+const amap=i=>{if(i.amap)return i.amap;const q=encodeURIComponent(i.amapq||i.zh.split(' ')[0]);return IOS?`iosamap://poi?sourceApplication=gzguide&name=${q}&dev=0`:AND?`androidamap://poi?sourceApplication=gzguide&keywords=${q}&dev=0`:i.map};
 const gl=i=>[...(i.img?[{img:i.img,credit:i.credit||''}]:[]),...i.extra];
 const route=i=>{const n=encodeURIComponent((i.zh||'').split(' ')[0]);return IOS?`iosamap://path?sourceApplication=gzguide&dlat=${i.la}&dlon=${i.lo}&dname=${n}&dev=1&t=0`:AND?`amapuri://route/plan/?sourceApplication=gzguide&dlat=${i.la}&dlon=${i.lo}&dname=${n}&dev=1&t=0`:`https://uri.amap.com/navigation?to=${i.lo},${i.la},${n}&mode=car&coordinate=wgs84&callnative=1`};
 const DISHES=[
